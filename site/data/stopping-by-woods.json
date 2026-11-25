@@ -1,0 +1,93 @@
+{
+  "slug": "stopping-by-woods",
+  "title": "Stopping by Woods on a Snowy Evening",
+  "author": "Robert Frost",
+  "year": 1923,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1923",
+    "frost",
+    "nature",
+    "duty",
+    "winter",
+    "modernism"
+  ],
+  "form": "Lyric",
+  "meter": "Iambic tetrameter",
+  "era": "Modernism",
+  "themes": [
+    "Life's Journey",
+    "Nature",
+    "Memory"
+  ],
+  "first_line": "Whose woods these are I think I know.",
+  "remark": "Explores the pull between rest and responsibility during a winter pause. Presents duty as the anchor that keeps life moving forward. Hints at mortality through the allure of dark, peaceful woods. Famous for the repeating final line and meditative cadence.",
+  "remark_source": "Notion — Poetry Database",
+  "text": "Whose woods these are I think I know.\nHis house is in the village though;\nHe will not see me stopping here\nTo watch his woods fill up with snow.\n\nMy little horse must think it queer\nTo stop without a farmhouse near\nBetween the woods and frozen lake\nThe darkest evening of the year.\n\nHe gives his harness bells a shake\nTo ask if there is some mistake.\nThe only other sound's the sweep\nOf easy wind and downy flake.\n\nThe woods are lovely, dark and deep.\nBut I have promises to keep,\nAnd miles to go before I sleep,\nAnd miles to go before I sleep.",
+  "quotes": [
+    {
+      "text": "Whose woods these are I think I know.",
+      "line": 1,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "His house is in the village though;",
+      "line": 2,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "He will not see me stopping here / To watch his woods fill up with snow.",
+      "line": 3,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "My little horse must think it queer / To stop without a farmhouse near",
+      "line": 5,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "Between the woods and frozen lake / The darkest evening of the year.",
+      "line": 7,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "He gives his harness bells a shake / To ask if there is some mistake.",
+      "line": 9,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "The only other sound's the sweep / Of easy wind and downy flake.",
+      "line": 11,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "The woods are lovely, dark and deep.",
+      "line": 13,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    },
+    {
+      "text": "But I have promises to keep, / And miles to go before I sleep.",
+      "line": 14,
+      "author": "Robert Frost",
+      "title": "Stopping by Woods on a Snowy Evening"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": null,
+    "source": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Page:New_Hampshire_(Frost,_1923).djvu/101",
+    "copyright": false,
+    "jurisdiction": "US, India",
+    "note": "First published in New Hampshire (1923); transcribed from the first-edition scan on Wikisource (printed p. 87). Public domain in the US and India; still protected in life + 70 jurisdictions until 2034."
+  },
+  "ogImage": "/assets/og/stopping-by-woods.png"
+}

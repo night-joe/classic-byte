@@ -1,0 +1,444 @@
+/*
+ * Classic Byte — Broadsheet Header & Navigation Styles (ET Style)
+ *
+ * Implements:
+ * 1. Tier 1: Top Bar with dynamic readership ticker & dateline utilities
+ * 2. Tier 2: Grand Broadsheet Masthead with [CB] crimson badge & subline
+ * 3. Tier 3: Signature Salmon / Peach Navigation Ribbon
+ * 4. Compact Sticky Roll-Up on scroll (> 120px)
+ * 5. Full Midnight Library Dark Mode protection
+ */
+
+/* ==========================================================================
+   Header Container & Layout
+   ========================================================================== */
+
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border-bottom: none;
+  background: #ffffff;
+  display: block; /* Override flex from default theme */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.25s ease, background-color 0.3s ease;
+}
+
+.broadsheet-wrapper {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Tier 1: Top Bar (Ticker + Dateline + Utilities)
+   ========================================================================== */
+
+.broadsheet-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.35rem 2rem;
+  border-bottom: 1px solid #ebe5dc;
+  background: #faf8f5;
+  font-size: 0.8rem;
+  min-height: 34px;
+  overflow: visible;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease,
+              padding 0.3s ease;
+}
+
+.broadsheet-top-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.broadsheet-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+  color: var(--ink-light);
+  font-size: 0.78rem;
+}
+
+.broadsheet-edition-date {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.broadsheet-divider {
+  color: var(--dust-gray);
+  opacity: 0.6;
+}
+
+.broadsheet-quick-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink-light);
+  text-decoration: none;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.broadsheet-quick-search:hover {
+  color: #df2029;
+  background: rgba(223, 32, 41, 0.06);
+}
+
+.broadsheet-theme-slot {
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Tier 2: Grand Masthead
+   ========================================================================== */
+
+.broadsheet-masthead {
+  padding: 1.25rem 2rem 0.95rem;
+  text-align: center;
+  background: #ffffff;
+  border-bottom: 1px solid #ede7df;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease,
+              padding 0.3s ease;
+}
+
+.masthead-brand-cluster {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+}
+
+.masthead-title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* The iconic red square badge */
+.masthead-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: #df2029;
+  color: #ffffff;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(223, 32, 41, 0.25);
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.masthead-title-link:hover .masthead-badge {
+  transform: scale(1.04);
+}
+
+/* Large Roman Serif Title */
+.masthead-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #12100e;
+  line-height: 1;
+}
+
+.masthead-subline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-light);
+  margin-top: 0.35rem;
+}
+
+.subline-dot {
+  color: #df2029;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Tier 3: The Signature Salmon / Peach Navigation Ribbon
+   ========================================================================== */
+
+.broadsheet-nav-ribbon {
+  background: #fae3d9; /* The iconic ET Salmon / Peach tone */
+  border-top: 1px solid #edd0c5;
+  border-bottom: 2px solid #df2029; /* Red highlight grounding line */
+  padding: 0 2rem;
+  position: relative;
+  z-index: 10;
+  transition: background-color 0.3s ease, border-color 0.3s ease, height 0.25s ease;
+}
+
+.ribbon-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+}
+
+/* Compact brand shown only when scrolled */
+.ribbon-compact-brand {
+  display: none;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.compact-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.compact-badge {
+  width: 26px;
+  height: 26px;
+  font-size: 0.95rem;
+  border-radius: 3px;
+}
+
+.compact-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Navigation Links */
+.ribbon-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+}
+
+.ribbon-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.85rem;
+  height: 42px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2b231d;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  position: relative;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ribbon-link:hover {
+  color: #df2029;
+  background: rgba(223, 32, 41, 0.07);
+}
+
+.ribbon-link.active {
+  color: #df2029;
+  font-weight: 700;
+}
+
+.ribbon-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0.85rem;
+  right: 0.85rem;
+  height: 3px;
+  background-color: #df2029;
+  border-radius: 2px 2px 0 0;
+}
+
+.ribbon-compact-tools {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   Compact Sticky State (Task 3.5)
+   ========================================================================== */
+
+header.site-header.is-compact {
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.09);
+}
+
+header.site-header.is-compact .broadsheet-top-bar {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+header.site-header.is-compact .broadsheet-masthead {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+header.site-header.is-compact .ribbon-compact-brand {
+  display: flex;
+  opacity: 1;
+}
+
+header.site-header.is-compact .ribbon-compact-tools {
+  display: flex;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .masthead-title {
+    font-size: 2.1rem;
+  }
+  .masthead-subline {
+    font-size: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .broadsheet-top-bar {
+    padding: 0.3rem 1rem;
+  }
+  .broadsheet-masthead {
+    padding: 1rem 1rem 0.75rem;
+  }
+  .broadsheet-nav-ribbon {
+    padding: 0 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ribbon-link {
+    padding: 0 0.65rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .broadsheet-top-right .broadsheet-edition-date,
+  .broadsheet-top-right .broadsheet-divider {
+    display: none;
+  }
+  .masthead-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
+  }
+  .masthead-title {
+    font-size: 1.65rem;
+  }
+}
+
+/* ==========================================================================
+   Midnight Library Dark Mode Shield (Zero Regressions)
+   ========================================================================== */
+
+:root[data-theme="dark"] header.site-header,
+:root:not([data-theme="light"]) header.site-header {
+  background: var(--bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .broadsheet-top-bar,
+:root:not([data-theme="light"]) .broadsheet-top-bar {
+  background: var(--bg);
+  border-bottom-color: var(--dust);
+  color: var(--ink-light);
+}
+
+:root[data-theme="dark"] .broadsheet-masthead,
+:root:not([data-theme="light"]) .broadsheet-masthead {
+  background: var(--bg);
+  border-bottom-color: var(--dust);
+}
+
+:root[data-theme="dark"] .masthead-title,
+:root:not([data-theme="light"]) .masthead-title {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .masthead-badge,
+:root:not([data-theme="light"]) .masthead-badge {
+  background: var(--terracotta);
+  color: var(--bg);
+  box-shadow: 0 2px 8px rgba(201, 90, 66, 0.35);
+}
+
+:root[data-theme="dark"] .broadsheet-nav-ribbon,
+:root:not([data-theme="light"]) .broadsheet-nav-ribbon {
+  background: var(--paper); /* Deep dark leather card */
+  border-top-color: var(--dust);
+  border-bottom-color: var(--old-gold); /* Gold ground highlight */
+}
+
+:root[data-theme="dark"] .ribbon-link,
+:root:not([data-theme="light"]) .ribbon-link {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .ribbon-link:hover,
+:root:not([data-theme="light"]) .ribbon-link:hover {
+  color: var(--old-gold);
+  background: rgba(212, 166, 74, 0.1);
+}
+
+:root[data-theme="dark"] .ribbon-link.active,
+:root:not([data-theme="light"]) .ribbon-link.active {
+  color: var(--old-gold);
+}
+
+:root[data-theme="dark"] .ribbon-link.active::after,
+:root:not([data-theme="light"]) .ribbon-link.active::after {
+  background-color: var(--old-gold);
+}
+
+:root[data-theme="dark"] .compact-title,
+:root:not([data-theme="light"]) .compact-title {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .broadsheet-quick-search:hover,
+:root:not([data-theme="light"]) .broadsheet-quick-search:hover {
+  color: var(--old-gold);
+  background: rgba(212, 166, 74, 0.12);
+}

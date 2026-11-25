@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://classic-byte.pages.dev",
+  "siteName": "Classic Byte",
+  "titleSuffix": "Classic Byte",
+  "tagline": "Interactive public-domain classics",
+  "description": "Classic Byte: an interactive public-domain poetry library — Poe, Frost, Shakespeare, and Donne. Quote galleries, stanza-aware reading rooms, and word clouds.",
+  "defaultImage": "/assets/og-default.png",
+  "defaultImageAlt": "The Classic Byte — Interactive public-domain classics: broadsheet by day, Midnight Library by night.",
+  "twitterCard": "summary_large_image",
+  "locale": "en_US"
+}

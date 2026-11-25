@@ -1,0 +1,7 @@
+# Classic Byte — Cloudflare Pages redirects
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+# Note: this file is only honoured by Cloudflare Pages. Locally, raven.html
+# falls back to its own meta-refresh / JS redirect.
+
+# The bespoke Raven page was superseded by the universal template (24 Nov 2026).
+/book/raven.html /book/piece.html?slug=raven 301

@@ -1,0 +1,78 @@
+# Classic Byte
+
+Interactive public-domain classics: quote vaults, stanza-aware reading rooms, SVG word clouds, catalog search.
+**Broadsheet by day · Midnight Library by night.**
+
+## Status
+
+Batches 1–4 complete — see `implementation.md` for the sprint ledger and `plan.md` for the charter.
+All 5 v1 pieces are ready in the catalog and fully extracted with lined quotes, including The Raven (Gutenberg #1065, 108 lines).
+
+## Stack
+
+- Vanilla JS ES modules — zero build step
+- Fuse.js (lazy-loaded) quote search
+- SVG word cloud visualizer
+- Python 3 standard-library extract pipeline (`scripts/extract.py`) — no `pip install` needed
+- Sources: Project Gutenberg mirrors + Wikisource API
+- Cloudflare Pages (free static hosting)
+
+## Local development
+
+Serve `site/` over HTTP — ES modules don't work from `file://`:
+
+```bash
+python -m http.server 8000 --directory site
+```
+
+Open `http://localhost:8000/`.
+
+### Piece data
+
+```bash
+python scripts/extract.py --all                 # rebuild all configured pieces + manifest
+python scripts/extract.py --slug sonnet-18      # rebuild one piece
+python scripts/extract.py --list                # list configured pieces and sources
+python scripts/extract.py --check               # validate site/data/*.json
+python scripts/extract.py --search "raven poe"  # Gutendex candidates (no extraction)
+```
+
+The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, and records source + public-domain jurisdiction in each JSON file.
+
+## Project layout
+
+- `site/` — static webapp (pages, CSS, ES modules, JSON data)
+- `site/index.html` — catalog (search, filters, sorting)
+- `site/book/piece.html` — universal reading room (`?slug=...`)
+- `site/book/raven.html` — redirect stub → `piece.html?slug=raven`
+- `site/_redirects` — Cloudflare Pages rules (301s)
+- `site/data/manifest.json` — catalog source of truth
+- `site/data/site.json` — site config single source of truth (`baseUrl`, `siteName`, `defaultImage`)
+- `site/data/{slug}.json` — full text, curated quotes, metadata, PD record
+- `site/assets/og-default.png` — default Open Graph / Twitter share card image
+- `site/assets/og/{slug}.png` — per-piece Open Graph / Twitter share card images
+- `site/sitemap.xml` — generated XML sitemap (excludes `raven.html` redirect stub)
+- `site/robots.txt` — crawler rules and `Sitemap:` pointer
+- `functions/book/_middleware.js` — Cloudflare Pages edge middleware injecting per-piece OG/Twitter tags for non-JS crawlers
+- `scripts/extract.py` — Gutenberg/Wikisource extract pipeline
+- `scripts/sync_site.py` — syncs static canonical/OG tags, sitemap, and `robots.txt` from `site.json`
+- `scripts/generate_sitemap.py` — generates `site/sitemap.xml` and `site/robots.txt`
+- `scripts/generate_og_images.py` — renders per-piece 1200×630 share images in `site/assets/og/`
+- `docs/sources.md` — per-piece provenance and PD status
+- `docs/integration/` — feature integration notes
+
+## Public domain note
+
+Shakespeare, Donne, and Poe are public domain worldwide. The two Frost poems are public domain in the **US and India**, but remain protected in life + 70 jurisdictions until 2034. The site labels them accordingly; see `docs/sources.md`.
+
+## Deploy (free)
+
+Cloudflare Pages (free static hosting):
+
+```bash
+npx wrangler pages deploy site
+```
+
+## Tools in use
+
+GitHub (repo), Notion (plan & bugs), Obsidian (personal notes), AI agents.

@@ -1,0 +1,102 @@
+{
+  "slug": "sonnet-18",
+  "title": "Sonnet 18",
+  "author": "William Shakespeare",
+  "year": 1609,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1609",
+    "shakespeare",
+    "sonnet",
+    "love",
+    "time",
+    "art",
+    "renaissance"
+  ],
+  "form": "Shakespearean sonnet",
+  "meter": "Iambic pentameter",
+  "era": "Renaissance",
+  "themes": [
+    "Love",
+    "Beauty",
+    "Time",
+    "Immortality",
+    "Art"
+  ],
+  "first_line": "Shall I compare thee to a summer's day?",
+  "remark": "Contrasts fleeting natural beauty with a steadier human ideal. Claims poetry preserves the beloved beyond time and decay. Frames art as a vessel of memory and value. Among the best-known sonnets, noted for its confident closing couplet.",
+  "remark_source": "Notion — Poetry Database",
+  "text": "Shall I compare thee to a summer's day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer's lease hath all too short a date:\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm'd,\nAnd every fair from fair sometime declines,\nBy chance, or nature's changing course untrimm'd:\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou ow'st,\nNor shall death brag thou wander'st in his shade,\nWhen in eternal lines to time thou grow'st,\nSo long as men can breathe, or eyes can see,\nSo long lives this, and this gives life to thee.",
+  "quotes": [
+    {
+      "text": "Shall I compare thee to a summer's day?",
+      "line": 1,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "Thou art more lovely and more temperate:",
+      "line": 2,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "Rough winds do shake the darling buds of May,",
+      "line": 3,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "And summer's lease hath all too short a date:",
+      "line": 4,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "Sometime too hot the eye of heaven shines,",
+      "line": 5,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "And often is his gold complexion dimm'd,",
+      "line": 6,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "But thy eternal summer shall not fade,",
+      "line": 9,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "Nor shall death brag thou wander'st in his shade,",
+      "line": 11,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "So long as men can breathe, or eyes can see,",
+      "line": 13,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    },
+    {
+      "text": "So long lives this, and this gives life to thee.",
+      "line": 14,
+      "author": "William Shakespeare",
+      "title": "Sonnet 18"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": 1041,
+    "source": "Project Gutenberg",
+    "source_url": "https://gutenberg.pglaf.org/cache/epub/1041/pg1041.txt",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First published in Shake-speares Sonnets (1609). Public domain worldwide."
+  },
+  "ogImage": "/assets/og/sonnet-18.png"
+}

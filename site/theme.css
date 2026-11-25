@@ -1,0 +1,269 @@
+/*
+ * Classic Byte — "warm dusty library" theme
+ *
+ * Palette: parchment cream, ink brown, terracotta accent, dust gray, old gold.
+ * Fonts: Cormorant Garamond (display) + Playfair Display/Lora (body) — Google Fonts.
+ * Tone: warm, slightly aged, serif-forward, nothing flash.
+ */
+
+:root {
+  --bg: #f5f0e5;        /* parchment cream */
+  --paper: #efe6d5;     /* slightly off-cream cards */
+  --ink: #3b2a20;       /* ink brown */
+  --ink-light: #5a4232;
+  --terracotta: #9a3b2a;/* accent */
+  --old-gold: #b89340;  /* hover / link tone */
+  --dust-gray: #c4b8a8;
+  --dust: #d4c7b5;
+  --serif: "Cormorant Garamond", "Playfair Display", "Lora", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* --- Header ---------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 2rem;
+  border-bottom: 1px solid var(--dust);
+  background: color-mix(in srgb, var(--bg) 92%, black);
+}
+
+.site-header .brand {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--terracotta);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-header a {
+  color: var(--ink-light);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.site-header a:hover { color: var(--terracotta); }
+
+/* --- Piece hero ------------------------------------------------------------- */
+.piece-hero {
+  max-width: 720px;
+  margin: 3rem auto 2rem;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.piece-hero h1.title {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0 0 0.2rem;
+}
+
+.piece-hero .subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-light);
+  font-style: italic;
+  margin: 0 0 0.7rem;
+}
+
+.tags {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--dust-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tag {
+  border: 1px solid var(--dust-gray);
+  border-radius: 999px;
+  padding: 0.18em 0.6em;
+}
+.tag.public-domain { border-color: var(--old-gold); color: var(--ink); }
+
+/* --- Sections ---------------------------------------------------------------- */
+section.text-excerpt {
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  padding: 0 1.25rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin: 2.5rem auto 1.2rem;
+  max-width: 720px;
+  text-align: center;
+}
+
+/* --- Wordcloud ---------------------------------------------------------------- */
+.wordcloud-section { max-width: 720px; margin: 0 auto 2.5rem; padding: 0 1.25rem; }
+.wordcloud {
+  width: 100%;
+  height: 420px;
+  display: block;
+  background: color-mix(in srgb, var(--paper) 85%, var(--terracotta) 15%);
+  border: 1px solid var(--dust-gray);
+  border-radius: 8px;
+}
+.wordcloud canvas { width: 100%; height: 100%; display: block; }
+
+/* --- Quotes ------------------------------------------------------------------- */
+.quotes-section { max-width: 720px; margin: 0 auto 3rem; padding: 0 1.25rem; }
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+#quote-search {
+  width: 320px;
+  padding: 0.55em 1em;
+  border: 1px solid var(--dust-gray);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+#quote-search:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+
+.quotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-card {
+  border: 1px solid var(--dust);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+  background: var(--paper);
+}
+.quote-card .q-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin: 0;
+}
+.quote-card .q-cite {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--terracotta);
+}
+.quote-card .q-meta {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--dust-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- Catalog -------------------------------------------------------------------- */
+.catalog {
+  max-width: 900px;
+  margin: 2.5rem auto 3rem;
+  padding: 0 1.5rem;
+}
+.catalog h1.title {
+  font-family: var(--serif);
+  text-align: center;
+  color: var(--ink);
+  font-size: 2.2rem;
+}
+.catalog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.2rem;
+  list-style: none;
+  margin: 2rem 0;
+  padding: 0;
+}
+.piece-card {
+  border: 1px solid var(--dust);
+  border-radius: 10px;
+  padding: 1.3rem;
+  background: var(--paper);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.2s ease;
+}
+.piece-card:hover { border-color: var(--old-gold); }
+.piece-card .pc-title {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-size: 1.25rem;
+  margin: 0;
+}
+.piece-card .pc-meta {
+  color: var(--ink-light);
+  font-size: 0.88rem;
+}
+.piece-card .pc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* --- Footer -------------------------------------------------------------------- */
+.site-footer {
+  max-width: 720px;
+  margin: 3.5rem auto 1.5rem;
+  padding: 0 1.25rem;
+  text-align: center;
+  color: var(--dust-gray);
+  font-size: 0.82rem;
+}
+
+/* --- Motion: dust motes ------------------------------------------------------ */
+.motes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  overflow: hidden;
+}
+.mote {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: var(--dust);
+  border-radius: 50%;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0% { transform: translateY(0); opacity: 0.35; }
+  100% { transform: translateY(-100vh); opacity: 0.9; }
+}
