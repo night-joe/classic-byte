@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Byte — Interactive classics (Poe, Frost, Shakespeare...)</title>
+<meta name="description" content="Classic Byte: an interactive public-domain poetry library — Poe, Frost, Shakespeare, and Donne. Quote galleries, stanza-aware reading rooms, and word clouds.">
+<!-- site-meta:start -->
+<link rel="canonical" href="https://classic-byte.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Classic Byte">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://classic-byte.pages.dev/">
+<meta property="og:title" content="Classic Byte — Interactive classics (Poe, Frost, Shakespeare...)">
+<meta property="og:description" content="Classic Byte: an interactive public-domain poetry library — Poe, Frost, Shakespeare, and Donne. Quote galleries, stanza-aware reading rooms, and word clouds.">
+<meta property="og:image" content="https://classic-byte.pages.dev/assets/og-default.png">
+<meta property="og:image:alt" content="The Classic Byte — Interactive public-domain classics: broadsheet by day, Midnight Library by night.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Classic Byte — Interactive classics (Poe, Frost, Shakespeare...)">
+<meta name="twitter:description" content="Classic Byte: an interactive public-domain poetry library — Poe, Frost, Shakespeare, and Donne. Quote galleries, stanza-aware reading rooms, and word clouds.">
+<meta name="twitter:image" content="https://classic-byte.pages.dev/assets/og-default.png">
+<meta name="twitter:image:alt" content="The Classic Byte — Interactive public-domain classics: broadsheet by day, Midnight Library by night.">
+<!-- site-meta:end -->
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="dark.css">
+<link rel="stylesheet" href="ticker.css">
+<link rel="stylesheet" href="broadsheet.css">
+<link rel="stylesheet" href="catalog.css">
+<script src="app/theme-toggle.js"></script>
+<script src="app/common.js" defer></script>
+<script src="app/theme-toggle-nav.js" defer></script>
+<script type="module" src="app/main.js"></script>
+<script type="module" src="app/catalog.js"></script>
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="catalog">
+    <h2 class="catalog-headline" style="text-align: center; font-family: var(--serif); font-size: 1.65rem; margin: 1.5rem 0 0.3rem; color: var(--ink);">The Archival Vault</h2>
+    <p class="catalog-intro" style="color: var(--ink-light); text-align: center; margin: 0 auto 1.5rem; font-size: 0.95rem;">
+      Public-domain poetry &bull; Curated quotes, reading rooms, and word clouds.
+    </p>
+
+    <!-- Search, Filter & Sort Controls -->
+    <section class="catalog-controls" aria-label="Library catalog filters">
+      <div class="catalog-toolbar-top">
+        <div class="catalog-search-wrap">
+          <svg class="search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="catalog-search" class="catalog-search-input" placeholder="Search classics by title, author, or tag..." aria-label="Search library catalog" autocomplete="off" spellcheck="false">
+          <button type="button" id="catalog-search-clear" class="catalog-search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="catalog-sort-wrap">
+          <label for="catalog-sort" class="catalog-sort-label">Sort by</label>
+          <select id="catalog-sort" class="catalog-sort-select" aria-label="Sort catalog items">
+            <option value="title-asc">Title (A–Z)</option>
+            <option value="title-desc">Title (Z–A)</option>
+            <option value="author-asc">Author (A–Z)</option>
+            <option value="author-desc">Author (Z–A)</option>
+            <option value="year-asc">Year (Earliest–Latest)</option>
+            <option value="year-desc">Year (Latest–Earliest)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-filter-row">
+        <div class="filter-group" role="group" aria-label="Filter by piece type">
+          <span class="filter-group-label">Type:</span>
+          <div class="pill-group" id="type-pills">
+            <button type="button" class="filter-pill active" data-type="all">All</button>
+          </div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter by availability">
+          <span class="filter-group-label">Status:</span>
+          <div class="pill-group" id="status-pills">
+            <button type="button" class="filter-pill active" data-status="all">All</button>
+            <button type="button" class="filter-pill" data-status="ready">Ready to read</button>
+            <button type="button" class="filter-pill" data-status="pending">Coming soon</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-meta-bar" aria-live="polite">
+        <span id="catalog-result-count" class="catalog-result-count">Loading classics...</span>
+      </div>
+    </section>
+
+    <ul class="catalog-list" id="catalog-grid"></ul>
+  </main>
+  <footer class="site-footer">
+    <p>Warm dusty library · public domain classics</p>
+  </footer>
+  <script type="module">
+    import { renderCatalog } from "./app/catalog.js";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.Dom && window.Dom.initPage) {
+        window.Dom.initPage({ page: "catalog" });
+      }
+      renderCatalog("data/manifest.json", document.getElementById("catalog-grid"));
+    });
+  </script>
+</body>
+</html>

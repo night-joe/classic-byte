@@ -1,0 +1,98 @@
+{
+  "slug": "road-not-taken",
+  "title": "The Road Not Taken",
+  "author": "Robert Frost",
+  "year": 1916,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1916",
+    "frost",
+    "choice",
+    "narrative",
+    "modernism",
+    "journey"
+  ],
+  "form": "Lyric",
+  "meter": "Iambic tetrameter",
+  "era": "Modernism",
+  "themes": [
+    "Choice",
+    "Narrative"
+  ],
+  "first_line": "Two roads diverged in a yellow wood,",
+  "remark": "Examines choice and the stories people tell afterward. Suggests paths often look different yet are truly alike, so meaning is constructed later. Encourages reflection on narrative rather than heroism. Known for ironic misreadings that celebrate nonconformity.",
+  "remark_source": "Notion — Poetry Database",
+  "text": "Two roads diverged in a yellow wood,\nAnd sorry I could not travel both\nAnd be one traveler, long I stood\nAnd looked down one as far as I could\nTo where it bent in the undergrowth;\n\nThen took the other, as just as fair,\nAnd having perhaps the better claim,\nBecause it was grassy and wanted wear;\nThough as for that the passing there\nHad worn them really about the same,\n\nAnd both that morning equally lay\nIn leaves no step had trodden black.\nOh, I kept the first for another day!\nYet knowing how way leads on to way,\nI doubted if I should ever come back.\n\nI shall be telling this with a sigh\nSomewhere ages and ages hence:\nTwo roads diverged in a wood, and I—\nI took the one less traveled by,\nAnd that has made all the difference.",
+  "quotes": [
+    {
+      "text": "Two roads diverged in a yellow wood,",
+      "line": 1,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "And sorry I could not travel both",
+      "line": 2,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "And be one traveler, long I stood",
+      "line": 3,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "Then took the other, as just as fair,",
+      "line": 6,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "Because it was grassy and wanted wear;",
+      "line": 8,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "And both that morning equally lay / In leaves no step had trodden black.",
+      "line": 11,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "Oh, I kept the first for another day!",
+      "line": 13,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "Yet knowing how way leads on to way,",
+      "line": 14,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "I shall be telling this with a sigh",
+      "line": 16,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    },
+    {
+      "text": "I took the one less traveled by, / And that has made all the difference.",
+      "line": 19,
+      "author": "Robert Frost",
+      "title": "The Road Not Taken"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": 29345,
+    "source": "Project Gutenberg",
+    "source_url": "https://gutenberg.pglaf.org/cache/epub/29345/pg29345.txt",
+    "copyright": false,
+    "jurisdiction": "US, India",
+    "note": "Published in Mountain Interval (1916). Public domain in the US (pre-1929) and India (Frost died 1963; life + 60). Still protected in life + 70 jurisdictions until 2034."
+  },
+  "ogImage": "/assets/og/road-not-taken.png"
+}

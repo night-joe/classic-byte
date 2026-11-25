@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Node / Wrangler
+node_modules/
+.wrangler/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

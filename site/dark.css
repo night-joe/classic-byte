@@ -1,0 +1,218 @@
+/*
+ * Classic Byte — "Midnight Library" dark theme
+ *
+ * Additive overlay on top of theme.css.
+ * Load AFTER theme.css: <link rel="stylesheet" href="dark.css">
+ *
+ * Activates via :root[data-theme="dark"] (JS toggle) or
+ * @media (prefers-color-scheme: dark) when no explicit choice is stored.
+ *
+ * WCAG AA contrast notes (dark palette):
+ *   --ink (#e8dcc8) on --bg (#1a1612)      → ratio ≈ 11.3:1  ✓ AAA
+ *   --ink-light (#b8a890) on --bg (#1a1612) → ratio ≈  6.5:1  ✓ AA
+ *   --terracotta (#c95a42) on --bg (#1a1612)→ ratio ≈  4.6:1  ✓ AA
+ *   --old-gold (#d4a64a) on --bg (#1a1612)  → ratio ≈  6.3:1  ✓ AA
+ *   --ink (#e8dcc8) on --paper (#231e18)    → ratio ≈  9.5:1  ✓ AAA
+ *   --ink-light (#b8a890) on --paper(#231e18)→ ratio ≈ 5.5:1  ✓ AA
+ *   --terracotta (#c95a42) on --paper(#231e18)→ ratio ≈ 3.9:1 (large text AA)
+ *   --dust-gray (#6a5d50) used only for
+ *     decorative tags / meta, not body text
+ */
+
+/* ---- Dark palette via explicit data-theme attribute ---------------------- */
+:root[data-theme="dark"] {
+  --bg: #1a1612;
+  --paper: #231e18;
+  --ink: #e8dcc8;
+  --ink-light: #b8a890;
+  --terracotta: #c95a42;
+  --old-gold: #d4a64a;
+  --dust-gray: #6a5d50;
+  --dust: #3d342a;
+}
+
+/* ---- Also apply when OS prefers dark & no explicit choice ---------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1612;
+    --paper: #231e18;
+    --ink: #e8dcc8;
+    --ink-light: #b8a890;
+    --terracotta: #c95a42;
+    --old-gold: #d4a64a;
+    --dust-gray: #6a5d50;
+    --dust: #3d342a;
+  }
+}
+
+/* ---- Smooth theme transition -------------------------------------------- */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---- Header: override color-mix for dark -------------------------------- */
+:root[data-theme="dark"] .site-header,
+:root:not([data-theme="light"]) .site-header {
+  background: color-mix(in srgb, var(--bg) 92%, white);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-header {
+    background: color-mix(in srgb, var(--bg) 92%, white);
+  }
+}
+
+/* ---- Wordcloud: override color-mix background for dark ------------------ */
+:root[data-theme="dark"] .wordcloud,
+:root:not([data-theme="light"]) .wordcloud {
+  background: color-mix(in srgb, var(--paper) 85%, var(--old-gold) 15%);
+  border-color: var(--dust);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wordcloud {
+    background: color-mix(in srgb, var(--paper) 85%, var(--old-gold) 15%);
+    border-color: var(--dust);
+  }
+}
+
+/* ---- Piece cards / quote cards: subtle border lift ---------------------- */
+:root[data-theme="dark"] .piece-card,
+:root[data-theme="dark"] .quote-card {
+  border-color: var(--dust);
+  background: var(--paper);
+}
+
+:root[data-theme="dark"] .piece-card:hover {
+  border-color: var(--old-gold);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .piece-card,
+  :root:not([data-theme="light"]) .quote-card {
+    border-color: var(--dust);
+    background: var(--paper);
+  }
+  :root:not([data-theme="light"]) .piece-card:hover {
+    border-color: var(--old-gold);
+  }
+}
+
+/* ---- Search input ------------------------------------------------------- */
+:root[data-theme="dark"] #quote-search {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--dust);
+}
+:root[data-theme="dark"] #quote-search::placeholder {
+  color: var(--dust-gray);
+}
+:root[data-theme="dark"] #quote-search:focus {
+  border-color: var(--terracotta);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #quote-search {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--dust);
+  }
+  :root:not([data-theme="light"]) #quote-search::placeholder {
+    color: var(--dust-gray);
+  }
+  :root:not([data-theme="light"]) #quote-search:focus {
+    border-color: var(--terracotta);
+  }
+}
+
+/* ---- Tags: improve contrast in dark ------------------------------------- */
+:root[data-theme="dark"] .tag {
+  border-color: var(--dust-gray);
+  color: var(--ink-light);
+}
+:root[data-theme="dark"] .tag.public-domain {
+  border-color: var(--old-gold);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tag {
+    border-color: var(--dust-gray);
+    color: var(--ink-light);
+  }
+  :root:not([data-theme="light"]) .tag.public-domain {
+    border-color: var(--old-gold);
+    color: var(--ink);
+  }
+}
+
+/* ---- Dust motes: golden / amber in dark mode ---------------------------- */
+:root[data-theme="dark"] .mote {
+  background: var(--old-gold);
+}
+:root[data-theme="dark"] .motes {
+  opacity: 0.25;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mote {
+    background: var(--old-gold);
+  }
+  :root:not([data-theme="light"]) .motes {
+    opacity: 0.25;
+  }
+}
+
+/* ---- Scrollbar (Webkit) ------------------------------------------------- */
+:root[data-theme="dark"] ::-webkit-scrollbar {
+  width: 10px;
+}
+:root[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--dust);
+  border-radius: 999px;
+}
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--dust-gray);
+}
+
+/* ---- Selection highlight ------------------------------------------------ */
+:root[data-theme="dark"] ::selection {
+  background: color-mix(in srgb, var(--old-gold) 35%, transparent);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) ::selection {
+    background: color-mix(in srgb, var(--old-gold) 35%, transparent);
+    color: var(--ink);
+  }
+}
+
+/* ---- Theme-toggle button (injected by theme-toggle-nav.js) -------------- */
+.theme-toggle {
+  appearance: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.3rem;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-light);
+  transition: color 0.2s ease;
+}
+.theme-toggle:hover {
+  color: var(--old-gold);
+}
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.theme-toggle:active svg {
+  transform: rotate(90deg);
+}

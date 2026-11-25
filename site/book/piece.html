@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading… — Classic Byte</title>
+<meta name="description" content="Interactive classics: quote galleries, stanza-aware reading rooms, and word clouds. Public-domain texts.">
+<!-- site-meta:start -->
+<link rel="canonical" href="https://classic-byte.pages.dev/book/piece.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Classic Byte">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://classic-byte.pages.dev/book/piece.html">
+<meta property="og:title" content="Classic Byte — Interactive Reading Room">
+<meta property="og:description" content="Interactive classics: quote galleries, stanza-aware reading rooms, and word clouds. Public-domain texts.">
+<meta property="og:image" content="https://classic-byte.pages.dev/assets/og-default.png">
+<meta property="og:image:alt" content="The Classic Byte — Interactive public-domain classics: broadsheet by day, Midnight Library by night.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Classic Byte — Interactive Reading Room">
+<meta name="twitter:description" content="Interactive classics: quote galleries, stanza-aware reading rooms, and word clouds. Public-domain texts.">
+<meta name="twitter:image" content="https://classic-byte.pages.dev/assets/og-default.png">
+<meta name="twitter:image:alt" content="The Classic Byte — Interactive public-domain classics: broadsheet by day, Midnight Library by night.">
+<!-- site-meta:end -->
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../dark.css">
+<link rel="stylesheet" href="../ticker.css">
+<link rel="stylesheet" href="../broadsheet.css">
+<link rel="stylesheet" href="../reading.css">
+<link rel="stylesheet" href="../wordcloud.css">
+<script src="../app/theme-toggle.js"></script>
+<script src="../app/common.js"></script>
+<script src="../app/theme-toggle-nav.js" defer></script>
+<script type="module" src="../app/main.js"></script>
+<script type="module" src="../app/reading.js"></script>
+<script type="module" src="../app/wordcloud.js"></script>
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="piece-hero">
+    <h1 class="title" id="piece-title">Loading…</h1>
+    <p class="subtitle" id="piece-subtitle"></p>
+    <div class="tags" id="tags" aria-label="Piece tags"></div>
+  </main>
+
+  <section class="text-excerpt" aria-label="Opening text">
+    <h2 class="section-title">Opening</h2>
+    <div id="text-body"></div>
+  </section>
+
+  <section class="full-text-section" aria-label="Full text">
+    <h2 class="section-title">Full text</h2>
+    <div id="full-text"></div>
+  </section>
+
+  <section class="wordcloud-section">
+    <h2 class="section-title">Word cloud</h2>
+    <div class="wordcloud" role="img" aria-label="Word cloud">
+      <canvas id="wordcloud"></canvas>
+    </div>
+  </section>
+
+  <section class="quotes-section">
+    <h2 class="section-title">Quotes</h2>
+    <form class="search-box" role="search">
+      <input type="search" id="quote-search" placeholder="Search the quotes…" aria-label="Search quotes">
+    </form>
+    <ul id="quotes" class="quotes-list" aria-label="Quote gallery"></ul>
+  </section>
+
+  <footer class="site-footer">
+    <p id="piece-footer"></p>
+  </footer>
+
+  <script type="module">
+    const slug = new URLSearchParams(window.location.search).get("slug");
+
+    if (!slug) {
+      showError("No piece selected", "Pick one from the <a href=\"../index.html\">catalog</a>.");
+      if (window.Dom && window.Dom.applySiteMeta) {
+        window.Dom.applySiteMeta({ path: "/book/piece.html" });
+      }
+    } else {
+      Dom.hydratePiece(slug).then((data) => {
+        if (data && data.text && window.Dom && window.Dom.renderFullText) {
+          Dom.renderFullText(document.getElementById("full-text"), data.text, { collapsed: true });
+        }
+        if (data && data.text && window.Dom && window.Dom.renderWordcloud) {
+          const wcEl = document.getElementById("wordcloud") || document.querySelector(".wordcloud");
+          Dom.renderWordcloud(wcEl, data.text, { title: data.title });
+        }
+      }).catch((err) => {
+        console.error("classic-byte:", err);
+        showError("Piece not found", `Could not load <strong>${Dom._esc(slug)}</strong>. <a href="../index.html">Back to catalog</a>.`);
+      });
+    }
+
+    function showError(heading, detail) {
+      document.getElementById("piece-title").textContent = heading;
+      document.getElementById("piece-subtitle").innerHTML = detail;
+      document.querySelector(".text-excerpt").style.display = "none";
+      const fullTextSec = document.querySelector(".full-text-section");
+      if (fullTextSec) fullTextSec.style.display = "none";
+      document.querySelector(".wordcloud-section").style.display = "none";
+      document.querySelector(".quotes-section").style.display = "none";
+      document.title = heading + " — Classic Byte";
+    }
+
+    /* Lazy-load Fuse.js only when the search input is focused */
+    const searchEl = document.getElementById("quote-search");
+    if (searchEl) {
+      searchEl.addEventListener("focus", function loadFuse() {
+        if (!window.Fuse) {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js";
+          document.head.appendChild(s);
+        }
+        searchEl.removeEventListener("focus", loadFuse);
+      }, { once: true });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "slug": "death-be-not-proud",
+  "title": "Death Be Not Proud",
+  "author": "John Donne",
+  "year": 1633,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1633",
+    "donne",
+    "sonnet",
+    "death",
+    "faith",
+    "metaphysical"
+  ],
+  "form": "Holy Sonnet",
+  "meter": "Iambic pentameter",
+  "era": "Metaphysical",
+  "themes": [
+    "Death",
+    "Faith",
+    "Immortality"
+  ],
+  "first_line": "Death, be not proud, though some have called thee",
+  "remark": "A direct apostrophe to Death that strips it of its terror: death is a slave to fate, chance, kings, and desperate men, and will itself die when the soul wakes eternally. One of the Holy Sonnets (Holy Sonnet X), first printed in 1633.",
+  "remark_source": "Classic Byte editorial note",
+  "text": "Death, be not proud, though some have called thee\nMighty and dreadful, for thou art not so;\nFor those whom thou think'st thou dost overthrow,\nDie not, poor Death, nor yet canst thou kill me.\nFrom rest and sleep, which but thy pictures be,\nMuch pleasure, then from thee, much more must flow,\nAnd soonest our best men with thee do go,\nRest of their bones, and soul's delivery.\nThou art slave to Fate, Chance, kings, and desperate men,\nAnd dost with poison, war, and sickness dwell,\nAnd poppy, or charms can make us sleep as well,\nAnd better than thy stroke; why swell'st thou then;\nOne short sleep past, we wake eternally,\nAnd death shall be no more; Death, thou shalt die.",
+  "quotes": [
+    {
+      "text": "Death, be not proud, though some have called thee / Mighty and dreadful, for thou art not so;",
+      "line": 1,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    },
+    {
+      "text": "For those whom thou think'st thou dost overthrow / Die not, poor Death, nor yet canst thou kill me.",
+      "line": 3,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    },
+    {
+      "text": "From rest and sleep, which but thy pictures be, / Much pleasure; then from thee much more must flow,",
+      "line": 5,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    },
+    {
+      "text": "And soonest our best men with thee do go, / Rest of their bones, and soul's delivery.",
+      "line": 7,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    },
+    {
+      "text": "Thou art slave to Fate, Chance, kings, and desperate men,",
+      "line": 9,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    },
+    {
+      "text": "And dost with poison, war, and sickness dwell,",
+      "line": 10,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    },
+    {
+      "text": "And poppy, or charms can make us sleep as well, / And better than thy stroke; why swell'st thou then;",
+      "line": 11,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    },
+    {
+      "text": "One short sleep past, we wake eternally / And death shall be no more; Death, thou shalt die.",
+      "line": 13,
+      "author": "John Donne",
+      "title": "Death Be Not Proud"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": null,
+    "source": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Holy_Sonnets/Holy_Sonnet_10",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "Holy Sonnet X, first printed in Songs and Sonnets (1633), posthumously. Spelling lightly modernized from the Wikisource transcription of the 1633 text; punctuation minimally normalized. Public domain worldwide."
+  },
+  "ogImage": "/assets/og/death-be-not-proud.png"
+}

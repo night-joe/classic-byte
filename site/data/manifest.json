@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "raven",
+    "title": "The Raven",
+    "author": "Edgar Allan Poe",
+    "year": 1845,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "poe",
+      "gothic",
+      "nevermore"
+    ],
+    "status": "ready",
+    "readership": {
+      "share": 48.2,
+      "trend": "+12.3%",
+      "direction": "up",
+      "rank": 1,
+      "reads7d": 1284
+    }
+  },
+  {
+    "slug": "stopping-by-woods",
+    "title": "Stopping by Woods on a Snowy Evening",
+    "author": "Robert Frost",
+    "year": 1923,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "frost",
+      "nature",
+      "duty",
+      "modernism"
+    ],
+    "status": "ready",
+    "readership": {
+      "share": 24.5,
+      "trend": "+6.8%",
+      "direction": "up",
+      "rank": 2,
+      "reads7d": 652
+    }
+  },
+  {
+    "slug": "road-not-taken",
+    "title": "The Road Not Taken",
+    "author": "Robert Frost",
+    "year": 1916,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "frost",
+      "choice",
+      "narrative",
+      "modernism"
+    ],
+    "status": "ready",
+    "readership": {
+      "share": 14.1,
+      "trend": "-2.4%",
+      "direction": "down",
+      "rank": 3,
+      "reads7d": 376
+    }
+  },
+  {
+    "slug": "sonnet-18",
+    "title": "Sonnet 18",
+    "author": "William Shakespeare",
+    "year": 1609,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "shakespeare",
+      "sonnet",
+      "love",
+      "time",
+      "renaissance"
+    ],
+    "status": "ready",
+    "readership": {
+      "share": 8.7,
+      "trend": "+1.9%",
+      "direction": "up",
+      "rank": 4,
+      "reads7d": 232
+    }
+  },
+  {
+    "slug": "death-be-not-proud",
+    "title": "Death Be Not Proud",
+    "author": "John Donne",
+    "year": 1633,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "donne",
+      "sonnet",
+      "death",
+      "faith",
+      "metaphysical"
+    ],
+    "status": "ready",
+    "readership": {
+      "share": 4.5,
+      "trend": "-0.8%",
+      "direction": "down",
+      "rank": 5,
+      "reads7d": 120
+    }
+  }
+]
