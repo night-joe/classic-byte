@@ -1,0 +1,383 @@
+/*
+ * Classic Byte — Quote Share Cards & Actions
+ *
+ * Styles for per-quote action buttons (rich copy, share card modal, jump to line)
+ * and the Quote Share Card studio modal.
+ * Supports both Warm Dusty Library / Broadsheet Day Mode and Midnight Library Dark Mode.
+ */
+
+/* --------------------------------------------------------- Quote card tweaks */
+.quote-card {
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quote-card.quote-card-highlight {
+  border-color: var(--old-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--old-gold) 25%, transparent);
+  animation: quote-pulse 2.2s ease-out;
+}
+
+@keyframes quote-pulse {
+  0%   { box-shadow: 0 0 0 5px color-mix(in srgb, var(--old-gold) 45%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.quote-card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.quote-card-footer .quote-card-attribution {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.quote-card-footer .q-cite {
+  margin-top: 0;
+}
+
+.quote-card-footer .q-meta {
+  margin-top: 0.2rem;
+}
+
+/* ----------------------------------------------------------- Action toolbar */
+.quote-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.quote-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.32rem 0.68rem;
+  border: 1px solid var(--dust);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-light);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.quote-action-btn svg {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+}
+
+.quote-action-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  background: color-mix(in srgb, var(--bg) 88%, var(--terracotta) 12%);
+}
+
+.quote-action-btn:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.quote-action-btn.is-copied {
+  border-color: #0b733b;
+  color: #0b733b;
+  background: color-mix(in srgb, var(--bg) 90%, #0b733b 10%);
+}
+
+/* -------------------------------------------------------- Share Card Modal */
+.quote-share-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(18, 16, 14, 0.72);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.quote-share-backdrop.is-open {
+  opacity: 1;
+}
+
+.quote-share-backdrop[hidden] {
+  display: none;
+}
+
+.quote-share-dialog {
+  width: min(740px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--dust);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 1.35rem 1.5rem 1.45rem;
+}
+
+.quote-share-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--dust);
+}
+
+.quote-share-title-group {
+  min-width: 0;
+}
+
+.quote-share-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.quote-share-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-light);
+}
+
+.quote-share-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--dust);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.quote-share-close:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.quote-share-close:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.quote-share-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.quote-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--dust);
+}
+
+.quote-theme-pill {
+  border: none;
+  border-radius: 999px;
+  padding: 0.32rem 0.8rem;
+  background: transparent;
+  color: var(--ink-light);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.quote-theme-pill.is-active {
+  background: var(--terracotta);
+  color: #ffffff;
+}
+
+.quote-theme-pill:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.quote-share-dims {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  letter-spacing: 0.03em;
+}
+
+.quote-share-preview-wrap {
+  border: 1px solid var(--dust);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.quote-share-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+}
+
+.quote-share-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.quote-modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--dust-gray);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.quote-modal-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.quote-modal-btn:hover {
+  border-color: var(--old-gold);
+  color: var(--terracotta);
+}
+
+.quote-modal-btn.is-primary {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #ffffff;
+}
+
+.quote-modal-btn.is-primary:hover {
+  background: color-mix(in srgb, var(--terracotta) 88%, black);
+  border-color: color-mix(in srgb, var(--terracotta) 88%, black);
+  color: #ffffff;
+}
+
+.quote-modal-btn:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.quote-share-status {
+  min-height: 1.25em;
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-light);
+}
+
+.quote-share-status.is-error {
+  color: var(--terracotta);
+}
+
+/* ----------------------------------------------------- Midnight Library Dark */
+:root[data-theme="dark"] .quote-action-btn {
+  background: var(--bg);
+  border-color: var(--dust);
+  color: var(--ink-light);
+}
+
+:root[data-theme="dark"] .quote-action-btn:hover {
+  border-color: var(--old-gold);
+  color: var(--old-gold);
+  background: color-mix(in srgb, var(--bg) 88%, var(--old-gold) 12%);
+}
+
+:root[data-theme="dark"] .quote-action-btn.is-copied {
+  border-color: #34d399;
+  color: #34d399;
+  background: color-mix(in srgb, var(--bg) 90%, #34d399 10%);
+}
+
+:root[data-theme="dark"] .quote-theme-pill.is-active {
+  background: var(--old-gold);
+  color: #1a1612;
+}
+
+:root[data-theme="dark"] .quote-modal-btn.is-primary {
+  background: var(--old-gold);
+  border-color: var(--old-gold);
+  color: #1a1612;
+}
+
+:root[data-theme="dark"] .quote-modal-btn.is-primary:hover {
+  background: color-mix(in srgb, var(--old-gold) 88%, white);
+  border-color: color-mix(in srgb, var(--old-gold) 88%, white);
+  color: #1a1612;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .quote-action-btn:hover {
+    border-color: var(--old-gold);
+    color: var(--old-gold);
+    background: color-mix(in srgb, var(--bg) 88%, var(--old-gold) 12%);
+  }
+  :root:not([data-theme="light"]) .quote-action-btn.is-copied {
+    border-color: #34d399;
+    color: #34d399;
+    background: color-mix(in srgb, var(--bg) 90%, #34d399 10%);
+  }
+  :root:not([data-theme="light"]) .quote-theme-pill.is-active {
+    background: var(--old-gold);
+    color: #1a1612;
+  }
+  :root:not([data-theme="light"]) .quote-modal-btn.is-primary {
+    background: var(--old-gold);
+    border-color: var(--old-gold);
+    color: #1a1612;
+  }
+}
+
+/* --------------------------------------------------------------- Responsive */
+@media (max-width: 600px) {
+  .quote-share-dialog {
+    padding: 1rem 1rem 1.15rem;
+  }
+  .quote-share-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .quote-modal-btn {
+    justify-content: center;
+  }
+}

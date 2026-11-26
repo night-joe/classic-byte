@@ -1,0 +1,47 @@
+# Classic Byte — Cloudflare Pages headers
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+# Note: Only honoured by Cloudflare Pages (ignored by local python -m http.server).
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# HTML entry points — always revalidate so deploys and edge middleware metadata stay fresh
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/book/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Redirect stub — reinforce noindex alongside <meta name="robots"> and _redirects 301
+/book/raven.html
+  X-Robots-Tag: noindex, follow
+
+# Unhashed CSS and ES modules (zero build step) — fast repeat loads without year-long stale assets
+/*.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/app/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# Catalog manifest, site config, and literary piece JSON
+/data/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# Share cards and static images
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Search engine crawl metadata
+/sitemap.xml
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/robots.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
