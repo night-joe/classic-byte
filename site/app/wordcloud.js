@@ -62,13 +62,28 @@ function getMeasureContext() {
   return measureCanvasCtx;
 }
 
-function measureTextWidth(word, fontSize, fontStack) {
+function measureWordDimensions(word, fontSize, fontStack) {
   const ctx = getMeasureContext();
   if (ctx) {
-    ctx.font = `${fontSize}px ${fontStack}`;
-    return ctx.measureText(word).width;
+    ctx.font = `500 ${fontSize}px ${fontStack}`;
+    const m = ctx.measureText(word);
+    const inkW =
+      Number.isFinite(m.actualBoundingBoxLeft) && Number.isFinite(m.actualBoundingBoxRight)
+        ? m.actualBoundingBoxLeft + m.actualBoundingBoxRight
+        : 0;
+    const inkH =
+      Number.isFinite(m.actualBoundingBoxAscent) && Number.isFinite(m.actualBoundingBoxDescent)
+        ? m.actualBoundingBoxAscent + m.actualBoundingBoxDescent
+        : 0;
+    return {
+      width: Math.max(m.width, inkW),
+      height: Math.max(fontSize * 1.05, inkH)
+    };
   }
-  return word.length * fontSize * 0.54;
+  return {
+    width: word.length * fontSize * 0.58,
+    height: fontSize * 1.1
+  };
 }
 
 /* ----------------------------------------------------------- Word Frequencies */
@@ -142,75 +157,103 @@ function formatExcerptWithHighlight(excerpt, word) {
  * @returns {Array<object>}
  */
 export function layoutWords(items, opts = {}) {
+  if (!Array.isArray(items) || items.length === 0) return [];
+
   const W = opts.width || 800;
   const H = opts.height || 420;
-  const padding = opts.padding !== undefined ? opts.padding : 6;
+  const margin = opts.margin !== undefined ? opts.margin : 16;
   const seed = opts.seed || 0;
   const fontStack = opts.fontFamily || FONT_STACK;
-
-  const occupied = [];
-  const isFree = (x, y, w, h) =>
-    occupied.every((o) => x >= o.x + o.w || x + w <= o.x || y >= o.y + o.h || y + h <= o.y);
+  const obstacles = Array.isArray(opts.obstacles) ? opts.obstacles : [];
 
   const total = items.length;
   const maxC = items[0]?.count || 1;
-  const minFontSize = opts.minFontSize || (total < 25 ? 18 : 13);
-  const maxFontSize = opts.maxFontSize || (total < 25 ? 56 : (total < 45 ? 50 : 44));
+  const minC = items[total - 1]?.count || 1;
+  const hasExplicitSizing =
+    opts.minFontSize !== undefined ||
+    opts.maxFontSize !== undefined ||
+    opts.padding !== undefined;
 
-  const placed = [];
-  const angleSeed = ((seed * 1.6180339887) % (2 * Math.PI));
+  const baseMinFont = opts.minFontSize ?? (total < 25 ? 20 : (total <= 50 ? 17 : 15));
+  const baseMaxFont = opts.maxFontSize ?? (total < 25 ? 58 : (total <= 50 ? 50 : 46));
+  const basePadding = opts.padding !== undefined ? opts.padding : (total < 25 ? 14 : (total <= 50 ? 10.5 : 8.5));
 
-  for (let i = 0; i < items.length; i++) {
-    const { text: word, count } = items[i];
+  const angleSeed = (seed * 1.6180339887) % (2 * Math.PI);
+  const spiralStep = opts.spiralStep || 4.8;
+  const dTheta = opts.dTheta || 0.31;
+  const maxSteps = opts.maxSteps || 4500;
+  const scales = hasExplicitSizing ? [1] : [1, 0.94, 0.88, 0.82, 0.76];
 
-    const t = maxC > 1 ? (count - 1) / (maxC - 1) : 0.5;
-    const size = Math.round(minFontSize + Math.pow(t, 0.65) * (maxFontSize - minFontSize));
+  let bestPlaced = [];
 
-    const textW = measureTextWidth(word, size, fontStack);
-    const boxW = Math.ceil(textW + padding * 2);
-    const boxH = Math.ceil(size * 1.15 + padding);
+  for (const scale of scales) {
+    const occupied = obstacles.map((o) => ({ x: o.x, y: o.y, w: o.w, h: o.h }));
+    const isFree = (x, y, w, h) =>
+      occupied.every((o) => x >= o.x + o.w || x + w <= o.x || y >= o.y + o.h || y + h <= o.y);
 
-    // Subtle angle on ~1 in 5 words for an organic bookish look
-    let angleDeg = 0;
-    if (i > 2 && (i + Math.floor(seed * 7)) % 5 === 0) {
-      angleDeg = (i % 2 === 0 ? 6 : -6);
-    }
+    const minFontSize = baseMinFont * scale;
+    const maxFontSize = Math.max(minFontSize, baseMaxFont * scale);
+    const padX = Math.max(2, basePadding * 1.1 * scale);
+    const padY = Math.max(2, basePadding * 0.95 * scale);
+    const placed = [];
 
-    const rad = (angleDeg * Math.PI) / 180;
-    const cos = Math.abs(Math.cos(rad));
-    const sin = Math.abs(Math.sin(rad));
-    const bw = Math.ceil(boxW * cos + boxH * sin);
-    const bh = Math.ceil(boxW * sin + boxH * cos);
+    for (let i = 0; i < total; i++) {
+      const { text: word, count } = items[i];
+      const t = maxC > minC ? (count - minC) / (maxC - minC) : 0.5;
+      const size = Math.round(minFontSize + Math.pow(t, 0.65) * (maxFontSize - minFontSize));
 
-    let isPlaced = false;
-    const spiralStep = opts.spiralStep || 5.6;
-    const dTheta = opts.dTheta || 0.38;
+      const dim = measureWordDimensions(word, size, fontStack);
+      const boxW = Math.ceil(dim.width + padX * 2);
+      const boxH = Math.ceil(dim.height + padY * 2);
 
-    for (let step = 0; step < 3200 && !isPlaced; step++) {
-      const r = Math.sqrt(step) * spiralStep;
-      const theta = step * dTheta + angleSeed;
+      // Subtle angle on ~1 in 5 words for an organic bookish look
+      let angleDeg = 0;
+      if (i > 2 && (i + Math.floor(seed * 7)) % 5 === 0) {
+        angleDeg = i % 2 === 0 ? 6 : -6;
+      }
 
-      // Elliptical stretch matching 800:420 aspect ratio
-      const x = W / 2 + r * 1.38 * Math.cos(theta) - bw / 2;
-      const y = H / 2 + r * 0.82 * Math.sin(theta) - bh / 2;
+      const rad = (angleDeg * Math.PI) / 180;
+      const cos = Math.abs(Math.cos(rad));
+      const sin = Math.abs(Math.sin(rad));
+      const bw = Math.ceil(boxW * cos + boxH * sin);
+      const bh = Math.ceil(boxW * sin + boxH * cos);
 
-      if (x >= 12 && y >= 12 && x + bw <= W - 12 && y + bh <= H - 12 && isFree(x, y, bw, bh)) {
-        occupied.push({ x, y, w: bw, h: bh });
-        placed.push({
-          word,
-          count,
-          size,
-          angleDeg,
-          x: Math.round(x + bw / 2),
-          y: Math.round(y + bh / 2),
-          colorIndex: (i + Math.floor(seed * 3)) % WORDCLOUD_PALETTE.length
-        });
-        isPlaced = true;
+      let isPlaced = false;
+      for (let step = 0; step < maxSteps && !isPlaced; step++) {
+        const r = Math.sqrt(step) * spiralStep;
+        const theta = step * dTheta + angleSeed;
+
+        // Elliptical stretch matching 800:420 aspect ratio
+        const x = W / 2 + r * 1.42 * Math.cos(theta) - bw / 2;
+        const y = H / 2 + r * 0.80 * Math.sin(theta) - bh / 2;
+
+        if (
+          x >= margin &&
+          y >= margin &&
+          x + bw <= W - margin &&
+          y + bh <= H - margin &&
+          isFree(x, y, bw, bh)
+        ) {
+          occupied.push({ x, y, w: bw, h: bh });
+          placed.push({
+            word,
+            count,
+            size,
+            angleDeg,
+            x: Math.round(x + bw / 2),
+            y: Math.round(y + bh / 2),
+            colorIndex: (i + Math.floor(seed * 3)) % WORDCLOUD_PALETTE.length
+          });
+          isPlaced = true;
+        }
       }
     }
+
+    if (placed.length === total) return placed;
+    if (placed.length > bestPlaced.length) bestPlaced = placed;
   }
 
-  return placed;
+  return bestPlaced;
 }
 
 /* ---------------------------------------------------- Scroll & Jump to Text */
@@ -340,17 +383,26 @@ export function renderWordcloud(target, text, opts = {}) {
 
   // Function to build SVG markup for given seed
   function buildSvgMarkup(seed) {
-    const placed = layoutWords(items, { ...opts, seed });
+    const layoutOpts = {
+      ...opts,
+      seed,
+      obstacles: opts.obstacles !== undefined ? opts.obstacles : [{ x: 648, y: 0, w: 152, h: 62 }]
+    };
+    const placed = layoutWords(items, layoutOpts);
 
     const textNodes = placed.map((p) => {
-      const transform = p.angleDeg !== 0 ? ` transform="rotate(${p.angleDeg} ${p.x} ${p.y})"` : "";
-      return `<text class="word-item wc-c-${p.colorIndex}" ` +
+      const textEl = `<text class="word-item wc-c-${p.colorIndex}" ` +
         `x="${p.x}" y="${p.y}" font-size="${p.size}" ` +
         `tabindex="0" role="button" ` +
         `aria-label="${escapeHtml(p.word)} (${p.count} occurrence${p.count > 1 ? "s" : ""})" ` +
         `data-word="${escapeHtml(p.word)}" data-count="${p.count}"` +
-        `${transform} fill="${WORDCLOUD_PALETTE[p.colorIndex]}">` +
+        ` fill="${WORDCLOUD_PALETTE[p.colorIndex]}">` +
         `${escapeHtml(p.word)}</text>`;
+      // Wrap rotated words in <g> so SVG rotation uses viewBox coordinates while
+      // CSS hover/focus scale on .word-item uses fill-box center without pivot drift.
+      return p.angleDeg !== 0
+        ? `<g class="word-rotate" transform="rotate(${p.angleDeg} ${p.x} ${p.y})">${textEl}</g>`
+        : textEl;
     }).join("\n    ");
 
     return `<svg class="wordcloud-svg" viewBox="0 0 800 420" ` +
@@ -442,45 +494,49 @@ export function renderWordcloud(target, text, opts = {}) {
     tooltip.setAttribute("aria-hidden", "true");
   }
 
-  // Delegated events on svgWrap
-  svgWrap.addEventListener("mouseover", (e) => {
-    const textNode = e.target.closest(".word-item");
-    if (textNode) showTooltipForWord(textNode);
-  });
+  svgWrap._wcHandlers = { showTooltipForWord, hideTooltip };
 
-  svgWrap.addEventListener("mouseout", (e) => {
-    const textNode = e.target.closest(".word-item");
-    if (textNode) hideTooltip();
-  });
+  // Bind delegated events on svgWrap once so re-renders never duplicate listeners
+  if (!svgWrap._wcListenersBound) {
+    svgWrap._wcListenersBound = true;
 
-  svgWrap.addEventListener("focusin", (e) => {
-    const textNode = e.target.closest(".word-item");
-    if (textNode) showTooltipForWord(textNode);
-  });
+    svgWrap.addEventListener("mouseover", (e) => {
+      const textNode = e.target.closest(".word-item");
+      if (textNode) svgWrap._wcHandlers?.showTooltipForWord(textNode);
+    });
 
-  svgWrap.addEventListener("focusout", (e) => {
-    const textNode = e.target.closest(".word-item");
-    if (textNode) hideTooltip();
-  });
+    svgWrap.addEventListener("mouseout", (e) => {
+      const textNode = e.target.closest(".word-item");
+      if (textNode) svgWrap._wcHandlers?.hideTooltip();
+    });
 
-  svgWrap.addEventListener("click", (e) => {
-    const textNode = e.target.closest(".word-item");
-    if (textNode) {
-      const word = textNode.dataset.word;
-      jumpToWordInText(word);
-    }
-  });
+    svgWrap.addEventListener("focusin", (e) => {
+      const textNode = e.target.closest(".word-item");
+      if (textNode) svgWrap._wcHandlers?.showTooltipForWord(textNode);
+    });
 
-  svgWrap.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
+    svgWrap.addEventListener("focusout", (e) => {
+      const textNode = e.target.closest(".word-item");
+      if (textNode) svgWrap._wcHandlers?.hideTooltip();
+    });
+
+    svgWrap.addEventListener("click", (e) => {
       const textNode = e.target.closest(".word-item");
       if (textNode) {
-        e.preventDefault();
-        const word = textNode.dataset.word;
-        jumpToWordInText(word);
+        jumpToWordInText(textNode.dataset.word);
       }
-    }
-  });
+    });
+
+    svgWrap.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const textNode = e.target.closest(".word-item");
+        if (textNode) {
+          e.preventDefault();
+          jumpToWordInText(textNode.dataset.word);
+        }
+      }
+    });
+  }
 
   // Shuffle button handler
   shuffleBtn.onclick = () => {

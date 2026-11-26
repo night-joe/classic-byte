@@ -86,10 +86,6 @@
         if (data && data.text && window.Dom && window.Dom.renderFullText) {
           Dom.renderFullText(document.getElementById("full-text"), data.text, { collapsed: true });
         }
-        if (data && data.text && window.Dom && window.Dom.renderWordcloud) {
-          const wcEl = document.getElementById("wordcloud") || document.querySelector(".wordcloud");
-          Dom.renderWordcloud(wcEl, data.text, { title: data.title });
-        }
         if (window.Dom && window.Dom.scrollToQuoteHash) {
           Dom.scrollToQuoteHash();
         }
