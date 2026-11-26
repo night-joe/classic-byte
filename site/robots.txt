@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://classic-byte.pages.dev/sitemap.xml
+Sitemap: https://classic-byte.joe-evil.workers.dev/sitemap.xml

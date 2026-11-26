@@ -7,7 +7,7 @@ Design: **broadsheet newsprint by day · Midnight Library dark mahogany by night
 
 ## Current state (v1)
 
-- **Batches 1–4 + 5.1–5.5 complete** (23–26 Nov 2026): universal piece page + manifest, stanza-aware reading room, Midnight Library dark mode, SVG wordcloud, catalog search/filter/sort, ES module refactor, broadsheet masthead + readership ticker + sticky roll-up, v0.2 extraction pipeline, single-source site config (`site/data/site.json`, default OG card, runtime + synced static canonical/OG tags), generated `site/sitemap.xml` + `site/robots.txt`, per-piece OG/Twitter edge rewriting (`functions/book/_middleware.js`) + per-piece OG share cards (`site/assets/og/{slug}.png`), Cloudflare Pages `site/_headers` (security + caching rules), and quote share cards (`site/app/quote-card.js` + `site/quote-card.css` with 1200×630 PNG export, rich copy, and `#quote-line-N` deep links).
+- **Batches 1–4 + 5.1–5.5 complete + live Workers deploy** (23–26 Nov 2026): universal piece page + manifest, stanza-aware reading room, Midnight Library dark mode, SVG wordcloud, catalog search/filter/sort, ES module refactor, broadsheet masthead + readership ticker + sticky roll-up, v0.2 extraction pipeline, single-source site config (`site/data/site.json` pointing to `https://classic-byte.joe-evil.workers.dev`, default OG card, runtime + synced static canonical/OG tags), generated `site/sitemap.xml` + `site/robots.txt`, per-piece OG/Twitter edge rewriting (`wrangler.jsonc` + `functions/worker.js` + `functions/book/_middleware.js`) + per-piece OG share cards (`site/assets/og/{slug}.png`), Cloudflare `site/_headers` (security + caching rules), and quote share cards (`site/app/quote-card.js` + `site/quote-card.css` with 1200×630 PNG export, rich copy, and `#quote-line-N` deep links).
 - **Catalog: 5 of 5 pieces fully extracted** with lined quotes, including The Raven (Gutenberg #1065, 108 lines). Details in `implementation.md`.
 
 ## v1 Pieces (5)
@@ -56,12 +56,12 @@ The readership ticker currently shows **sample data**: seeded baseline shares bl
 
 The order matters, and the domain comes **last**, not first. The site can go live, get indexed, and be shared on a free `*.pages.dev` subdomain while the domain question is still open.
 
-1. **Deploy now, free** — `npx wrangler pages deploy site` (or connect the GitHub repo in the Cloudflare dashboard for auto-deploy on push). This already yields a public URL like `https://classic-byte.pages.dev`. No domain, no card.
+1. **Deploy now, free** — `npx wrangler deploy` (or connect the GitHub repo in Cloudflare Workers Builds for auto-deploy on push). Live preview URL: `https://classic-byte.joe-evil.workers.dev`. No domain, no card.
 2. **Then decide the domain.** Nothing in steps 1 or 3 depends on it.
-3. **Attach the domain** — Cloudflare Pages → project → *Custom domains* → add the name. If the domain's DNS is already on Cloudflare, it configures itself; if it is registered elsewhere (Namecheap, Porkbun, BigRock/GoDaddy for `.in`), either move the nameservers to Cloudflare or add the `CNAME` record the dashboard tells you to.
+3. **Attach the domain** — Cloudflare dashboard → Worker (`classic-byte`) → *Settings → Domains & Routes* → *Add Custom Domain*. If the domain's DNS is already on Cloudflare, it configures itself; if it is registered elsewhere (Namecheap, Porkbun, BigRock/GoDaddy for `.in`), either move the nameservers to Cloudflare or add the `CNAME` record the dashboard tells you to.
 4. **Wait for the certificate** — automatic, usually minutes. Then force HTTPS.
 5. **Point the code at it** — set `baseUrl` in `site/data/site.json` (created in Batch 5.1) and run `python scripts/sync_site.py`. This is what makes canonical URLs, `og:url`, the sitemap, and `robots.txt` correct. **One value, one file** — this is why 5.1 exists.
-6. **Handle the old `*.pages.dev` host** — it stays live after you attach a domain, and it cannot be 301'd from `_redirects` (**Cloudflare does not support domain-level redirects in `_redirects`**). The correct fix is the `rel="canonical"` tag pointing at the custom domain, which 5.1 emits from `baseUrl` (both statically via `scripts/sync_site.py` and at runtime via `site/app/site-config.js`); that consolidates ranking without needing host-level rules. A proxy Worker for a hard host 301 is possible later but is not worth the complexity for v1.
+6. **Handle the old `*.workers.dev` host** — it stays live unless disabled in *Domains & Routes*, and it cannot be 301'd from `_redirects` (**`_redirects` does not match hostnames**). The correct fix is the `rel="canonical"` tag pointing at the custom domain, which 5.1 emits from `baseUrl` (both statically via `scripts/sync_site.py` and at runtime via `site/app/site-config.js`), or disabling the `*.workers.dev` route once the custom domain is live.
 
 > **Key point:** steps 1–2 mean the site can be published and shared *this week*. The domain is a naming decision, not a launch blocker. Do not stall Batch 5 waiting on it.
 
@@ -74,8 +74,8 @@ The order matters, and the domain comes **last**, not first. The site can go liv
 | Nov 25 | ✅ Batch 5.1 — `site/data/site.json`, default OG share card, canonical/OG wiring & `sync_site.py` |
 | Nov 25 | ✅ Batch 5.2 — `scripts/generate_sitemap.py`, `site/sitemap.xml`, `site/robots.txt` (excludes `raven.html`) |
 | Nov 25 | ✅ Batch 5.3 — per-piece OG/Twitter cards (`site/assets/og/{slug}.png`) & Cloudflare Pages edge middleware (`functions/book/_middleware.js`) |
-| Nov 26 | ✅ Batch 5.4–5.5 — `site/_headers` (security & caching rules) + quote share cards (`quote-card.js`, PNG export & rich copy) |
-| Dec | Early `*.pages.dev` deploy so the site is live and indexable |
+| Nov 26 | ✅ Batch 5.4–5.5 — `site/_headers` + quote share cards; live Workers deploy (`https://classic-byte.joe-evil.workers.dev`) wired with `wrangler.jsonc` & `functions/worker.js` |
+| Dec | Early live indexing & smoke QA on `classic-byte.joe-evil.workers.dev` |
 | Jan | Mobile/a11y/performance audit; cross-browser pass |
 | Feb–Mar | **Launch** — real domain attached + Web Analytics |
 | Apr+ | v2 content (Sonnets 116/127/130, Wordsworth, The Good Morrow) |
