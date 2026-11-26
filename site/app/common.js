@@ -376,7 +376,7 @@
       const canvas = document.getElementById("wordcloud");
       const wordcloudFn = window.Dom?.renderWordcloud || renderWordcloud;
       if (canvas) {
-        requestAnimationFrame(() => wordcloudFn(canvas, data.text || ""));
+        requestAnimationFrame(() => wordcloudFn(canvas, data.text || "", { title: data.title }));
       }
 
       /* ----- quotes ----- */
