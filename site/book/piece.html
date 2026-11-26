@@ -27,12 +27,14 @@
 <link rel="stylesheet" href="../broadsheet.css">
 <link rel="stylesheet" href="../reading.css">
 <link rel="stylesheet" href="../wordcloud.css">
+<link rel="stylesheet" href="../quote-card.css">
 <script src="../app/theme-toggle.js"></script>
 <script src="../app/common.js"></script>
 <script src="../app/theme-toggle-nav.js" defer></script>
 <script type="module" src="../app/main.js"></script>
 <script type="module" src="../app/reading.js"></script>
 <script type="module" src="../app/wordcloud.js"></script>
+<script type="module" src="../app/quote-card.js"></script>
 </head>
 <body>
   <header class="site-header"></header>
@@ -87,6 +89,9 @@
         if (data && data.text && window.Dom && window.Dom.renderWordcloud) {
           const wcEl = document.getElementById("wordcloud") || document.querySelector(".wordcloud");
           Dom.renderWordcloud(wcEl, data.text, { title: data.title });
+        }
+        if (window.Dom && window.Dom.scrollToQuoteHash) {
+          Dom.scrollToQuoteHash();
         }
       }).catch((err) => {
         console.error("classic-byte:", err);

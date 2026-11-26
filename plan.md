@@ -1,13 +1,13 @@
 # Classic Byte — Implementation Plan (living doc)
 
-*Updated: 25 Nov 2026 · High-level charter. Sprint ledger lives in `implementation.md`.*
+*Updated: 26 Nov 2026 · High-level charter. Sprint ledger lives in `implementation.md`.*
 
 Interactive public-domain classics — quote vaults, stanza-aware reading rooms, SVG word clouds, catalog search.
 Design: **broadsheet newsprint by day · Midnight Library dark mahogany by night.**
 
 ## Current state (v1)
 
-- **Batches 1–4 + 5.1–5.3 complete** (23–25 Nov 2026): universal piece page + manifest, stanza-aware reading room, Midnight Library dark mode, SVG wordcloud, catalog search/filter/sort, ES module refactor, broadsheet masthead + readership ticker + sticky roll-up, v0.2 extraction pipeline, single-source site config (`site/data/site.json`, default OG card, runtime + synced static canonical/OG tags), generated `site/sitemap.xml` + `site/robots.txt`, and per-piece OG/Twitter edge rewriting (`functions/book/_middleware.js`) + per-piece OG share cards (`site/assets/og/{slug}.png`).
+- **Batches 1–4 + 5.1–5.5 complete** (23–26 Nov 2026): universal piece page + manifest, stanza-aware reading room, Midnight Library dark mode, SVG wordcloud, catalog search/filter/sort, ES module refactor, broadsheet masthead + readership ticker + sticky roll-up, v0.2 extraction pipeline, single-source site config (`site/data/site.json`, default OG card, runtime + synced static canonical/OG tags), generated `site/sitemap.xml` + `site/robots.txt`, per-piece OG/Twitter edge rewriting (`functions/book/_middleware.js`) + per-piece OG share cards (`site/assets/og/{slug}.png`), Cloudflare Pages `site/_headers` (security + caching rules), and quote share cards (`site/app/quote-card.js` + `site/quote-card.css` with 1200×630 PNG export, rich copy, and `#quote-line-N` deep links).
 - **Catalog: 5 of 5 pieces fully extracted** with lined quotes, including The Raven (Gutenberg #1065, 108 lines). Details in `implementation.md`.
 
 ## v1 Pieces (5)
@@ -74,7 +74,7 @@ The order matters, and the domain comes **last**, not first. The site can go liv
 | Nov 25 | ✅ Batch 5.1 — `site/data/site.json`, default OG share card, canonical/OG wiring & `sync_site.py` |
 | Nov 25 | ✅ Batch 5.2 — `scripts/generate_sitemap.py`, `site/sitemap.xml`, `site/robots.txt` (excludes `raven.html`) |
 | Nov 25 | ✅ Batch 5.3 — per-piece OG/Twitter cards (`site/assets/og/{slug}.png`) & Cloudflare Pages edge middleware (`functions/book/_middleware.js`) |
-| Dec | Batch 5.4+ — `_headers`, quote share cards (needs no domain) |
+| Nov 26 | ✅ Batch 5.4–5.5 — `site/_headers` (security & caching rules) + quote share cards (`quote-card.js`, PNG export & rich copy) |
 | Dec | Early `*.pages.dev` deploy so the site is live and indexable |
 | Jan | Mobile/a11y/performance audit; cross-browser pass |
 | Feb–Mar | **Launch** — real domain attached + Web Analytics |

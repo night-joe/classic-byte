@@ -157,7 +157,10 @@
      "to under until up very was we were what when where which while who will with would you your").split(" ")
   );
 
-  function quoteCard(q) {
+  function quoteCard(q, opts) {
+    if (typeof window !== "undefined" && window.Dom?.quoteCard && window.Dom.quoteCard !== quoteCard) {
+      return window.Dom.quoteCard(q, opts);
+    }
     const meta = [q.line ? `line ${q.line}` : null, q.bookshelf || q.page || null]
       .filter(Boolean).join(" · ");
     const cite = [q.author, q.title].filter(Boolean).join(", ");
@@ -190,6 +193,9 @@
   let quotes = [];
 
   function renderQuotes(listEl, data, opts = {}) {
+    if (typeof window !== "undefined" && window.Dom?.renderQuotes && window.Dom.renderQuotes !== renderQuotes) {
+      return window.Dom.renderQuotes(listEl, data, opts);
+    }
     if (!listEl) return;
     quotes = Array.isArray(data) ? data : (data?.quotes || []);
     listEl.innerHTML = "";

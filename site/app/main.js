@@ -8,6 +8,23 @@
 import { $, $$, esc, loadJson, STOPWORDS } from "./utils.js";
 import { renderNav, renderDustMotes, renderTags, formatEditionDate } from "./nav.js";
 import { renderQuotes, quoteCard, ensureFuse } from "./quotes.js";
+import {
+  CARD_WIDTH,
+  CARD_HEIGHT,
+  splitQuoteLines,
+  buildQuoteShareUrl,
+  formatRichQuote,
+  buildShareCardSpec,
+  wrapQuoteSegments,
+  copyTextWithFallback,
+  drawQuoteShareCard,
+  quoteShareCardToBlob,
+  downloadQuoteCardPng,
+  copyQuoteCardImage,
+  openQuoteShareModal,
+  jumpToQuoteLine,
+  scrollToQuoteHash
+} from "./quote-card.js";
 import { renderWordcloud, wordFrequencies } from "./wordcloud.js";
 import { renderReadershipTicker, recordPieceVisit, computeReadershipMetrics } from "./ticker.js";
 import {
@@ -23,6 +40,23 @@ import {
 export { $, $$, esc, loadJson, STOPWORDS };
 export { renderNav, renderDustMotes, renderTags, formatEditionDate };
 export { renderQuotes, quoteCard, ensureFuse };
+export {
+  CARD_WIDTH,
+  CARD_HEIGHT,
+  splitQuoteLines,
+  buildQuoteShareUrl,
+  formatRichQuote,
+  buildShareCardSpec,
+  wrapQuoteSegments,
+  copyTextWithFallback,
+  drawQuoteShareCard,
+  quoteShareCardToBlob,
+  downloadQuoteCardPng,
+  copyQuoteCardImage,
+  openQuoteShareModal,
+  jumpToQuoteLine,
+  scrollToQuoteHash
+};
 export { renderWordcloud, wordFrequencies };
 export { renderReadershipTicker, recordPieceVisit, computeReadershipMetrics };
 export {
@@ -83,7 +117,10 @@ export function hydratePiece(slug) {
   renderNav();
   renderDustMotes();
 
-  return loadJson(`../data/${encodeURIComponent(slug)}.json`).then((data) => {
+  return Promise.all([
+    loadJson(`../data/${encodeURIComponent(slug)}.json`),
+    loadSiteConfig().catch(() => null)
+  ]).then(([data, siteConfig]) => {
     /* ----- title bar / meta ----- */
     document.title = `${data.title} — ${data.author}, classic byte`;
 
@@ -126,7 +163,20 @@ export function hydratePiece(slug) {
     renderQuotes(
       document.getElementById("quotes"),
       data.quotes || [],
-      { searchEl: "#quote-search" }
+      {
+        searchEl: "#quote-search",
+        baseUrl: siteConfig?.baseUrl || "",
+        pdLabel,
+        piece: {
+          slug,
+          title: data.title,
+          author: data.author,
+          year: data.year,
+          form: data.form || data.type,
+          pdLabel,
+          baseUrl: siteConfig?.baseUrl || ""
+        }
+      }
     );
 
     /* ----- footer ----- */
@@ -215,6 +265,21 @@ export const Dom = {
   quoteCard,
   renderQuotes,
   ensureFuse,
+  CARD_WIDTH,
+  CARD_HEIGHT,
+  splitQuoteLines,
+  buildQuoteShareUrl,
+  formatRichQuote,
+  buildShareCardSpec,
+  wrapQuoteSegments,
+  copyTextWithFallback,
+  drawQuoteShareCard,
+  quoteShareCardToBlob,
+  downloadQuoteCardPng,
+  copyQuoteCardImage,
+  openQuoteShareModal,
+  jumpToQuoteLine,
+  scrollToQuoteHash,
   wordFrequencies,
   renderWordcloud,
   renderReadershipTicker,

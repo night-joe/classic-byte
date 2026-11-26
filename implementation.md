@@ -91,7 +91,7 @@ Bringing *The Economic Times* broadsheet newspaper aesthetic to Classic Byte Day
 
 - **Stdlib only:** replaced `requests` with `urllib.request` (the old script would have exited on import — `requests` is not installed in this environment).
 - **Mirror fallback:** tries `gutenberg.pglaf.org` first, then `www.gutenberg.org`; the main site is currently returning 503, the mirror is healthy.
-- **Encoding fix:** older Gutenberg files are CP1252, not UTF-8; decoding now tries UTF-8 then falls back cleanly instead of producing `�` mojibake.
+- **Encoding fix:** older Gutenberg files are CP1252, not UTF-8; decoding now tries UTF-8 then falls back cleanly instead of producing `` mojibake.
 - **Poem slicing:** anchor + optional end-marker + line cap, so a book source yields the poem body with stanza breaks intact.
 - **Wikisource support:** API `<poem>` extraction, nested template resolution (drop caps), and a per-piece replacement table for light spelling modernization.
 - **Editorial quotes:** curated lines (Notion favorite lines + well-known lines) matched by **exact whole-line sequence**, with line numbers aligned to the reading room's non-empty-line numbering.
@@ -160,11 +160,15 @@ Bringing *The Economic Times* broadsheet newspaper aesthetic to Classic Byte Day
   - Enforced exclusion of `noindex` HTML (`site/book/raven.html`), bare template (`site/book/piece.html`), and any non-`ready` manifest entries.
   - Generated `site/robots.txt` (`Allow: /` + `Sitemap: {baseUrl}/sitemap.xml`).
   - Wired `scripts/sync_site.py` (`--check` and sync) to also verify/update `site/sitemap.xml` and `site/robots.txt` so updating `baseUrl` in `site.json` remains one command.
-- [ ] Cloudflare Pages deployment configuration (`_headers`, static caching rules).
-- [ ] Social share card generation for quotes (`quote-card` image export or rich copy).
+- [x] **Task 5.4 — Cloudflare Pages deployment configuration (`site/_headers`)** ✅ *(Completed: 26 November 2026)*
+  - Added `site/_headers` with global security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Content-Security-Policy` allowing `cdn.jsdelivr.net` for Fuse.js, `static.cloudflareinsights.com` / `cloudflareinsights.com` for analytics, and `blob:`/`data:` for client-side quote card PNG exports).
+  - Configured tailored `Cache-Control` rules for zero-build unhashed assets: revalidating HTML (`/`, `/index.html`, `/book/*`), 1h + `stale-while-revalidate` for `/*.css`, `/app/*`, `/sitemap.xml`, and `/robots.txt`, 5m + `stale-while-revalidate` for `/data/*`, 24h + `stale-while-revalidate` for `/assets/*`, and `X-Robots-Tag: noindex, follow` on `/book/raven.html`.
+- [x] **Task 5.5 — Social share card generation for quotes (`quote-card` export & rich copy)** ✅ *(Completed: 26 November 2026)*
+  - Added `site/app/quote-card.js` and `site/quote-card.css` (re-exported through `site/app/main.js`, wired into `site/app/quotes.js`, `site/app/common.js`, and `site/book/piece.html`).
+  - Added per-quote actions: **Copy** (rich citation with preserved verse breaks, year/line attribution, and canonical `#quote-line-{N}` deep link), **In text** (auto-expands reading room and highlights the line in `#full-text`), and **Share card** (accessible modal rendering a 1200×630 Canvas PNG with Broadsheet Day / Midnight Library Night toggle, PNG download, clipboard image copy, rich text copy, and Web Share API support).
 - [ ] Wire real readership counter for ticker (replace baseline + `localStorage` sample data; see `plan.md` → "Ticker data honesty"). **Blocked** on choosing an analytics provider.
 - [ ] Optional: remove dead `PAGE_HOOKS.raven` in `site/app/main.js` / `site/app/common.js`.
 
 ---
 
-*Last Updated: 25 November 2026*
+*Last Updated: 26 November 2026*

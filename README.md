@@ -45,7 +45,9 @@ The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, an
 - `site/index.html` — catalog (search, filters, sorting)
 - `site/book/piece.html` — universal reading room (`?slug=...`)
 - `site/book/raven.html` — redirect stub → `piece.html?slug=raven`
+- `site/_headers` — Cloudflare Pages security headers and static caching rules
 - `site/_redirects` — Cloudflare Pages rules (301s)
+- `site/app/quote-card.js` — rich quote copy, `#quote-line-N` deep linking, and 1200×630 PNG quote share card generator
 - `site/data/manifest.json` — catalog source of truth
 - `site/data/site.json` — site config single source of truth (`baseUrl`, `siteName`, `defaultImage`)
 - `site/data/{slug}.json` — full text, curated quotes, metadata, PD record
