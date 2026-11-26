@@ -15,7 +15,7 @@ All 5 v1 pieces are ready in the catalog and fully extracted with lined quotes, 
 - SVG word cloud visualizer
 - Python 3 standard-library extract pipeline (`scripts/extract.py`) — no `pip install` needed
 - Sources: Project Gutenberg mirrors + Wikisource API
-- Cloudflare Pages (free static hosting)
+- `Cloudflare Workers / Pages` (free static hosting + edge middleware)
 
 ## Local development
 
@@ -55,7 +55,9 @@ The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, an
 - `site/assets/og/{slug}.png` — per-piece Open Graph / Twitter share card images
 - `site/sitemap.xml` — generated XML sitemap (excludes `raven.html` redirect stub)
 - `site/robots.txt` — crawler rules and `Sitemap:` pointer
-- `functions/book/_middleware.js` — Cloudflare Pages edge middleware injecting per-piece OG/Twitter tags for non-JS crawlers
+- `wrangler.jsonc` — Cloudflare Workers + Static Assets config (mounts `site/` and runs edge middleware on `/book/piece*`)
+- `functions/worker.js` — Cloudflare Worker entry point delegating to `functions/book/_middleware.js`
+- `functions/book/_middleware.js` — edge middleware injecting per-piece OG/Twitter tags for non-JS crawlers
 - `scripts/extract.py` — Gutenberg/Wikisource extract pipeline
 - `scripts/sync_site.py` — syncs static canonical/OG tags, sitemap, and `robots.txt` from `site.json`
 - `scripts/generate_sitemap.py` — generates `site/sitemap.xml` and `site/robots.txt`
@@ -69,10 +71,10 @@ Shakespeare, Donne, and Poe are public domain worldwide. The two Frost poems are
 
 ## Deploy (free)
 
-Cloudflare Pages (free static hosting):
+Cloudflare Workers + Static Assets (live at `https://classic-byte.joe-evil.workers.dev`, auto-deploys from GitHub `main`):
 
 ```bash
-npx wrangler pages deploy site
+npx wrangler deploy
 ```
 
 ## Tools in use
