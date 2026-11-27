@@ -255,17 +255,28 @@ def resolve_templates(text: str) -> str:
             value = args[-1].lower() if args else ""
         elif name in {"sp"}:
             value = "".join(args)
-        else:  # li, c, center, block center, and harmless unknowns
+        elif name in {"nop", "dhr", "rule", "block center/s", "block center/e"}:
+            value = ""
+        else:  # li, sc, c, center, block center, and harmless unknowns
             value = args[-1] if args else ""
         text = text[: match.start()] + value + text[match.end():]
 
 
 def poem_from_wikitext(wikitext: str) -> str:
-    wikitext = re.sub(r"<noinclude>.*?</noinclude>", "", wikitext, flags=re.S | re.I)
     match = re.search(r"<poem>(.*?)</poem>", wikitext, flags=re.S | re.I)
     if not match:
-        raise RuntimeError("no <poem> block found on Wikisource page")
-    body = resolve_templates(match.group(1))
+        match = re.search(
+            r"\{\{block center/s\}\}(.*?)\{\{block center/e\}\}",
+            wikitext,
+            flags=re.S | re.I,
+        )
+    if not match:
+        raise RuntimeError("no <poem> or block-center body found on Wikisource page")
+    body = match.group(1)
+    body = re.sub(r"<noinclude>.*?</noinclude>", "", body, flags=re.S | re.I)
+    body = re.sub(r"<ref\b[^>]*>.*?</ref>", "", body, flags=re.S | re.I)
+    body = resolve_templates(body)
+    body = re.sub(r"<br\s*/?>[ \t]*\r?\n", "\n", body, flags=re.I)
     body = re.sub(r"<br\s*/?>", "\n", body, flags=re.I)
     body = re.sub(r"<[^>]+>", "", body)
     return clean_text(html.unescape(body))
@@ -569,6 +580,240 @@ PIECES: dict[str, dict] = {
             "One short sleep past, we wake eternally / And death shall be no more; Death, thou shalt die.",
         ],
     },
+    "sonnet-27": {
+        "title": "Sonnet 27",
+        "author": "William Shakespeare",
+        "year": 1609,
+        "type": "poem",
+        "tags": ["poem", "1609", "shakespeare", "sonnet", "love", "solitude", "time", "renaissance"],
+        "manifest_tags": ["poem", "shakespeare", "sonnet", "love", "solitude", "renaissance"],
+        "form": "Shakespearean sonnet",
+        "meter": "Iambic pentameter",
+        "era": "Renaissance",
+        "themes": ["Love", "Solitude", "Time"],
+        "first_line": "Weary with toil, I haste me to my bed,",
+        "remark": (
+            "A meditation on restless love and sleepless nights. Explores the physical "
+            "exhaustion of day versus the mental journeying of night. The beloved's "
+            "image transforms darkness into beauty, like a jewel in night."
+        ),
+        "remark_source": "Notion — Poetry Database",
+        "jurisdiction": "Worldwide",
+        "pd_note": (
+            "First published in Shake-speares Sonnets (1609). Text from Project "
+            "Gutenberg #1041 (line 2 'respose' corrected to 'repose'). Public domain worldwide."
+        ),
+        "source": {
+            "kind": "gutenberg",
+            "gid": 1041,
+            "anchor": "Weary with toil, I haste me to my bed,",
+            "max_lines": 14,
+            "replacements": [("The dear respose", "The dear repose")],
+        },
+        "quotes": [
+            "Weary with toil, I haste me to my bed, / The dear repose for limbs with travel tir'd;",
+            "But then begins a journey in my head / To work my mind, when body's work's expired:",
+            "For then my thoughts, from far where I abide, / Intend a zealous pilgrimage to thee,",
+            "And keep my drooping eyelids open wide, / Looking on darkness which the blind do see:",
+            "Save that my soul's imaginary sight / Presents thy shadow to my sightless view,",
+            "Which, like a jewel hung in ghastly night, / Makes black night beauteous, and her old face new.",
+            "Lo! thus, by day my limbs, by night my mind, / For thee, and for myself, no quiet find.",
+        ],
+    },
+    "sonnet-116": {
+        "title": "Sonnet 116",
+        "author": "William Shakespeare",
+        "year": 1609,
+        "type": "poem",
+        "tags": ["poem", "1609", "shakespeare", "sonnet", "love", "time", "mortality", "renaissance"],
+        "manifest_tags": ["poem", "shakespeare", "sonnet", "love", "time", "renaissance"],
+        "form": "Shakespearean sonnet",
+        "meter": "Iambic pentameter",
+        "era": "Renaissance",
+        "themes": ["Love", "Time", "Mortality"],
+        "first_line": "Let me not to the marriage of true minds",
+        "remark": (
+            "A concise definition of ideal love as constant, unfaltering union. It holds "
+            "that true love guides beyond circumstance and time, fixed like a lighthouse "
+            "and the North Star. First printed in the 1609 Quarto, likely written in the 1590s."
+        ),
+        "remark_source": "Notion — Poetry Database",
+        "jurisdiction": "Worldwide",
+        "pd_note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide.",
+        "source": {
+            "kind": "gutenberg",
+            "gid": 1041,
+            "anchor": "Let me not to the marriage of true minds",
+            "max_lines": 14,
+        },
+        "quotes": [
+            "Let me not to the marriage of true minds / Admit impediments. Love is not love",
+            "Which alters when it alteration finds, / Or bends with the remover to remove:",
+            "O, no! it is an ever-fixed mark, / That looks on tempests and is never shaken;",
+            "It is the star to every wandering bark, / Whose worth's unknown, although his height be taken.",
+            "Love's not Time's fool, though rosy lips and cheeks / Within his bending sickle's compass come;",
+            "Love alters not with his brief hours and weeks, / But bears it out even to the edge of doom.",
+            "If this be error and upon me prov'd, / I never writ, nor no man ever lov'd.",
+        ],
+    },
+    "sonnet-127": {
+        "title": "Sonnet 127",
+        "author": "William Shakespeare",
+        "year": 1609,
+        "type": "poem",
+        "tags": ["poem", "1609", "shakespeare", "sonnet", "beauty", "nature", "art", "renaissance"],
+        "manifest_tags": ["poem", "shakespeare", "sonnet", "beauty", "renaissance"],
+        "form": "Shakespearean sonnet",
+        "meter": "Iambic pentameter",
+        "era": "Renaissance",
+        "themes": ["Beauty", "Nature", "Art"],
+        "first_line": "In the old age black was not counted fair,",
+        "remark": (
+            "Opens the Dark Lady sequence by inverting Renaissance ideals of beauty: "
+            "in an age when artifice imitates nature, natural dark beauty becomes "
+            "beauty's rightful heir and mourns false ornament."
+        ),
+        "remark_source": "Classic Byte editorial note",
+        "jurisdiction": "Worldwide",
+        "pd_note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide.",
+        "source": {
+            "kind": "gutenberg",
+            "gid": 1041,
+            "anchor": "In the old age black was not counted fair,",
+            "max_lines": 14,
+        },
+        "quotes": [
+            "In the old age black was not counted fair, / Or if it were, it bore not beauty's name;",
+            "But now is black beauty's successive heir, / And beauty slander'd with a bastard shame:",
+            "For since each hand hath put on Nature's power, / Fairing the foul with Art's false borrowed face,",
+            "Sweet beauty hath no name, no holy bower, / But is profan'd, if not lives in disgrace.",
+            "Therefore my mistress' eyes are raven black, / Her eyes so suited, and they mourners seem",
+            "At such who, not born fair, no beauty lack, / Sland'ring creation with a false esteem:",
+            "Yet so they mourn becoming of their woe, / That every tongue says beauty should look so.",
+        ],
+    },
+    "sonnet-130": {
+        "title": "Sonnet 130",
+        "author": "William Shakespeare",
+        "year": 1609,
+        "type": "poem",
+        "tags": ["poem", "1609", "shakespeare", "sonnet", "love", "beauty", "honesty", "renaissance"],
+        "manifest_tags": ["poem", "shakespeare", "sonnet", "love", "beauty", "renaissance"],
+        "form": "Shakespearean sonnet",
+        "meter": "Iambic pentameter",
+        "era": "Renaissance",
+        "themes": ["Love", "Beauty", "Honesty"],
+        "first_line": "My mistress' eyes are nothing like the sun;",
+        "remark": (
+            "Honest love mocks flowery praise and ideal beauty. The poem prizes truth "
+            "over flattery, grounding affection in the real. It flips the sonnet "
+            "tradition to affirm a steady, human bond."
+        ),
+        "remark_source": "Notion — Poetry Database",
+        "jurisdiction": "Worldwide",
+        "pd_note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide.",
+        "source": {
+            "kind": "gutenberg",
+            "gid": 1041,
+            "anchor": "My mistress' eyes are nothing like the sun;",
+            "max_lines": 14,
+        },
+        "quotes": [
+            "My mistress' eyes are nothing like the sun; / Coral is far more red, than her lips red:",
+            "If snow be white, why then her breasts are dun; / If hairs be wires, black wires grow on her head.",
+            "I have seen roses damask'd, red and white, / But no such roses see I in her cheeks;",
+            "And in some perfumes is there more delight / Than in the breath that from my mistress reeks.",
+            "I love to hear her speak, yet well I know / That music hath a far more pleasing sound:",
+            "I grant I never saw a goddess go; / My mistress, when she walks, treads on the ground:",
+            "And yet by heaven, I think my love as rare, / As any she belied with false compare.",
+        ],
+    },
+    "i-wandered-lonely-as-a-cloud": {
+        "title": "I Wandered Lonely as a Cloud",
+        "author": "William Wordsworth",
+        "year": 1807,
+        "type": "poem",
+        "tags": ["poem", "1807", "wordsworth", "nature", "memory", "solitude", "romanticism"],
+        "manifest_tags": ["poem", "wordsworth", "nature", "memory", "romanticism"],
+        "form": "Lyric",
+        "meter": "Iambic tetrameter",
+        "era": "Romanticism",
+        "themes": ["Nature", "Memory", "Solitude", "Happiness"],
+        "first_line": "I wandered lonely as a cloud",
+        "remark": (
+            "Celebrates nature's restorative power through remembered vision. Shows how "
+            "recollection turns loneliness into calm joy. Affirms Romantic faith in "
+            "imagination as an inner store of happiness. Noted for musical cadence and "
+            "iconic daffodils."
+        ),
+        "remark_source": "Notion — Poetry Database",
+        "jurisdiction": "Worldwide",
+        "pd_note": (
+            "First published in Poems, in Two Volumes (1807); definitive four-stanza "
+            "text transcribed from the Wikisource scan of Poems (1815), Vol. 1, "
+            "pp. 328–329. Public domain worldwide (Wordsworth died 1850)."
+        ),
+        "source": {
+            "kind": "wikisource",
+            "pages": [
+                "Page:Poems by William Wordsworth (1815) Volume 1.djvu/388",
+                "Page:Poems by William Wordsworth (1815) Volume 1.djvu/389",
+            ],
+            "url": "https://en.wikisource.org/wiki/Poems_(Wordsworth,_1815)/Volume_1/I_wandered_lonely",
+        },
+        "quotes": [
+            "I wandered lonely as a Cloud / That floats on high o'er Vales and Hills,",
+            "When all at once I saw a crowd, / A host of golden Daffodils;",
+            "Beside the Lake, beneath the trees, / Fluttering and dancing in the breeze.",
+            "Continuous as the stars that shine / And twinkle on the milky way,",
+            "Ten thousand saw I at a glance, / Tossing their heads in sprightly dance.",
+            "A Poet could not but be gay / In such a jocund company:",
+            "I gazed—and gazed—but little thought / What wealth the shew to me had brought:",
+            "For oft when on my couch I lie / In vacant or in pensive mood,",
+            "They flash upon that inward eye / Which is the bliss of solitude,",
+            "And then my heart with pleasure fills, / And dances with the Daffodils.",
+        ],
+    },
+    "the-good-morrow": {
+        "title": "The Good Morrow",
+        "author": "John Donne",
+        "year": 1633,
+        "type": "poem",
+        "tags": ["poem", "1633", "donne", "love", "awakening", "metaphysical"],
+        "manifest_tags": ["poem", "donne", "love", "metaphysical"],
+        "form": "Lyric",
+        "meter": "Mixed",
+        "era": "Metaphysical / Renaissance",
+        "themes": ["Love", "Spiritual Love", "Awakening", "Discovery"],
+        "first_line": "I wonder by my troth, what thou and I",
+        "remark": (
+            "Metaphysical love lyric that moves from childish pleasures to a fearless, "
+            "unified world through conceits of discovery, mapping, and equal \"mixing\"."
+        ),
+        "remark_source": "Notion — Poetry Database",
+        "jurisdiction": "Worldwide",
+        "pd_note": (
+            "First printed posthumously in Songs and Sonets (1633). Text from "
+            "Wikisource (Poems of John Donne, Vol. 1). Public domain worldwide."
+        ),
+        "source": {
+            "kind": "wikisource",
+            "page": "Poems of John Donne/Volume 1/The Good-Morrow",
+            "url": "https://en.wikisource.org/wiki/Poems_of_John_Donne/Volume_1/The_Good-Morrow",
+            "replacements": [("I WONDER", "I wonder")],
+        },
+        "quotes": [
+            "I wonder by my troth, what thou and I / Did, till we loved? were we not wean'd till then?",
+            "'Twas so; but this, all pleasures fancies be; / If ever any beauty I did see,",
+            "And now good-morrow to our waking souls, / Which watch not one another out of fear;",
+            "For love all love of other sights controls, / And makes one little room an everywhere.",
+            "Let sea-discoverers to new worlds have gone; / Let maps to other, worlds on worlds have shown;",
+            "Let us possess one world; each hath one, and is one.",
+            "My face in thine eye, thine in mine appears, / And true plain hearts do in the faces rest;",
+            "Where can we find two better hemispheres / Without sharp north, without declining west?",
+            "Whatever dies, was not mix'd equally; / If our two loves be one, or thou and I / Love so alike that none can slacken, none can die.",
+        ],
+    },
 }
 
 
@@ -588,6 +833,8 @@ def build_piece(slug: str) -> dict:
             source["max_lines"],
             source.get("end"),
         )
+        if source.get("replacements"):
+            poem = clean_text(apply_pairs(poem, source["replacements"]))
         pd = {
             "gutenberg_id": source["gid"],
             "source": "Project Gutenberg",
@@ -597,8 +844,9 @@ def build_piece(slug: str) -> dict:
             "note": config["pd_note"],
         }
     elif source["kind"] == "wikisource":
-        wikitext = fetch_wikisource_wikitext(source["page"])
-        poem = poem_from_wikitext(wikitext)
+        pages = source.get("pages") or [source["page"]]
+        parts = [poem_from_wikitext(fetch_wikisource_wikitext(p)) for p in pages]
+        poem = clean_text("\n\n".join(parts))
         if source.get("replacements"):
             poem = clean_text(apply_pairs(poem, source["replacements"]))
         pd = {

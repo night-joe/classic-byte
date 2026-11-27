@@ -11,6 +11,7 @@
 import { esc, loadJson } from "./utils.js";
 
 const STORAGE_KEY = "cb_reads";
+const SESSION_COUNTED_KEY = "cb_counted_reads";
 const STEP_INTERVAL_MS = 4000;
 
 /**
@@ -30,13 +31,78 @@ export function recordPieceVisit(slug) {
 }
 
 /**
- * Blends local reads with seeded sample baseline metrics to compute demo
- * readership shares. These numbers are illustrative, not global traffic.
+ * Report a single piece read per tab session to the Worker /api/reads endpoint.
+ * Silently no-ops on static hosts without Worker/D1.
+ * @param {string} slug
+ */
+export function reportPieceRead(slug) {
+  if (!slug || typeof window === "undefined") return;
+  try {
+    const raw = sessionStorage.getItem(SESSION_COUNTED_KEY);
+    const counted = raw ? JSON.parse(raw) : {};
+    if (counted[slug]) return;
+    counted[slug] = 1;
+    sessionStorage.setItem(SESSION_COUNTED_KEY, JSON.stringify(counted));
+  } catch (_) {}
+
+  try {
+    fetch("/api/reads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug }),
+      keepalive: true
+    }).catch(() => {});
+  } catch (_) {}
+}
+
+/**
+ * Computes ticker items from live D1 7-day readership when available, or falls
+ * back to blending local reads with seeded sample baseline metrics.
  * @param {Array} manifest
+ * @param {object|null} [liveData]
  * @returns {Array} Array of calculated ticker items
  */
-export function computeReadershipMetrics(manifest) {
+export function computeReadershipMetrics(manifest, liveData = null) {
   if (!Array.isArray(manifest) || manifest.length === 0) return [];
+
+  if (
+    liveData &&
+    liveData.configured &&
+    Number(liveData.total7d) > 0 &&
+    Array.isArray(liveData.pieces)
+  ) {
+    const bySlug = new Map(liveData.pieces.map((p) => [p.slug, p]));
+    const liveItems = manifest
+      .filter((item) => item.status === "ready")
+      .map((item) => {
+        const stats = bySlug.get(item.slug);
+        const reads7d = stats ? Number(stats.reads7d) || 0 : 0;
+        const share = stats ? stats.share : "0.0%";
+        const trend = stats ? stats.trend : "0 reads";
+        const direction = stats ? stats.direction : "flat";
+        const tooltipText = reads7d > 0
+          ? `${share} of ${liveData.total7d} recorded reads over the past 7 days (${reads7d} read${reads7d === 1 ? "" : "s"} · trend: ${trend}).`
+          : `0 recorded reads in the past 7 days (${liveData.total7d} total library reads).`;
+
+        return {
+          slug: item.slug,
+          title: item.title,
+          author: item.author,
+          year: item.year,
+          status: item.status,
+          reads7d,
+          share,
+          trend,
+          direction,
+          isLive: true,
+          tooltipText
+        };
+      });
+
+    return liveItems.sort(
+      (a, b) => (b.reads7d - a.reads7d) || a.title.localeCompare(b.title)
+    );
+  }
 
   let localReads = {};
   try {
@@ -68,13 +134,13 @@ export function computeReadershipMetrics(manifest) {
   const evaluated = items.map((item) => {
     const shareNum = totalReads > 0 ? (item.effectiveReads / totalReads) * 100 : 0;
     const share = shareNum.toFixed(1);
-    const isUp = item.direction === "up";
 
     return {
       ...item,
       share: `${share}%`,
       trend: item.baseTrend,
       direction: item.direction,
+      isLive: false,
       tooltipText: `Sample share: ${share}% of a seeded baseline plus your local visits — not global traffic. ${item.baseTrend} is an illustrative trend.`
     };
   });
@@ -99,6 +165,8 @@ function resolvePieceLink(slug) {
 export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "data/manifest.json") {
   if (!containerEl) return;
 
+  const livePromise = loadJson("/api/readership").catch(() => null);
+
   let manifest = [];
   if (Array.isArray(manifestDataOrUrl)) {
     manifest = manifestDataOrUrl;
@@ -114,34 +182,56 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
     });
   }
 
-  const items = computeReadershipMetrics(manifest);
+  const liveData = await livePromise;
+  const items = computeReadershipMetrics(manifest, liveData);
   if (items.length === 0) return;
+
+  const isLive = Boolean(items[0] && items[0].isLive);
+  const regionLabel = isLive
+    ? "Library Readership Index (7-day live counts)"
+    : "Sample Library Readership Index (demo data)";
+  const badgeHtml = isLive
+    ? `<span class="ticker-live-badge" title="Live 7-day read share recorded across Classic Byte readers">7D Live</span>`
+    : `<span class="ticker-demo-badge" title="Demo data: seeded baseline plus your local visits, not global traffic">Sample</span>`;
 
   // Build Ticker HTML DOM
   containerEl.innerHTML = `
-    <div class="readership-ticker" role="region" aria-label="Sample Library Readership Index (demo data)">
+    <div class="readership-ticker" role="region" aria-label="${regionLabel}">
       <div class="ticker-badge-wrap">
         <span class="ticker-pulse-dot" aria-hidden="true"></span>
         <span class="ticker-label">Readership Index</span>
-        <span class="ticker-demo-badge" title="Demo data: seeded baseline plus your local visits, not global traffic">Sample</span>
+        ${badgeHtml}
       </div>
       <div class="ticker-window" aria-live="polite">
         ${items
           .map((item, idx) => {
             const isReady = item.status === "ready";
             const linkHref = isReady ? resolvePieceLink(item.slug) : "#";
-            const metricClass = item.direction === "up" ? "metric-up" : "metric-down";
-            const arrowIcon = item.direction === "up" ? "↑" : "↓";
+            const metricClass =
+              item.direction === "up"
+                ? "metric-up"
+                : item.direction === "down"
+                ? "metric-down"
+                : "metric-flat";
+            const arrowIcon =
+              item.direction === "up"
+                ? "↑"
+                : item.direction === "down"
+                ? "↓"
+                : "•";
+            const ariaDesc = isLive
+              ? `${esc(item.title)} 7-day readership ${item.share}, ${item.trend} — show details`
+              : `${esc(item.title)} sample readership ${item.share}, ${item.trend} illustrative trend — show details`;
 
             return `
               <div class="ticker-slide ${idx === 0 ? "active" : ""}" data-index="${idx}" aria-hidden="${idx === 0 ? "false" : "true"}">
                 <a href="${linkHref}" class="ticker-link"${isReady ? "" : ' aria-disabled="true" style="opacity:0.65;"'}${idx === 0 ? "" : ' tabindex="-1"'}>
                   <strong class="ticker-title">${esc(item.title)}</strong>
                 </a>
-                <button type="button" class="ticker-metric ${metricClass}" aria-expanded="false" aria-label="${esc(item.title)} sample readership ${item.share}, ${item.trend} illustrative trend — show details" data-tooltip="${esc(item.tooltipText)}" data-title="${esc(item.title)}" data-author="${esc(item.author)}"${idx === 0 ? "" : ' tabindex="-1"'}>
+                <button type="button" class="ticker-metric ${metricClass}" aria-expanded="false" aria-label="${ariaDesc}" data-tooltip="${esc(item.tooltipText)}" data-title="${esc(item.title)}" data-author="${esc(item.author)}"${idx === 0 ? "" : ' tabindex="-1"'}>
                   <span class="ticker-arrow" aria-hidden="true">${arrowIcon}</span>
                   <span>${item.share}</span>
-                  <span class="ticker-delta">${item.trend}</span>
+                  <span class="ticker-delta">${esc(item.trend)}</span>
                 </button>
               </div>
             `;
@@ -244,10 +334,10 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
     tooltipEl.innerHTML = `
       <div class="tooltip-header">
         <span class="tooltip-title">${esc(title)}</span>
-        <span class="tooltip-badge">7D Sample Share</span>
+        <span class="tooltip-badge">${isLive ? "7D Live Share" : "7D Sample Share"}</span>
       </div>
       <p class="tooltip-desc">
-        ${desc} Illustrative demo for <em>${esc(author)}</em> — not measured traffic.
+        ${desc} ${isLive ? `Recorded anonymously across Classic Byte sessions for <em>${esc(author)}</em>.` : `Illustrative demo for <em>${esc(author)}</em> — not measured traffic.`}
       </p>
     `;
 
@@ -342,6 +432,7 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
 if (typeof window !== "undefined") {
   window.Dom = window.Dom || {};
   window.Dom.recordPieceVisit = recordPieceVisit;
+  window.Dom.reportPieceRead = reportPieceRead;
   window.Dom.renderReadershipTicker = renderReadershipTicker;
   window.Dom.computeReadershipMetrics = computeReadershipMetrics;
 }

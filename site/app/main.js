@@ -26,7 +26,7 @@ import {
   scrollToQuoteHash
 } from "./quote-card.js";
 import { renderWordcloud, wordFrequencies } from "./wordcloud.js";
-import { renderReadershipTicker, recordPieceVisit, computeReadershipMetrics } from "./ticker.js";
+import { renderReadershipTicker, recordPieceVisit, reportPieceRead, computeReadershipMetrics } from "./ticker.js";
 import {
   loadSiteConfig,
   normalizeBaseUrl,
@@ -58,7 +58,7 @@ export {
   scrollToQuoteHash
 };
 export { renderWordcloud, wordFrequencies };
-export { renderReadershipTicker, recordPieceVisit, computeReadershipMetrics };
+export { renderReadershipTicker, recordPieceVisit, reportPieceRead, computeReadershipMetrics };
 export {
   loadSiteConfig,
   normalizeBaseUrl,
@@ -110,6 +110,7 @@ export function hydratePiece(slug) {
     loadJson(`../data/${encodeURIComponent(slug)}.json`),
     loadSiteConfig().catch(() => null)
   ]).then(([data, siteConfig]) => {
+    reportPieceRead(slug);
     /* ----- title bar / meta ----- */
     document.title = `${data.title} — ${data.author}, classic byte`;
 
@@ -273,6 +274,7 @@ export const Dom = {
   renderWordcloud,
   renderReadershipTicker,
   recordPieceVisit,
+  reportPieceRead,
   computeReadershipMetrics,
   loadSiteConfig,
   normalizeBaseUrl,

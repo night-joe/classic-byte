@@ -109,5 +109,97 @@
       "rank": 5,
       "reads7d": 120
     }
+  },
+  {
+    "slug": "sonnet-27",
+    "title": "Sonnet 27",
+    "author": "William Shakespeare",
+    "year": 1609,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "shakespeare",
+      "sonnet",
+      "love",
+      "solitude",
+      "renaissance"
+    ],
+    "status": "ready"
+  },
+  {
+    "slug": "sonnet-116",
+    "title": "Sonnet 116",
+    "author": "William Shakespeare",
+    "year": 1609,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "shakespeare",
+      "sonnet",
+      "love",
+      "time",
+      "renaissance"
+    ],
+    "status": "ready"
+  },
+  {
+    "slug": "sonnet-127",
+    "title": "Sonnet 127",
+    "author": "William Shakespeare",
+    "year": 1609,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "shakespeare",
+      "sonnet",
+      "beauty",
+      "renaissance"
+    ],
+    "status": "ready"
+  },
+  {
+    "slug": "sonnet-130",
+    "title": "Sonnet 130",
+    "author": "William Shakespeare",
+    "year": 1609,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "shakespeare",
+      "sonnet",
+      "love",
+      "beauty",
+      "renaissance"
+    ],
+    "status": "ready"
+  },
+  {
+    "slug": "i-wandered-lonely-as-a-cloud",
+    "title": "I Wandered Lonely as a Cloud",
+    "author": "William Wordsworth",
+    "year": 1807,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "wordsworth",
+      "nature",
+      "memory",
+      "romanticism"
+    ],
+    "status": "ready"
+  },
+  {
+    "slug": "the-good-morrow",
+    "title": "The Good Morrow",
+    "author": "John Donne",
+    "year": 1633,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "donne",
+      "love",
+      "metaphysical"
+    ],
+    "status": "ready"
   }
 ]

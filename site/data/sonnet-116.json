@@ -1,0 +1,82 @@
+{
+  "slug": "sonnet-116",
+  "title": "Sonnet 116",
+  "author": "William Shakespeare",
+  "year": 1609,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1609",
+    "shakespeare",
+    "sonnet",
+    "love",
+    "time",
+    "mortality",
+    "renaissance"
+  ],
+  "form": "Shakespearean sonnet",
+  "meter": "Iambic pentameter",
+  "era": "Renaissance",
+  "themes": [
+    "Love",
+    "Time",
+    "Mortality"
+  ],
+  "first_line": "Let me not to the marriage of true minds",
+  "remark": "A concise definition of ideal love as constant, unfaltering union. It holds that true love guides beyond circumstance and time, fixed like a lighthouse and the North Star. First printed in the 1609 Quarto, likely written in the 1590s.",
+  "remark_source": "Notion — Poetry Database",
+  "text": "Let me not to the marriage of true minds\nAdmit impediments. Love is not love\nWhich alters when it alteration finds,\nOr bends with the remover to remove:\nO, no! it is an ever-fixed mark,\nThat looks on tempests and is never shaken;\nIt is the star to every wandering bark,\nWhose worth's unknown, although his height be taken.\nLove's not Time's fool, though rosy lips and cheeks\nWithin his bending sickle's compass come;\nLove alters not with his brief hours and weeks,\nBut bears it out even to the edge of doom.\nIf this be error and upon me prov'd,\nI never writ, nor no man ever lov'd.",
+  "quotes": [
+    {
+      "text": "Let me not to the marriage of true minds / Admit impediments. Love is not love",
+      "line": 1,
+      "author": "William Shakespeare",
+      "title": "Sonnet 116"
+    },
+    {
+      "text": "Which alters when it alteration finds, / Or bends with the remover to remove:",
+      "line": 3,
+      "author": "William Shakespeare",
+      "title": "Sonnet 116"
+    },
+    {
+      "text": "O, no! it is an ever-fixed mark, / That looks on tempests and is never shaken;",
+      "line": 5,
+      "author": "William Shakespeare",
+      "title": "Sonnet 116"
+    },
+    {
+      "text": "It is the star to every wandering bark, / Whose worth's unknown, although his height be taken.",
+      "line": 7,
+      "author": "William Shakespeare",
+      "title": "Sonnet 116"
+    },
+    {
+      "text": "Love's not Time's fool, though rosy lips and cheeks / Within his bending sickle's compass come;",
+      "line": 9,
+      "author": "William Shakespeare",
+      "title": "Sonnet 116"
+    },
+    {
+      "text": "Love alters not with his brief hours and weeks, / But bears it out even to the edge of doom.",
+      "line": 11,
+      "author": "William Shakespeare",
+      "title": "Sonnet 116"
+    },
+    {
+      "text": "If this be error and upon me prov'd, / I never writ, nor no man ever lov'd.",
+      "line": 13,
+      "author": "William Shakespeare",
+      "title": "Sonnet 116"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": 1041,
+    "source": "Project Gutenberg",
+    "source_url": "https://gutenberg.pglaf.org/cache/epub/1041/pg1041.txt",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide."
+  },
+  "ogImage": "/assets/og/sonnet-116.png"
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "sonnet-127",
+  "title": "Sonnet 127",
+  "author": "William Shakespeare",
+  "year": 1609,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1609",
+    "shakespeare",
+    "sonnet",
+    "beauty",
+    "nature",
+    "art",
+    "renaissance"
+  ],
+  "form": "Shakespearean sonnet",
+  "meter": "Iambic pentameter",
+  "era": "Renaissance",
+  "themes": [
+    "Beauty",
+    "Nature",
+    "Art"
+  ],
+  "first_line": "In the old age black was not counted fair,",
+  "remark": "Opens the Dark Lady sequence by inverting Renaissance ideals of beauty: in an age when artifice imitates nature, natural dark beauty becomes beauty's rightful heir and mourns false ornament.",
+  "remark_source": "Classic Byte editorial note",
+  "text": "In the old age black was not counted fair,\nOr if it were, it bore not beauty's name;\nBut now is black beauty's successive heir,\nAnd beauty slander'd with a bastard shame:\nFor since each hand hath put on Nature's power,\nFairing the foul with Art's false borrowed face,\nSweet beauty hath no name, no holy bower,\nBut is profan'd, if not lives in disgrace.\nTherefore my mistress' eyes are raven black,\nHer eyes so suited, and they mourners seem\nAt such who, not born fair, no beauty lack,\nSland'ring creation with a false esteem:\nYet so they mourn becoming of their woe,\nThat every tongue says beauty should look so.",
+  "quotes": [
+    {
+      "text": "In the old age black was not counted fair, / Or if it were, it bore not beauty's name;",
+      "line": 1,
+      "author": "William Shakespeare",
+      "title": "Sonnet 127"
+    },
+    {
+      "text": "But now is black beauty's successive heir, / And beauty slander'd with a bastard shame:",
+      "line": 3,
+      "author": "William Shakespeare",
+      "title": "Sonnet 127"
+    },
+    {
+      "text": "For since each hand hath put on Nature's power, / Fairing the foul with Art's false borrowed face,",
+      "line": 5,
+      "author": "William Shakespeare",
+      "title": "Sonnet 127"
+    },
+    {
+      "text": "Sweet beauty hath no name, no holy bower, / But is profan'd, if not lives in disgrace.",
+      "line": 7,
+      "author": "William Shakespeare",
+      "title": "Sonnet 127"
+    },
+    {
+      "text": "Therefore my mistress' eyes are raven black, / Her eyes so suited, and they mourners seem",
+      "line": 9,
+      "author": "William Shakespeare",
+      "title": "Sonnet 127"
+    },
+    {
+      "text": "At such who, not born fair, no beauty lack, / Sland'ring creation with a false esteem:",
+      "line": 11,
+      "author": "William Shakespeare",
+      "title": "Sonnet 127"
+    },
+    {
+      "text": "Yet so they mourn becoming of their woe, / That every tongue says beauty should look so.",
+      "line": 13,
+      "author": "William Shakespeare",
+      "title": "Sonnet 127"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": 1041,
+    "source": "Project Gutenberg",
+    "source_url": "https://gutenberg.pglaf.org/cache/epub/1041/pg1041.txt",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide."
+  },
+  "ogImage": "/assets/og/sonnet-127.png"
+}

@@ -6,9 +6,9 @@ Interactive public-domain classics: quote vaults, stanza-aware reading rooms, SV
 ## Status
 
 Batches 1–4 complete — see `implementation.md` for the sprint ledger and `plan.md` for the charter.
-All 5 v1 pieces are ready in the catalog and fully extracted with lined quotes, including The Raven (Gutenberg #1065, 108 lines).
+All 11 pieces (v1 + v2: Poe, Frost ×2, Shakespeare Sonnets 18/27/116/127/130, Wordsworth, and Donne ×2) are ready in the catalog with lined quotes, stanza-aware reading rooms, and OG share cards.
 
-Google sign-in and synced reader state are **live** on `https://classic-byte.joe-evil.workers.dev` (`classic-byte-auth` D1 database, Worker secrets, and published Google OAuth client in the `Classic Byte` GCP project) — see `docs/integration/google-sign-in.md`. Without an active DB binding or secrets in another environment, the site behaves as static-only and the account control stays hidden.
+Google sign-in, synced reader state, and the 7-day D1 readership index are wired (`classic-byte-auth` D1 database + published Google OAuth client; latest Task 6.2 v2 catalog & live readership endpoints ready to deploy to `workers.dev`) — see `docs/integration/google-sign-in.md`. Without an active DB binding or secrets in another environment, the site falls back cleanly to static-only mode with `"Sample"` demo ticker data.
 
 ## Stack
 
@@ -62,9 +62,9 @@ The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, an
 - `functions/worker.js` — Cloudflare Worker entry point: routes `/auth/*` and `/api/*`, delegates the rest to `functions/book/_middleware.js`
 - `functions/book/_middleware.js` — edge middleware injecting per-piece OG/Twitter tags for non-JS crawlers
 - `functions/api/auth.js` — Google sign-in start, callback (code exchange), logout
-- `functions/api/index.js` — `/api/me` and `/api/state`
-- `functions/_shared/session.js`, `reader-state.js`, `http.js` — signed cookies, state merge rules, response helpers
-- `migrations/0001_auth.sql` — `users` and `user_state` tables for Google sign-in
+- `functions/api/index.js` — `/api/me`, `/api/state`, `/api/readership`, and `/api/reads`
+- `functions/_shared/session.js`, `reader-state.js`, `readership.js`, `http.js` — signed cookies, state merge rules, 7-day readership aggregation, response helpers
+- `migrations/0001_auth.sql`, `0002_readership.sql` — `users`, `user_state`, and `piece_reads_daily` D1 tables
 - `site/app/auth.js`, `site/auth.css` — account control, cross-device sync, "Your shelf"
 - `site/privacy.html` — privacy policy (required to publish the Google OAuth app)
 - `docs/integration/google-sign-in.md` — credentials, D1, local dev and verification steps
