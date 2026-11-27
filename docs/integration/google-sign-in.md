@@ -1,6 +1,6 @@
 # Google sign-in & synced reader state
 
-**Status:** Implemented, awaiting Google credentials and a D1 database.
+**Status:** Provisioned (D1 `classic-byte-auth` created & migrated, Worker secrets uploaded, Google OAuth Web client created in GCP project `Classic Byte`); OAuth consent screen is currently in **Testing** and `wrangler.jsonc` awaits deploy to production.
 **Added:** 27 November 2026
 
 Sign-in is optional. When it is not configured the site behaves exactly as before:
