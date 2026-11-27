@@ -11,28 +11,19 @@
       "/auth/*",
       "/api/*"
     ]
-  }
+  },
 
   // ---------------------------------------------------------------------------
   // Google sign-in (optional feature — see docs/integration/google-sign-in.md)
   // ---------------------------------------------------------------------------
-  // The Worker runs without this binding: until it is enabled, /auth/* returns
-  // a 503 setup notice and the sign-in button stays hidden. `npx wrangler
-  // deploy` keeps working with the block below commented out.
-  //
-  // Setup:
-  //   1. npx wrangler d1 create classic-byte-auth
-  //   2. npx wrangler d1 execute classic-byte-auth --remote --file=./migrations/0001_auth.sql
-  //   3. Uncomment and paste the database_id printed by step 1.
-  //   4. npx wrangler secret put GOOGLE_CLIENT_ID
-  //      npx wrangler secret put GOOGLE_CLIENT_SECRET
-  //      npx wrangler secret put SESSION_SECRET      (any long random string)
-  //
-  // "d1_databases": [
-  //   {
-  //     "binding": "DB",
-  //     "database_name": "classic-byte-auth",
-  //     "database_id": "<paste the id from step 1>"
-  //   }
-  // ]
+  // The Worker requires GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and
+  // SESSION_SECRET secrets to activate /auth/*; without them it serves a
+  // 503 setup notice and hides the sign-in button.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "classic-byte-auth",
+      "database_id": "5f9f3d18-5deb-46ca-b675-1f3c30960bf7"
+    }
+  ]
 }
