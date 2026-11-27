@@ -1,0 +1,320 @@
+/*
+ * Classic Byte — auth.css
+ *
+ * Masthead account control, sign-in button, account menu, the signed-in
+ * "Your shelf" strip, and the sign-in error banner.
+ *
+ * Colors come from theme.css tokens so the day/night themes apply
+ * automatically (dark.css redefines the same custom properties).
+ */
+
+/* ------------------------------------------------------------- site header */
+
+.broadsheet-auth-slot {
+  display: flex;
+  align-items: center;
+}
+
+/* The class-level display above would otherwise beat the UA [hidden] rule. */
+.broadsheet-auth-slot[hidden] {
+  display: none;
+}
+
+.auth-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--dust);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink-light);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-signin:hover,
+.auth-signin:focus-visible {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  background: rgba(154, 59, 42, 0.06);
+}
+
+.auth-signin svg {
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------- account button */
+
+.auth-account {
+  position: relative;
+}
+
+.auth-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--dust);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-avatar::-webkit-details-marker {
+  display: none;
+}
+
+.auth-avatar:hover,
+.auth-account[open] .auth-avatar {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(154, 59, 42, 0.12);
+}
+
+.auth-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.auth-initials {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--terracotta);
+}
+
+/* --------------------------------------------------------------- the menu */
+
+.auth-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 60;
+  width: 15rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--dust);
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px rgba(43, 36, 28, 0.18);
+  text-align: left;
+}
+
+.auth-panel::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 11px;
+  width: 8px;
+  height: 8px;
+  background: var(--paper);
+  border-left: 1px solid var(--dust);
+  border-top: 1px solid var(--dust);
+  transform: rotate(45deg);
+}
+
+.auth-name,
+.auth-email,
+.auth-sync {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-name {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.auth-email {
+  margin-top: 0.15rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  color: var(--ink-light);
+  white-space: nowrap;
+}
+
+.auth-sync {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--dust);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--old-gold);
+}
+
+.auth-signout {
+  width: 100%;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--dust);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-light);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-signout:hover,
+.auth-signout:focus-visible {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  background: rgba(154, 59, 42, 0.06);
+}
+
+.auth-signout:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ------------------------------------------------------------ your shelf */
+
+.reader-shelf {
+  max-width: 60rem;
+  margin: 1.6rem auto 0.4rem;
+  padding: 1rem 1.15rem 1.1rem;
+  border: 1px solid var(--dust);
+  border-left: 3px solid var(--terracotta);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.shelf-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shelf-note {
+  margin-left: 0.4rem;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--old-gold);
+  vertical-align: middle;
+}
+
+.shelf-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--dust);
+  border-radius: 4px;
+  background: var(--bg);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.shelf-item:hover,
+.shelf-item:focus-visible {
+  border-color: var(--terracotta);
+  transform: translateY(-1px);
+}
+
+.shelf-item-title {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.shelf-item-meta {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+/* ----------------------------------------------------------- footer link */
+
+.footer-legal {
+  margin: 0.4rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.footer-legal a {
+  color: var(--ink-light);
+  text-decoration: none;
+  border-bottom: 1px solid var(--dust);
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+  color: var(--terracotta);
+  border-bottom-color: var(--terracotta);
+}
+
+/* ------------------------------------------------------------ error banner */
+.auth-error {
+  padding: 0.6rem 1rem;
+  background: rgba(154, 59, 42, 0.1);
+  border-bottom: 1px solid var(--terracotta);
+  color: var(--terracotta);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 640px) {
+  .auth-signin span:not(.auth-initials) {
+    display: none;
+  }
+
+  .auth-signin {
+    padding: 0.3rem 0.45rem;
+  }
+
+  .shelf-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-signin,
+  .auth-avatar,
+  .auth-signout,
+  .shelf-item {
+    transition: none;
+  }
+
+  .shelf-item:hover,
+  .shelf-item:focus-visible {
+    transform: none;
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Classic Byte</title>
+<meta name="description" content="What Classic Byte stores, why it stores it, and how to delete it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://classic-byte.joe-evil.workers.dev/privacy.html">
+<style>
+  :root {
+    --bg: #f5f0e5;
+    --paper: #efe6d5;
+    --ink: #3b2a20;
+    --ink-light: #5a4232;
+    --terracotta: #9a3b2a;
+    --dust: #d4c7b5;
+    --serif: "Cormorant Garamond", "Playfair Display", "Lora", Georgia, serif;
+    --sans: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 3rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.65;
+  }
+  main { max-width: 42rem; margin: 0 auto; }
+  h1 { font-size: 2rem; margin: 0 0 0.25rem; }
+  .lede { margin: 0 0 2rem; color: var(--ink-light); font-style: italic; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+  p, li { font-size: 1.02rem; }
+  ul { padding-left: 1.1rem; }
+  li { margin: 0.35rem 0; }
+  a { color: var(--terracotta); }
+  .rule { height: 1px; margin: 2rem 0; background: var(--dust); border: 0; }
+  .back { font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.86em; }
+  footer { margin-top: 3rem; font-family: var(--sans); font-size: 0.78rem; color: var(--ink-light); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy</h1>
+  <p class="lede">Short version: no ads, no tracking pixels, no selling data. Signing in exists only so your reading history follows you between devices.</p>
+
+  <h2>Reading without an account</h2>
+  <p>Classic Byte works fully without signing in. In that case nothing leaves your browser: your theme choice is kept in <code>localStorage</code> under <code>cb-theme</code>, and per-piece visit counts under <code>cb_reads</code>. Clearing site data removes them.</p>
+
+  <h2>If you sign in with Google</h2>
+  <p>Sign-in uses Google OAuth. Classic Byte never sees or stores your Google password. Google returns:</p>
+  <ul>
+    <li>an account identifier (Google's <code>sub</code> claim), used to recognise you on your next visit;</li>
+    <li>your email address, display name, and profile picture, used only to label the account control.</li>
+  </ul>
+  <p>Alongside that, the site stores the reader state it syncs: which pieces you have opened and how often, plus your light/dark theme preference.</p>
+  <p>That is the entire record. No reading text, no quotes you copy, no location, no device fingerprint.</p>
+
+  <h2>Why it is stored</h2>
+  <p>So that a piece you read on one device appears on your shelf on another, and so your theme follows you. That is the only purpose.</p>
+
+  <h2>Where it is stored</h2>
+  <ul>
+    <li>Account records and synced reader state: Cloudflare D1, in the region Cloudflare provisions for the database.</li>
+    <li>Your session: a signed, <code>HttpOnly</code> cookie named <code>cb_session</code>, valid for 30 days. It contains an internal user id and an expiry, nothing else.</li>
+    <li>A display-only cookie named <code>cb_me</code> holds your name and picture so the header can render without a network call. It is not trusted by the server.</li>
+  </ul>
+  <p>Hosting, TLS, and basic request analytics are provided by Cloudflare. Google processes the sign-in itself under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
+
+  <h2>Sharing</h2>
+  <p>Reader data is never sold, rented, or shared with advertisers. It is not used to train models. It is disclosed only if legally compelled.</p>
+
+  <h2>Deleting your data</h2>
+  <p>Signing out clears the session cookie, but your synced record remains so it can be restored if you sign in again. To delete the record itself, ask via the project's GitHub repository and it will be removed.</p>
+
+  <hr class="rule">
+
+  <p class="back"><a href="/">← Back to the catalog</a></p>
+
+  <footer>
+    <p>Classic Byte publishes public-domain texts. Poem texts and metadata come from Project Gutenberg and Wikisource; see the per-piece source notes.</p>
+  </footer>
+</main>
+</body>
+</html>

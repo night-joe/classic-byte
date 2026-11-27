@@ -5,6 +5,7 @@ __pycache__/
 # Node / Wrangler
 node_modules/
 .wrangler/
+.worktrees/
 
 # OS / Editor
 .DS_Store
