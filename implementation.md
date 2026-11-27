@@ -167,9 +167,25 @@ Bringing *The Economic Times* broadsheet newspaper aesthetic to Classic Byte Day
 - [x] **Task 5.5 — Social share card generation for quotes (`quote-card` export & rich copy)** ✅ *(Completed: 26 November 2026)*
   - Added `site/app/quote-card.js` and `site/quote-card.css` (re-exported through `site/app/main.js`, wired into `site/app/quotes.js`, `site/app/common.js`, and `site/book/piece.html`).
   - Added per-quote actions: **Copy** (rich citation with preserved verse breaks, year/line attribution, and canonical `#quote-line-{N}` deep link), **In text** (auto-expands reading room and highlights the line in `#full-text`), and **Share card** (accessible modal rendering a 1200×630 Canvas PNG with Broadsheet Day / Midnight Library Night toggle, PNG download, clipboard image copy, rich text copy, and Web Share API support).
+- [x] **Task 5.6 — Live production smoke + SEO verification** ✅ *(Completed: 27 November 2026)*
+  - Checked the live catalog and all five piece URLs. The catalog search returned the expected result for `woods`; clearing it restored all five pieces. All five piece pages rendered their title and metadata without visible error messages.
+  - On *Death Be Not Proud*, verified dark-mode toggle, reading-room expansion, **In text** line highlighting, and Share Card modal opening.
+  - Verified production `robots.txt` and `sitemap.xml` return HTTP 200. The sitemap contains the catalog plus all five ready pieces and excludes both the Raven redirect and bare template page.
+  - Verified all five piece pages expose canonical URLs and piece-specific Open Graph/Twitter metadata; each referenced OG PNG returns HTTP 200.
+  - No production defects found; no fixes required. Mobile overflow check showed no document-level horizontal overflow, but the browser reported a 433 px viewport after a 390 px request, so the exact 390 px layout remains unverified.
+- [x] **Task 5.7 — Cloudflare Pages migration probe** ✅ *(Completed: 27 November 2026; staging only)*
+  - Created a separate Pages project and preview deployment at `https://pages-migration-probe.classic-byte-pages-preview.pages.dev`; the production Workers deployment was not changed.
+  - Tested from a temporary copy of `site/` and the Pages middleware/shared metadata helper, excluding the Workers-only `functions/worker.js` entry point.
+  - Pages compiled the Functions bundle and parsed `_headers` and `_redirects`. All 5 piece routes returned HTTP 200 with correct piece-specific title, canonical, Open Graph image, and Twitter card metadata. All 5 OG images, `sitemap.xml`, and `robots.txt` returned HTTP 200; the sitemap contained 6 URLs and omitted the Raven redirect and bare template.
+  - `/book/raven.html` returned HTTP 301 to the universal Raven page. Security headers were present. The Pages preview response included `X-Robots-Tag: noindex`.
+  - The preview intentionally retains the production `baseUrl` in `site/data/site.json`, so canonical URLs and the sitemap point to the live Workers domain. Before a Pages production cutover, update `baseUrl` and regenerate the SEO files; keep a separate Pages Wrangler configuration and omit the Workers entry point from Pages Functions.
+- [x] **Task 5.8 — Hosting decision: stay on Workers Static Assets** ✅ *(Completed: 27 November 2026)*
+  - Decided not to migrate to Cloudflare Pages. The Git push → auto-deploy workflow already works on the Workers project, so Pages added no capability; Cloudflare also recommends Workers Static Assets for new projects.
+  - Marked `docs/superpowers/plans/2026-11-27-github-pages-deployment.md` and its design spec as superseded rather than deleting them, and noted that both docs are about Cloudflare Pages, not GitHub Pages.
+  - Rationale factored in the planned Google sign-in work, which needs a D1 binding that is simpler to configure and review in `wrangler.jsonc` than through per-environment Pages dashboard settings. Branch previews, if wanted later, come from `npx wrangler versions upload --preview-alias <name>`.
 - [ ] Wire real readership counter for ticker (replace baseline + `localStorage` sample data; see `plan.md` → "Ticker data honesty"). **Blocked** on choosing an analytics provider.
 - [ ] Optional: remove dead `PAGE_HOOKS.raven` in `site/app/main.js` / `site/app/common.js`.
 
 ---
 
-*Last Updated: 26 November 2026*
+*Last Updated: 27 November 2026*

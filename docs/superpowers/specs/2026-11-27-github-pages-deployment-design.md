@@ -1,6 +1,10 @@
 # Classic Byte: GitHub-to-Pages Deployment Design
 
-**Status:** Draft for Joe's review
+**Status:** **Superseded — not pursued** *(27 November 2026)*. Joe decided to remain on Cloudflare Workers Static Assets, so this design is retained for the record only. Reasoning is recorded in the banner of `docs/superpowers/plans/2026-11-27-github-pages-deployment.md`.
+
+**Title note:** this design concerns **Cloudflare Pages** (`pages.dev`), not **GitHub Pages** (`github.io`).
+
+**Original status:** Draft for Joe's review
 **Date:** 27 November 2026
 
 ## Goal

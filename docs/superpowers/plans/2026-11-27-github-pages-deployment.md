@@ -1,6 +1,22 @@
 # GitHub-to-Pages Deployment Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Status: SUPERSEDED — do not execute.** *(27 November 2026)*
+>
+> Joe decided to remain on **Cloudflare Workers Static Assets**. **No task in this plan was ever executed**: `functions/worker.js` is still the Worker entry point, `wrangler.jsonc` still sets `main` to it, and `site/data/site.json` still names `https://classic-byte.joe-evil.workers.dev` as `baseUrl`.
+>
+> Why it was dropped:
+> - The plan's real goal — edit locally, push to GitHub, auto-deploy — **already works** on the existing Workers project, which auto-deploys from `main`. Pages added no workflow capability.
+> - Cloudflare recommends Workers Static Assets for new projects; Pages is the legacy product. This plan's own final risk note recorded that, then proceeded anyway.
+> - Migration would forfeit `run_worker_first`, replace versioned `wrangler.jsonc` bindings with dashboard-configured Pages bindings per environment, and run two deploy targets on every `main` push.
+> - Upcoming Google sign-in needs a D1 binding, which is materially simpler to configure and review on Workers.
+>
+> **If per-branch previews are wanted**, use `npx wrangler versions upload --preview-alias <name>` — same capability, no host migration.
+>
+> **Title note:** this plan concerns **Cloudflare Pages** (`pages.dev`), *not* **GitHub Pages** (`github.io`). GitHub Pages cannot run the edge metadata middleware this site depends on.
+>
+> Retained for the record. Companion spec, also superseded: `docs/superpowers/specs/2026-11-27-github-pages-deployment-design.md`.
+
+> **For agentic workers:** This plan is superseded and must not be executed. If a human explicitly re-opens Cloudflare Pages migration, re-validate every assumption below first — several are now stale.
 
 **Goal:** Enable local edits pushed to GitHub to auto-deploy Classic Byte to a Git-integrated Cloudflare Pages `pages.dev` host, while retaining the current Workers deployment until Pages preview verification is complete.
 
