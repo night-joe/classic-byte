@@ -79,6 +79,9 @@ export function renderNav() {
             </svg>
             <span>Search Vault</span>
           </a>
+          <div class="broadsheet-auth-slot" id="auth-slot-top" hidden>
+            <!-- Populated by auth.js -->
+          </div>
           <div class="broadsheet-theme-slot" id="theme-toggle-slot-top">
             <!-- Populated by theme-toggle-nav.js -->
           </div>
@@ -142,6 +145,11 @@ export function renderNav() {
   // Trigger toggle injection if theme-toggle-nav is ready
   if (typeof window !== "undefined" && window.Dom && window.Dom.injectThemeToggle) {
     window.Dom.injectThemeToggle();
+  }
+
+  // Trigger account control injection if auth.js is ready
+  if (typeof window !== "undefined" && window.Dom && window.Dom.injectAuthWidget) {
+    window.Dom.injectAuthWidget();
   }
 }
 
