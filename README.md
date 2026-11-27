@@ -8,6 +8,8 @@ Interactive public-domain classics: quote vaults, stanza-aware reading rooms, SV
 Batches 1–4 complete — see `implementation.md` for the sprint ledger and `plan.md` for the charter.
 All 5 v1 pieces are ready in the catalog and fully extracted with lined quotes, including The Raven (Gutenberg #1065, 108 lines).
 
+Google sign-in and synced reader state are implemented but **inactive until credentials are added** — see `docs/integration/google-sign-in.md`. Without them the site is unchanged and the account control stays hidden.
+
 ## Stack
 
 - Vanilla JS ES modules — zero build step
@@ -16,6 +18,7 @@ All 5 v1 pieces are ready in the catalog and fully extracted with lined quotes, 
 - Python 3 standard-library extract pipeline (`scripts/extract.py`) — no `pip install` needed
 - Sources: Project Gutenberg mirrors + Wikisource API
 - `Cloudflare Workers / Pages` (free static hosting + edge middleware)
+- Optional Google Sign-In (OAuth 2.0 authorization-code flow) + Cloudflare D1 for synced reader state
 
 ## Local development
 
@@ -56,8 +59,15 @@ The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, an
 - `site/sitemap.xml` — generated XML sitemap (excludes `raven.html` redirect stub)
 - `site/robots.txt` — crawler rules and `Sitemap:` pointer
 - `wrangler.jsonc` — Cloudflare Workers + Static Assets config (mounts `site/` and runs edge middleware on `/book/piece*`)
-- `functions/worker.js` — Cloudflare Worker entry point delegating to `functions/book/_middleware.js`
+- `functions/worker.js` — Cloudflare Worker entry point: routes `/auth/*` and `/api/*`, delegates the rest to `functions/book/_middleware.js`
 - `functions/book/_middleware.js` — edge middleware injecting per-piece OG/Twitter tags for non-JS crawlers
+- `functions/api/auth.js` — Google sign-in start, callback (code exchange), logout
+- `functions/api/index.js` — `/api/me` and `/api/state`
+- `functions/_shared/session.js`, `reader-state.js`, `http.js` — signed cookies, state merge rules, response helpers
+- `migrations/0001_auth.sql` — `users` and `user_state` tables for Google sign-in
+- `site/app/auth.js`, `site/auth.css` — account control, cross-device sync, "Your shelf"
+- `site/privacy.html` — privacy policy (required to publish the Google OAuth app)
+- `docs/integration/google-sign-in.md` — credentials, D1, local dev and verification steps
 - `scripts/extract.py` — Gutenberg/Wikisource extract pipeline
 - `scripts/sync_site.py` — syncs static canonical/OG tags, sitemap, and `robots.txt` from `site.json`
 - `scripts/generate_sitemap.py` — generates `site/sitemap.xml` and `site/robots.txt`
