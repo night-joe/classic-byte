@@ -1,6 +1,6 @@
 # Google sign-in & synced reader state
 
-**Status:** Provisioned (D1 `classic-byte-auth` created & migrated, Worker secrets uploaded, Google OAuth Web client created in GCP project `Classic Byte`); OAuth consent screen is currently in **Testing** and `wrangler.jsonc` awaits deploy to production.
+**Status:** Live on `https://classic-byte.joe-evil.workers.dev` (D1 `classic-byte-auth` created & migrated, Worker secrets uploaded, Google OAuth consent screen published to **In production** in GCP project `Classic Byte`, Worker deployed).
 **Added:** 27 November 2026
 
 Sign-in is optional. When it is not configured the site behaves exactly as before:
@@ -124,15 +124,15 @@ that as "not configured" and never throws.
 
 ## 4. Verification checklist
 
-- [ ] Signed out: header shows **Sign in**; clicking it reaches Google's consent screen.
+- [x] Signed out: header shows **Sign in**; navigating its `/auth/google?redirect=%2F` link reaches Google's account chooser / consent screen.
 - [ ] Cancelling at Google returns to `/` with a readable banner, not a crash.
 - [ ] Completing sign-in returns to the page you started from (query string preserved).
 - [ ] Revisiting in a new tab shows the avatar without a visible flash of "Sign in".
 - [ ] Read a piece, then open the catalog on another device: it appears under **Your shelf**.
 - [ ] Toggle the theme on device A; a fresh device B with no stored theme adopts it.
 - [ ] Sign out clears `cb_session` and `cb_me` and hides the shelf.
-- [ ] `curl -i https://<host>/api/state` returns `401`, not data.
-- [ ] `curl -i https://<host>/auth/google` returns `302` to `accounts.google.com`.
+- [x] `curl -i https://<host>/api/state` returns `401`, not data.
+- [x] `curl -i https://<host>/auth/google` returns `302` to `accounts.google.com`.
 
 ## 5. Security notes
 

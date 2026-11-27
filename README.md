@@ -8,7 +8,7 @@ Interactive public-domain classics: quote vaults, stanza-aware reading rooms, SV
 Batches 1–4 complete — see `implementation.md` for the sprint ledger and `plan.md` for the charter.
 All 5 v1 pieces are ready in the catalog and fully extracted with lined quotes, including The Raven (Gutenberg #1065, 108 lines).
 
-Google sign-in and synced reader state are configured (`classic-byte-auth` D1 database, Worker secrets, and Google OAuth client in `Classic Byte` GCP project; consent screen currently in Testing) — see `docs/integration/google-sign-in.md`. Without an active DB binding or secrets, the site behaves as static-only and the account control stays hidden.
+Google sign-in and synced reader state are **live** on `https://classic-byte.joe-evil.workers.dev` (`classic-byte-auth` D1 database, Worker secrets, and published Google OAuth client in the `Classic Byte` GCP project) — see `docs/integration/google-sign-in.md`. Without an active DB binding or secrets in another environment, the site behaves as static-only and the account control stays hidden.
 
 ## Stack
 
