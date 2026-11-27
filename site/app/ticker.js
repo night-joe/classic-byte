@@ -3,6 +3,9 @@
  *
  * Implements Option 1: Horizontal Step-Slide dynamic ticker
  * with pause-on-hover, direct click-through, and explanatory broadsheet tooltips.
+ *
+ * NOTE: Shares are demo data — a seeded manifest baseline blended with the
+ * visitor's local visit counts. They are not global traffic measurements.
  */
 
 import { esc, loadJson } from "./utils.js";
@@ -27,7 +30,8 @@ export function recordPieceVisit(slug) {
 }
 
 /**
- * Blends local reads with baseline manifest metrics to compute current readership shares.
+ * Blends local reads with seeded sample baseline metrics to compute demo
+ * readership shares. These numbers are illustrative, not global traffic.
  * @param {Array} manifest
  * @returns {Array} Array of calculated ticker items
  */
@@ -71,7 +75,7 @@ export function computeReadershipMetrics(manifest) {
       share: `${share}%`,
       trend: item.baseTrend,
       direction: item.direction,
-      tooltipText: `${share}% of library readers this week · ${item.baseTrend} relative traffic change over the past 7 days.`
+      tooltipText: `Sample share: ${share}% of a seeded baseline plus your local visits — not global traffic. ${item.baseTrend} is an illustrative trend.`
     };
   });
 
@@ -115,10 +119,11 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
 
   // Build Ticker HTML DOM
   containerEl.innerHTML = `
-    <div class="readership-ticker" role="region" aria-label="Library Readership Index">
+    <div class="readership-ticker" role="region" aria-label="Sample Library Readership Index (demo data)">
       <div class="ticker-badge-wrap">
         <span class="ticker-pulse-dot" aria-hidden="true"></span>
         <span class="ticker-label">Readership Index</span>
+        <span class="ticker-demo-badge" title="Demo data: seeded baseline plus your local visits, not global traffic">Sample</span>
       </div>
       <div class="ticker-window" aria-live="polite">
         ${items
@@ -129,15 +134,15 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
             const arrowIcon = item.direction === "up" ? "↑" : "↓";
 
             return `
-              <div class="ticker-slide ${idx === 0 ? "active" : ""}" data-index="${idx}">
-                <a href="${linkHref}" class="ticker-link"${isReady ? "" : ' aria-disabled="true" style="opacity:0.65;"'}>
+              <div class="ticker-slide ${idx === 0 ? "active" : ""}" data-index="${idx}" aria-hidden="${idx === 0 ? "false" : "true"}">
+                <a href="${linkHref}" class="ticker-link"${isReady ? "" : ' aria-disabled="true" style="opacity:0.65;"'}${idx === 0 ? "" : ' tabindex="-1"'}>
                   <strong class="ticker-title">${esc(item.title)}</strong>
-                  <span class="ticker-metric ${metricClass}" tabindex="0" role="button" aria-label="${esc(item.title)} readership ${item.share}, ${item.trend} trend" data-tooltip="${esc(item.tooltipText)}" data-title="${esc(item.title)}" data-author="${esc(item.author)}">
-                    <span class="ticker-arrow" aria-hidden="true">${arrowIcon}</span>
-                    <span>${item.share}</span>
-                    <span class="ticker-delta">${item.trend}</span>
-                  </span>
                 </a>
+                <button type="button" class="ticker-metric ${metricClass}" aria-expanded="false" aria-label="${esc(item.title)} sample readership ${item.share}, ${item.trend} illustrative trend — show details" data-tooltip="${esc(item.tooltipText)}" data-title="${esc(item.title)}" data-author="${esc(item.author)}"${idx === 0 ? "" : ' tabindex="-1"'}>
+                  <span class="ticker-arrow" aria-hidden="true">${arrowIcon}</span>
+                  <span>${item.share}</span>
+                  <span class="ticker-delta">${item.trend}</span>
+                </button>
               </div>
             `;
           })
@@ -161,9 +166,18 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
     currentIndex = (currentIndex + 1) % slides.length;
     const nextSlide = slides[currentIndex];
 
+    const setSlideTabState = (slide, active) => {
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+      slide.querySelectorAll("a, button").forEach((el) => {
+        if (active) el.removeAttribute("tabindex");
+        else el.setAttribute("tabindex", "-1");
+      });
+    };
+
     // Current slide slides out to the left
     currentSlide.classList.remove("active");
     currentSlide.classList.add("exit-left");
+    setSlideTabState(currentSlide, false);
 
     // Next slide prepares on the right and slides in
     nextSlide.classList.remove("exit-left");
@@ -174,6 +188,7 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
 
     nextSlide.classList.remove("enter-right");
     nextSlide.classList.add("active");
+    setSlideTabState(nextSlide, true);
 
     // Clean up exit class after animation
     setTimeout(() => {
@@ -217,7 +232,9 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
     startTimer();
   });
 
-  // Interactive Tooltip on metric hover/focus
+  let activeMetric = null;
+
+  // Interactive Tooltip on metric hover/focus/click
   function showTooltip(targetMetric) {
     if (!tooltipEl || !targetMetric) return;
     const desc = targetMetric.getAttribute("data-tooltip") || "";
@@ -227,19 +244,26 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
     tooltipEl.innerHTML = `
       <div class="tooltip-header">
         <span class="tooltip-title">${esc(title)}</span>
-        <span class="tooltip-badge">7D Readership Share</span>
+        <span class="tooltip-badge">7D Sample Share</span>
       </div>
       <p class="tooltip-desc">
-        ${desc} Recorded across reading sessions by <em>${esc(author)}</em>.
+        ${desc} Illustrative demo for <em>${esc(author)}</em> — not measured traffic.
       </p>
     `;
 
-    // Position tooltip relative to the metric
+    // Position tooltip relative to the metric while clamping inside ticker bounds
     const rect = targetMetric.getBoundingClientRect();
     const parentRect = tickerWrap.getBoundingClientRect();
-    const leftOffset = Math.max(10, rect.left - parentRect.left - 20);
+    const tipWidth = tooltipEl.offsetWidth || 280;
+    const maxOffset = Math.max(0, parentRect.width - tipWidth);
+    const leftOffset = Math.max(0, Math.min(rect.left - parentRect.left - 20, maxOffset));
     tooltipEl.style.left = `${leftOffset}px`;
 
+    if (activeMetric && activeMetric !== targetMetric) {
+      activeMetric.setAttribute("aria-expanded", "false");
+    }
+    activeMetric = targetMetric;
+    targetMetric.setAttribute("aria-expanded", "true");
     tooltipEl.classList.add("visible");
     tooltipEl.setAttribute("aria-hidden", "false");
   }
@@ -248,14 +272,67 @@ export async function renderReadershipTicker(containerEl, manifestDataOrUrl = "d
     if (!tooltipEl) return;
     tooltipEl.classList.remove("visible");
     tooltipEl.setAttribute("aria-hidden", "true");
+    tooltipEl.style.left = "0px";
+    if (activeMetric) {
+      activeMetric.setAttribute("aria-expanded", "false");
+      activeMetric = null;
+    }
   }
 
   const metricBadges = containerEl.querySelectorAll(".ticker-metric");
+  let openedByHover = null;
+  let wasOpenBeforePointer = false;
+
   metricBadges.forEach((badge) => {
-    badge.addEventListener("mouseenter", (e) => showTooltip(e.currentTarget));
-    badge.addEventListener("mouseleave", hideTooltip);
+    badge.addEventListener("pointerdown", (e) => {
+      const isVisible = activeMetric === e.currentTarget && tooltipEl.classList.contains("visible");
+      wasOpenBeforePointer = isVisible && openedByHover !== e.currentTarget;
+    });
+    badge.addEventListener("mouseenter", (e) => {
+      openedByHover = e.currentTarget;
+      showTooltip(e.currentTarget);
+    });
+    badge.addEventListener("mouseleave", () => {
+      openedByHover = null;
+      hideTooltip();
+    });
     badge.addEventListener("focus", (e) => showTooltip(e.currentTarget));
-    badge.addEventListener("blur", hideTooltip);
+    badge.addEventListener("blur", () => {
+      openedByHover = null;
+      hideTooltip();
+    });
+    badge.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (wasOpenBeforePointer) {
+        wasOpenBeforePointer = false;
+        hideTooltip();
+        isPaused = false;
+        startTimer();
+      } else {
+        openedByHover = null;
+        isPaused = true;
+        stopTimer();
+        showTooltip(e.currentTarget);
+      }
+    });
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (tooltipEl.classList.contains("visible") && !tickerWrap.contains(e.target)) {
+      openedByHover = null;
+      wasOpenBeforePointer = false;
+      hideTooltip();
+      isPaused = false;
+      startTimer();
+    }
+  });
+
+  tickerWrap.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && tooltipEl.classList.contains("visible")) {
+      hideTooltip();
+      isPaused = false;
+      startTimer();
+    }
   });
 
   startTimer();

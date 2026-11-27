@@ -71,15 +71,6 @@ export {
 
 
 /* ----------------------------------------------------------------- initPage */
-const PAGE_HOOKS = {
-  raven: (data) => {
-    renderQuotes($("#quotes"), data.quotes || [], { searchEl: "#quote-search" });
-    const canvas = $("#wordcloud canvas") || $("#wordcloud");
-    const wcFn = window.Dom?.renderWordcloud || renderWordcloud;
-    if (canvas) requestAnimationFrame(() => wcFn(canvas, data.text || ""));
-  }
-};
-
 export function initPage(opts = {}) {
   const page = opts.page || "";
   renderNav();
@@ -96,8 +87,6 @@ export function initPage(opts = {}) {
     });
   }
   const render = (data) => {
-    const hook = PAGE_HOOKS[page] || (() => {});
-    hook(data);
     if (opts.onData) opts.onData(data);
   };
   if (opts.data) {
@@ -189,8 +178,8 @@ export function hydratePiece(slug) {
     }
 
     /* ----- aria label for wordcloud ----- */
-    const wcDiv = $(".wordcloud[role='img']");
-    if (wcDiv) wcDiv.setAttribute("aria-label", `Word cloud of ${data.title}`);
+    const wcDiv = $(".wordcloud");
+    if (wcDiv) wcDiv.setAttribute("aria-label", `Interactive word cloud of ${data.title}`);
 
     /* ----- aria label for text section ----- */
     const textSection = $("section.text-excerpt");

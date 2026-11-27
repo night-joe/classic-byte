@@ -24,10 +24,13 @@ function showCopyToast(targetEl) {
   toast.textContent = "Copied!";
   document.body.appendChild(toast);
 
-  /* Position the toast near the clicked line */
+  /* Position the toast near the clicked line while keeping it inside the viewport */
   const rect = targetEl.getBoundingClientRect();
+  const toastWidth = toast.offsetWidth || 72;
+  const rawLeft = rect.right + 12;
+  const maxLeft = Math.max(12, window.innerWidth - toastWidth - 12);
   toast.style.top = `${rect.top + window.scrollY - 6}px`;
-  toast.style.left = `${rect.right + 12}px`;
+  toast.style.left = `${Math.min(rawLeft, maxLeft)}px`;
 
   /* Auto-remove after the CSS animation finishes */
   toast.addEventListener("animationend", () => toast.remove());

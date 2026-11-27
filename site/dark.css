@@ -216,3 +216,11 @@ body {
 .theme-toggle:active svg {
   transform: rotate(90deg);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .theme-toggle,
+  .theme-toggle svg {
+    transition: none;
+  }
+}

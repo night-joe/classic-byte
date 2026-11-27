@@ -406,7 +406,7 @@ export function renderWordcloud(target, text, opts = {}) {
     }).join("\n    ");
 
     return `<svg class="wordcloud-svg" viewBox="0 0 800 420" ` +
-      `preserveAspectRatio="xMidYMid meet" role="img" ` +
+      `preserveAspectRatio="xMidYMid meet" role="group" ` +
       `aria-labelledby="${titleId} ${descId}" xmlns="http://www.w3.org/2000/svg">` +
       `\n  <title id="${titleId}">Word cloud for ${escapeHtml(pieceTitle)}</title>` +
       `\n  <desc id="${descId}">Word frequency visualization. Top words: ${escapeHtml(topWordsSummary)}.</desc>` +

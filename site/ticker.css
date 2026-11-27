@@ -9,6 +9,9 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
   font-family: var(--sans);
   font-size: 0.82rem;
   line-height: 1.2;
@@ -60,12 +63,41 @@
   white-space: nowrap;
 }
 
+.ticker-demo-badge {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a4a00;
+  background: #f7e8c9;
+  border: 1px solid #e3c98f;
+  border-radius: 2px;
+  padding: 0.08rem 0.3rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+:root[data-theme="dark"] .ticker-demo-badge {
+  color: #f0c97a;
+  background: rgba(212, 166, 74, 0.12);
+  border-color: rgba(212, 166, 74, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ticker-demo-badge {
+    color: #f0c97a;
+    background: rgba(212, 166, 74, 0.12);
+    border-color: rgba(212, 166, 74, 0.35);
+  }
+}
+
 /* Slide viewport window */
 .ticker-window {
   position: relative;
   overflow: hidden;
   height: 26px;
-  min-width: 280px;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
@@ -79,6 +111,7 @@
   height: 100%;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
   opacity: 0;
   transform: translateX(100%);
   pointer-events: none;
@@ -100,6 +133,7 @@
 }
 
 .ticker-slide.enter-right {
+  transition: none;
   opacity: 0;
   transform: translateX(100%);
   pointer-events: none;
@@ -109,15 +143,25 @@
 .ticker-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   color: var(--ink);
   text-decoration: none;
   font-size: 0.85rem;
   transition: color 0.15s ease;
 }
 
-.ticker-link:hover {
+.ticker-link:hover,
+.ticker-link:focus-visible {
   color: var(--terracotta);
+}
+
+.ticker-link:focus-visible,
+.ticker-metric:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .ticker-title {
@@ -125,18 +169,24 @@
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Metric styling */
 .ticker-metric {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.25rem;
   padding: 0.12rem 0.45rem;
   border-radius: 4px;
   font-family: var(--sans);
   font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.2;
   cursor: help;
   position: relative;
   transition: background-color 0.2s ease, transform 0.15s ease;
@@ -145,7 +195,6 @@
 .ticker-metric:hover,
 .ticker-metric:focus-visible {
   transform: translateY(-1px);
-  outline: none;
 }
 
 .metric-up {
@@ -183,6 +232,7 @@
   left: 110px;
   z-index: 999;
   width: 320px;
+  max-width: calc(100vw - 24px);
   background: var(--paper);
   border: 1px solid var(--dust);
   border-radius: 6px;
@@ -192,9 +242,10 @@
   color: var(--ink);
   box-shadow: 0 8px 24px rgba(40, 25, 15, 0.15);
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
 }
 
 .ticker-tooltip::before {
@@ -211,6 +262,7 @@
 }
 
 .ticker-tooltip.visible {
+  visibility: visible;
   opacity: 1;
   transform: translateY(0);
 }
@@ -253,13 +305,45 @@
 @media (max-width: 768px) {
   .readership-ticker {
     font-size: 0.78rem;
+    gap: 0.5rem;
   }
   .ticker-window {
-    min-width: 200px;
+    min-width: 0;
   }
   .ticker-tooltip {
-    left: 20px;
-    width: 280px;
+    left: 0;
+    width: min(290px, calc(100vw - 24px));
+  }
+}
+
+@media (max-width: 480px) {
+  .ticker-label {
+    font-size: 0.67rem;
+    letter-spacing: 0.05em;
+  }
+  .ticker-demo-badge {
+    font-size: 0.54rem;
+    padding: 0.06rem 0.24rem;
+  }
+  .ticker-title {
+    font-size: 0.88rem;
+  }
+  .ticker-metric {
+    font-size: 0.74rem;
+    padding: 0.1rem 0.35rem;
+  }
+  .ticker-delta {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-pulse-dot {
+    animation: none;
+  }
+  .ticker-slide,
+  .ticker-tooltip {
+    transition: none;
   }
 }
 

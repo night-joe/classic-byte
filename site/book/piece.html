@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="../quote-card.css">
 <link rel="stylesheet" href="../auth.css">
 <script src="../app/theme-toggle.js"></script>
-<script src="../app/common.js"></script>
+<script nomodule src="../app/common.js" defer></script>
 <script src="../app/theme-toggle-nav.js" defer></script>
 <script src="../app/auth.js" defer></script>
 <script type="module" src="../app/main.js"></script>
@@ -39,8 +39,9 @@
 <script type="module" src="../app/quote-card.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header"></header>
-  <main class="piece-hero">
+  <main class="piece-hero" id="main-content">
     <h1 class="title" id="piece-title">Loading…</h1>
     <p class="subtitle" id="piece-subtitle"></p>
     <div class="tags" id="tags" aria-label="Piece tags"></div>
@@ -58,7 +59,7 @@
 
   <section class="wordcloud-section">
     <h2 class="section-title">Word cloud</h2>
-    <div class="wordcloud" role="img" aria-label="Word cloud">
+    <div class="wordcloud" role="region" aria-label="Interactive word cloud">
       <canvas id="wordcloud"></canvas>
     </div>
   </section>
