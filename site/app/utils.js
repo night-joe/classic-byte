@@ -23,18 +23,31 @@ export function esc(s) {
     .replace(/'/g, "&#39;");
 }
 
+const jsonCache = new Map();
+
 /**
- * Fetches JSON from a URL with error handling.
+ * Fetches JSON from a URL with error handling and per-page-load deduplication.
  * @param {string} url
  * @returns {Promise<any>}
  */
 export function loadJson(url) {
-  return fetch(url).then((r) => {
+  const key = typeof document !== "undefined"
+    ? new URL(url, document.baseURI).href
+    : String(url);
+  if (jsonCache.has(key)) return jsonCache.get(key);
+
+  const req = fetch(url).then((r) => {
     if (!r.ok) {
       throw new Error(`HTTP ${r.status} fetching ${url}`);
     }
     return r.json();
+  }).catch((err) => {
+    jsonCache.delete(key);
+    throw err;
   });
+
+  jsonCache.set(key, req);
+  return req;
 }
 
 /**

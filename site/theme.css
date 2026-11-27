@@ -32,6 +32,27 @@ body {
   line-height: 1.65;
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1200;
+  padding: 0.55rem 0.9rem;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  outline: 2px solid var(--old-gold);
+  outline-offset: 2px;
+}
+
 /* --- Header ---------------------------------------------------------------- */
 .site-header {
   position: sticky;
@@ -90,7 +111,7 @@ body {
   justify-content: center;
   flex-wrap: wrap;
   font-size: 0.8rem;
-  color: var(--dust-gray);
+  color: var(--ink-light);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -98,6 +119,7 @@ body {
   border: 1px solid var(--dust-gray);
   border-radius: 999px;
   padding: 0.18em 0.6em;
+  color: var(--ink-light);
 }
 .tag.public-domain { border-color: var(--old-gold); color: var(--ink); }
 
@@ -139,6 +161,7 @@ section.text-excerpt {
 }
 #quote-search {
   width: 320px;
+  max-width: 100%;
   padding: 0.55em 1em;
   border: 1px solid var(--dust-gray);
   border-radius: 999px;
@@ -146,9 +169,15 @@ section.text-excerpt {
   background: var(--paper);
   color: var(--ink);
 }
-#quote-search:focus {
+#quote-search::placeholder {
+  color: var(--ink-light);
+  opacity: 0.78;
+}
+#quote-search:focus,
+#quote-search:focus-visible {
   outline: none;
   border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--terracotta) 18%, transparent);
 }
 
 .quotes-list {
@@ -183,7 +212,7 @@ section.text-excerpt {
   display: block;
   margin-top: 0.25rem;
   font-size: 0.78rem;
-  color: var(--dust-gray);
+  color: var(--ink-light);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -242,8 +271,12 @@ section.text-excerpt {
   margin: 3.5rem auto 1.5rem;
   padding: 0 1.25rem;
   text-align: center;
-  color: var(--dust-gray);
+  color: var(--ink-light);
   font-size: 0.82rem;
+}
+
+.site-footer a {
+  color: var(--terracotta);
 }
 
 /* --- Motion: dust motes ------------------------------------------------------ */
@@ -266,4 +299,9 @@ section.text-excerpt {
 @keyframes drift {
   0% { transform: translateY(0); opacity: 0.35; }
   100% { transform: translateY(-100vh); opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mote { animation: none; }
 }

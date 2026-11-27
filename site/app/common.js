@@ -90,7 +90,7 @@
           <div class="masthead-brand-cluster">
             <a href="${homeHref}" class="masthead-title-link" aria-label="Classic Byte Home">
               <span class="masthead-badge" aria-hidden="true">CB</span>
-              <h1 class="masthead-title">The Classic Byte</h1>
+              <span class="masthead-title">The Classic Byte</span>
             </a>
           </div>
           <div class="masthead-subline">
@@ -316,22 +316,10 @@
   }
 
   /* ----------------------------------------------------------------- init */
-  const PAGE_HOOKS = {
-    raven: (data) => {
-      renderQuotes($("#quotes"), data.quotes || [], { searchEl: "#quote-search" });
-      const canvas = $("#wordcloud canvas") || $("#wordcloud");
-      const wcFn = window.Dom?.renderWordcloud || renderWordcloud;
-      if (canvas) requestAnimationFrame(() => wcFn(canvas, data.text || ""));
-    }
-  };
-
   function initPage(opts = {}) {
-    const page = opts.page || "";
     renderNav();
     renderDustMotes();
     const render = (data) => {
-      const hook = PAGE_HOOKS[page] || (() => {});
-      hook(data);
       if (opts.onData) opts.onData(data);
     };
     if (opts.data) render(opts.data);
@@ -393,8 +381,8 @@
       }
 
       /* ----- aria label for wordcloud ----- */
-      const wcDiv = $(".wordcloud[role='img']");
-      if (wcDiv) wcDiv.setAttribute("aria-label", `Word cloud of ${data.title}`);
+      const wcDiv = $(".wordcloud");
+      if (wcDiv) wcDiv.setAttribute("aria-label", `Interactive word cloud of ${data.title}`);
 
       /* ----- aria label for text section ----- */
       const textSection = $("section.text-excerpt");

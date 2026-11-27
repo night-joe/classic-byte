@@ -38,7 +38,7 @@
   left: 0.95rem;
   width: 1rem;
   height: 1rem;
-  color: var(--dust-gray);
+  color: var(--ink-light);
   pointer-events: none;
   transition: color 0.2s ease;
 }
@@ -57,7 +57,8 @@
 }
 
 .catalog-search-input::placeholder {
-  color: var(--dust-gray);
+  color: var(--ink-light);
+  opacity: 0.78;
   font-style: italic;
 }
 
@@ -75,7 +76,7 @@
   right: 0.75rem;
   background: none;
   border: none;
-  color: var(--dust-gray);
+  color: var(--ink-light);
   font-size: 1.25rem;
   line-height: 1;
   width: 1.6rem;
@@ -87,6 +88,15 @@
   justify-content: center;
   padding: 0;
   transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.catalog-search-clear:focus-visible,
+.filter-pill:focus-visible,
+.piece-card:focus-visible,
+.catalog-clear-all-link:focus-visible,
+.catalog-empty .btn-reset-filters:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
 }
 
 .catalog-search-clear:hover {
@@ -288,13 +298,25 @@
 
 .pc-badge.badge-ready {
   background: color-mix(in srgb, var(--old-gold) 18%, transparent);
+  color: #7a5612;
+  border: 1px solid color-mix(in srgb, var(--old-gold) 45%, transparent);
+}
+
+:root[data-theme="dark"] .pc-badge.badge-ready {
   color: var(--old-gold);
-  border: 1px solid color-mix(in srgb, var(--old-gold) 35%, transparent);
+  border-color: color-mix(in srgb, var(--old-gold) 35%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pc-badge.badge-ready {
+    color: var(--old-gold);
+    border-color: color-mix(in srgb, var(--old-gold) 35%, transparent);
+  }
 }
 
 .pc-badge.badge-pending {
   background: color-mix(in srgb, var(--dust-gray) 20%, transparent);
-  color: var(--dust-gray);
+  color: var(--ink-light);
   border: 1px solid var(--dust);
 }
 
@@ -375,5 +397,17 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-list > li,
+  .catalog-empty-item {
+    animation: none;
+  }
+  .filter-pill,
+  .piece-card,
+  .catalog-empty .btn-reset-filters {
+    transition: none;
   }
 }

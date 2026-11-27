@@ -72,7 +72,7 @@ export function renderNav() {
         <div class="broadsheet-top-right">
           <span class="broadsheet-edition-date">${editionDate}</span>
           <span class="broadsheet-divider">|</span>
-          <a href="${catalogHref}#catalog-search" class="broadsheet-quick-search" aria-label="Search Library Vault">
+          <a href="${catalogHref}#catalog-search" class="broadsheet-quick-search" aria-label="Search Library Vault" title="Search Library Vault">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -93,7 +93,7 @@ export function renderNav() {
         <div class="masthead-brand-cluster">
           <a href="${homeHref}" class="masthead-title-link" aria-label="Classic Byte Home">
             <span class="masthead-badge" aria-hidden="true">CB</span>
-            <h1 class="masthead-title">The Classic Byte</h1>
+            <span class="masthead-title">The Classic Byte</span>
           </a>
         </div>
         <div class="masthead-subline">

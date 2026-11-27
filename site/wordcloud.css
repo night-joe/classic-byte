@@ -217,7 +217,7 @@
   display: block;
   font-family: var(--sans, system-ui, sans-serif);
   font-size: 0.7rem;
-  color: var(--dust-gray);
+  color: var(--ink-light);
   text-align: right;
   letter-spacing: 0.02em;
 }
@@ -328,5 +328,19 @@ p.word-jump-highlight {
     background-color: transparent;
     box-shadow: none;
     transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordcloud-svg,
+  .word-item,
+  .wordcloud-tooltip,
+  .wordcloud-shuffle-btn,
+  .wordcloud-shuffle-btn .shuffle-icon {
+    transition: none;
+  }
+  .full-text-line.word-jump-highlight,
+  p.word-jump-highlight {
+    animation: none;
   }
 }

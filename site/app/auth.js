@@ -298,7 +298,7 @@
     shelf.className = "reader-shelf";
     shelf.setAttribute("aria-label", "Your shelf");
     shelf.innerHTML = `
-      <h3 class="shelf-title">Your shelf <span class="shelf-note">synced to your Google account</span></h3>
+      <h2 class="shelf-title">Your shelf <span class="shelf-note">synced to your Google account</span></h2>
       <ul class="shelf-list">
         ${items.map((p) => `<li>
           <a class="shelf-item" href="book/piece.html?slug=${encodeURIComponent(p.slug)}">
