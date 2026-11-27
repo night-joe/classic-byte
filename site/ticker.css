@@ -77,10 +77,30 @@
   white-space: nowrap;
 }
 
+.ticker-live-badge {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b5d30;
+  background: #e1f4e8;
+  border: 1px solid #a8dbb9;
+  border-radius: 2px;
+  padding: 0.08rem 0.3rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 :root[data-theme="dark"] .ticker-demo-badge {
   color: #f0c97a;
   background: rgba(212, 166, 74, 0.12);
   border-color: rgba(212, 166, 74, 0.35);
+}
+
+:root[data-theme="dark"] .ticker-live-badge {
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -88,6 +108,11 @@
     color: #f0c97a;
     background: rgba(212, 166, 74, 0.12);
     border-color: rgba(212, 166, 74, 0.35);
+  }
+  :root:not([data-theme="light"]) .ticker-live-badge {
+    color: #6ee7b7;
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.35);
   }
 }
 
@@ -209,6 +234,12 @@
   border: 1px solid rgba(201, 58, 43, 0.25);
 }
 
+.metric-flat {
+  color: var(--ink-light);
+  background: rgba(90, 66, 50, 0.08);
+  border: 1px solid var(--dust);
+}
+
 .ticker-arrow {
   font-size: 0.85rem;
   line-height: 1;
@@ -321,7 +352,8 @@
     font-size: 0.67rem;
     letter-spacing: 0.05em;
   }
-  .ticker-demo-badge {
+  .ticker-demo-badge,
+  .ticker-live-badge {
     font-size: 0.54rem;
     padding: 0.06rem 0.24rem;
   }
@@ -358,6 +390,12 @@
   color: #f87171;
   background: rgba(248, 113, 113, 0.12);
   border-color: rgba(248, 113, 113, 0.3);
+}
+
+:root[data-theme="dark"] .metric-flat {
+  color: var(--ink-light);
+  background: rgba(184, 168, 144, 0.1);
+  border-color: var(--dust);
 }
 
 :root[data-theme="dark"] .ticker-pulse-dot {

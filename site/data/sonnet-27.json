@@ -1,0 +1,82 @@
+{
+  "slug": "sonnet-27",
+  "title": "Sonnet 27",
+  "author": "William Shakespeare",
+  "year": 1609,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1609",
+    "shakespeare",
+    "sonnet",
+    "love",
+    "solitude",
+    "time",
+    "renaissance"
+  ],
+  "form": "Shakespearean sonnet",
+  "meter": "Iambic pentameter",
+  "era": "Renaissance",
+  "themes": [
+    "Love",
+    "Solitude",
+    "Time"
+  ],
+  "first_line": "Weary with toil, I haste me to my bed,",
+  "remark": "A meditation on restless love and sleepless nights. Explores the physical exhaustion of day versus the mental journeying of night. The beloved's image transforms darkness into beauty, like a jewel in night.",
+  "remark_source": "Notion — Poetry Database",
+  "text": "Weary with toil, I haste me to my bed,\nThe dear repose for limbs with travel tir'd;\nBut then begins a journey in my head\nTo work my mind, when body's work's expired:\nFor then my thoughts, from far where I abide,\nIntend a zealous pilgrimage to thee,\nAnd keep my drooping eyelids open wide,\nLooking on darkness which the blind do see:\nSave that my soul's imaginary sight\nPresents thy shadow to my sightless view,\nWhich, like a jewel hung in ghastly night,\nMakes black night beauteous, and her old face new.\nLo! thus, by day my limbs, by night my mind,\nFor thee, and for myself, no quiet find.",
+  "quotes": [
+    {
+      "text": "Weary with toil, I haste me to my bed, / The dear repose for limbs with travel tir'd;",
+      "line": 1,
+      "author": "William Shakespeare",
+      "title": "Sonnet 27"
+    },
+    {
+      "text": "But then begins a journey in my head / To work my mind, when body's work's expired:",
+      "line": 3,
+      "author": "William Shakespeare",
+      "title": "Sonnet 27"
+    },
+    {
+      "text": "For then my thoughts, from far where I abide, / Intend a zealous pilgrimage to thee,",
+      "line": 5,
+      "author": "William Shakespeare",
+      "title": "Sonnet 27"
+    },
+    {
+      "text": "And keep my drooping eyelids open wide, / Looking on darkness which the blind do see:",
+      "line": 7,
+      "author": "William Shakespeare",
+      "title": "Sonnet 27"
+    },
+    {
+      "text": "Save that my soul's imaginary sight / Presents thy shadow to my sightless view,",
+      "line": 9,
+      "author": "William Shakespeare",
+      "title": "Sonnet 27"
+    },
+    {
+      "text": "Which, like a jewel hung in ghastly night, / Makes black night beauteous, and her old face new.",
+      "line": 11,
+      "author": "William Shakespeare",
+      "title": "Sonnet 27"
+    },
+    {
+      "text": "Lo! thus, by day my limbs, by night my mind, / For thee, and for myself, no quiet find.",
+      "line": 13,
+      "author": "William Shakespeare",
+      "title": "Sonnet 27"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": 1041,
+    "source": "Project Gutenberg",
+    "source_url": "https://gutenberg.pglaf.org/cache/epub/1041/pg1041.txt",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041 (line 2 'respose' corrected to 'repose'). Public domain worldwide."
+  },
+  "ogImage": "/assets/og/sonnet-27.png"
+}

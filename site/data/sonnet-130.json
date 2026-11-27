@@ -1,0 +1,82 @@
+{
+  "slug": "sonnet-130",
+  "title": "Sonnet 130",
+  "author": "William Shakespeare",
+  "year": 1609,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1609",
+    "shakespeare",
+    "sonnet",
+    "love",
+    "beauty",
+    "honesty",
+    "renaissance"
+  ],
+  "form": "Shakespearean sonnet",
+  "meter": "Iambic pentameter",
+  "era": "Renaissance",
+  "themes": [
+    "Love",
+    "Beauty",
+    "Honesty"
+  ],
+  "first_line": "My mistress' eyes are nothing like the sun;",
+  "remark": "Honest love mocks flowery praise and ideal beauty. The poem prizes truth over flattery, grounding affection in the real. It flips the sonnet tradition to affirm a steady, human bond.",
+  "remark_source": "Notion — Poetry Database",
+  "text": "My mistress' eyes are nothing like the sun;\nCoral is far more red, than her lips red:\nIf snow be white, why then her breasts are dun;\nIf hairs be wires, black wires grow on her head.\nI have seen roses damask'd, red and white,\nBut no such roses see I in her cheeks;\nAnd in some perfumes is there more delight\nThan in the breath that from my mistress reeks.\nI love to hear her speak, yet well I know\nThat music hath a far more pleasing sound:\nI grant I never saw a goddess go;\nMy mistress, when she walks, treads on the ground:\nAnd yet by heaven, I think my love as rare,\nAs any she belied with false compare.",
+  "quotes": [
+    {
+      "text": "My mistress' eyes are nothing like the sun; / Coral is far more red, than her lips red:",
+      "line": 1,
+      "author": "William Shakespeare",
+      "title": "Sonnet 130"
+    },
+    {
+      "text": "If snow be white, why then her breasts are dun; / If hairs be wires, black wires grow on her head.",
+      "line": 3,
+      "author": "William Shakespeare",
+      "title": "Sonnet 130"
+    },
+    {
+      "text": "I have seen roses damask'd, red and white, / But no such roses see I in her cheeks;",
+      "line": 5,
+      "author": "William Shakespeare",
+      "title": "Sonnet 130"
+    },
+    {
+      "text": "And in some perfumes is there more delight / Than in the breath that from my mistress reeks.",
+      "line": 7,
+      "author": "William Shakespeare",
+      "title": "Sonnet 130"
+    },
+    {
+      "text": "I love to hear her speak, yet well I know / That music hath a far more pleasing sound:",
+      "line": 9,
+      "author": "William Shakespeare",
+      "title": "Sonnet 130"
+    },
+    {
+      "text": "I grant I never saw a goddess go; / My mistress, when she walks, treads on the ground:",
+      "line": 11,
+      "author": "William Shakespeare",
+      "title": "Sonnet 130"
+    },
+    {
+      "text": "And yet by heaven, I think my love as rare, / As any she belied with false compare.",
+      "line": 13,
+      "author": "William Shakespeare",
+      "title": "Sonnet 130"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": 1041,
+    "source": "Project Gutenberg",
+    "source_url": "https://gutenberg.pglaf.org/cache/epub/1041/pg1041.txt",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide."
+  },
+  "ogImage": "/assets/og/sonnet-130.png"
+}

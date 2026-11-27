@@ -1,0 +1,93 @@
+{
+  "slug": "the-good-morrow",
+  "title": "The Good Morrow",
+  "author": "John Donne",
+  "year": 1633,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1633",
+    "donne",
+    "love",
+    "awakening",
+    "metaphysical"
+  ],
+  "form": "Lyric",
+  "meter": "Mixed",
+  "era": "Metaphysical / Renaissance",
+  "themes": [
+    "Love",
+    "Spiritual Love",
+    "Awakening",
+    "Discovery"
+  ],
+  "first_line": "I wonder by my troth, what thou and I",
+  "remark": "Metaphysical love lyric that moves from childish pleasures to a fearless, unified world through conceits of discovery, mapping, and equal \"mixing\".",
+  "remark_source": "Notion — Poetry Database",
+  "text": "I wonder by my troth, what thou and I\nDid, till we loved? were we not wean'd till then?\nBut suck'd on country pleasures, childishly?\nOr snorted we in the Seven Sleepers' den?\n'Twas so; but this, all pleasures fancies be;\nIf ever any beauty I did see,\nWhich I desired, and got, 'twas but a dream of thee.\n\nAnd now good-morrow to our waking souls,\nWhich watch not one another out of fear;\nFor love all love of other sights controls,\nAnd makes one little room an everywhere.\nLet sea-discoverers to new worlds have gone;\nLet maps to other, worlds on worlds have shown;\nLet us possess one world; each hath one, and is one.\n\nMy face in thine eye, thine in mine appears,\nAnd true plain hearts do in the faces rest;\nWhere can we find two better hemispheres\nWithout sharp north, without declining west?\nWhatever dies, was not mix'd equally;\nIf our two loves be one, or thou and I\nLove so alike that none can slacken, none can die.",
+  "quotes": [
+    {
+      "text": "I wonder by my troth, what thou and I / Did, till we loved? were we not wean'd till then?",
+      "line": 1,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "'Twas so; but this, all pleasures fancies be; / If ever any beauty I did see,",
+      "line": 5,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "And now good-morrow to our waking souls, / Which watch not one another out of fear;",
+      "line": 8,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "For love all love of other sights controls, / And makes one little room an everywhere.",
+      "line": 10,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "Let sea-discoverers to new worlds have gone; / Let maps to other, worlds on worlds have shown;",
+      "line": 12,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "Let us possess one world; each hath one, and is one.",
+      "line": 14,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "My face in thine eye, thine in mine appears, / And true plain hearts do in the faces rest;",
+      "line": 15,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "Where can we find two better hemispheres / Without sharp north, without declining west?",
+      "line": 17,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    },
+    {
+      "text": "Whatever dies, was not mix'd equally; / If our two loves be one, or thou and I / Love so alike that none can slacken, none can die.",
+      "line": 19,
+      "author": "John Donne",
+      "title": "The Good Morrow"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": null,
+    "source": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Poems_of_John_Donne/Volume_1/The_Good-Morrow",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First printed posthumously in Songs and Sonets (1633). Text from Wikisource (Poems of John Donne, Vol. 1). Public domain worldwide."
+  },
+  "ogImage": "/assets/og/the-good-morrow.png"
+}

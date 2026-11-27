@@ -1,6 +1,6 @@
 # Content Sources, Editions & Public-Domain Status
 
-*Last verified: 24 November 2026*
+*Last verified: 27 November 2026*
 
 This file records where each Classic Byte text came from, which edition/scan was used, and why it is considered public domain. The same information is stored machine-readably in each `site/data/{slug}.json` under `pd`.
 
@@ -13,28 +13,36 @@ This file records where each Classic Byte text came from, which edition/scan was
 | **The Road Not Taken** — Frost | Project Gutenberg **#29345** | *Mountain Interval* (1916), p. 9 | 20 (4 stanzas) | 10 | US + India |
 | **Sonnet 18** — Shakespeare | Project Gutenberg **#1041** | *Shake-speares Sonnets* (1609) | 14 | 10 | Worldwide |
 | **Death Be Not Proud** — Donne | Wikisource | [Holy Sonnets/Holy Sonnet 10](https://en.wikisource.org/wiki/Holy_Sonnets/Holy_Sonnet_10), first printed 1633 | 14 | 8 | Worldwide |
+| **Sonnet 27** — Shakespeare | Project Gutenberg **#1041** | *Shake-speares Sonnets* (1609); line 2 `'respose'` corrected to `'repose'` | 14 | 7 | Worldwide |
+| **Sonnet 116** — Shakespeare | Project Gutenberg **#1041** | *Shake-speares Sonnets* (1609) | 14 | 7 | Worldwide |
+| **Sonnet 127** — Shakespeare | Project Gutenberg **#1041** | *Shake-speares Sonnets* (1609) | 14 | 7 | Worldwide |
+| **Sonnet 130** — Shakespeare | Project Gutenberg **#1041** | *Shake-speares Sonnets* (1609) | 14 | 7 | Worldwide |
+| **I Wandered Lonely as a Cloud** — Wordsworth | Wikisource | [Poems (Wordsworth, 1815) Vol. 1](https://en.wikisource.org/wiki/Poems_(Wordsworth,_1815)/Volume_1/I_wandered_lonely), pp. 328–329 (first pub. 1807) | 24 (4 stanzas) | 10 | Worldwide (Wordsworth d. 1850) |
+| **The Good Morrow** — Donne | Wikisource | [Poems of John Donne, Vol. 1](https://en.wikisource.org/wiki/Poems_of_John_Donne/Volume_1/The_Good-Morrow), first printed 1633 | 21 (3 stanzas) | 9 | Worldwide |
 
 ### Fetch notes
 
 - Project Gutenberg's main host was returning **503** during extraction; the pipeline automatically falls back to `gutenberg.pglaf.org`.
 - Older Gutenberg files are **CP1252**, not UTF-8. The pipeline detects this and decodes without mojibake.
+- Gutenberg #1041 prints `The dear respose` in Sonnet 27 line 2; normalized to `The dear repose` via `replacements` in `scripts/extract.py`.
 - Wikisource's first-edition scan for *New Hampshire* uses a drop-cap template (`{{uc|{{li|W}}hose}}`); the extractor resolves it to “Whose”, not “WHOSE”.
-- Donne's 1633 text uses forms such as `callèd`, `bee`, `doe goe`, `poore death`, and `soules deliverie`. Spelling is lightly modernized (`called`, `be`, `do go`, `poor Death`, `soul's delivery`); punctuation is minimally normalized. The modernization table lives in `scripts/extract.py` under the `death-be-not-proud` source config.
+- Wikisource's 1815 *Poems* scan for Wordsworth's *I Wandered Lonely as a Cloud* spans two `Page:` scans (`388`–`389`) inside `{{block center/s}}...{{block center/e}}` with `<br />` line breaks and an inline `<ref>` footnote; the extractor merges both pages cleanly and strips the editorial footnote while preserving authentic 1815 spelling (`shew`, capitalized nouns).
+- Donne's 1633 text for *Death Be Not Proud* uses forms such as `callèd`, `bee`, `doe goe`, `poore death`, and `soules deliverie`. Spelling is lightly modernized (`called`, `be`, `do go`, `poor Death`, `soul's delivery`); punctuation is minimally normalized. *The Good Morrow* only normalizes the opening drop cap (`I WONDER` → `I wonder`). Both replacement tables live in `scripts/extract.py`.
 
 ## Quote policy
 
 - Quotes are **curated lines**, not automatically generated filler.
-- Sources for the selections: the Notion Poetry Database “Favorite Lines” for Frost ×2 and Sonnet 18, plus well-known lines from each poem. The Raven and Donne selections are editorial (the Notion database has no row for either).
+- Sources for the selections: the Notion Poetry Database “Favorite Lines” for Frost ×2, Shakespeare Sonnets 18/27/116/130, Wordsworth, and Donne (*The Good Morrow*), plus well-known lines from each poem. The Raven, Sonnet 127, and Donne (*Death Be Not Proud*) selections are editorial (the Notion database has no row for them).
 - Line numbers are computed by exact **whole-line sequence** matching against the extracted text and count non-empty lines, matching the reading room's numbering. This avoids false positives such as `"pictures be"` matching inside `"pictures bee"`.
 - No quotation, date, or attribution is invented. Where a source is not available, the field is left out rather than guessed.
-- Metadata (form, meter, era, themes, first line, remark) for the Frost poems and Sonnet 18 comes from the Notion Poetry Database; Donne's remark is an editorial note.
+- Metadata (form, meter, era, themes, first line, remark) for Frost ×2, Shakespeare Sonnets 18/27/116/130, Wordsworth, and *The Good Morrow* comes from the Notion Poetry Database; The Raven, Sonnet 127, and *Death Be Not Proud* remarks are editorial notes.
 
 ## Public-domain reasoning
 
 ### Worldwide
 
-- **Poe** died in 1849; **Shakespeare** in 1616; **Donne** in 1631. Their works are long out of copyright in every major jurisdiction.
-- *Sonnet 18* was first published in 1609; *Holy Sonnet 10* in 1633.
+- **Poe** died in 1849; **Shakespeare** in 1616; **Donne** in 1631; **Wordsworth** in 1850. Their works are long out of copyright in every major jurisdiction.
+- *Shakespeare's Sonnets* were first published in 1609; Donne's *Holy Sonnet 10* and *The Good Morrow* in 1633; Wordsworth's *I Wandered Lonely as a Cloud* in 1807 (revised 1815).
 
 ### United States + India only (Frost)
 
@@ -51,4 +59,4 @@ python scripts/extract.py --all       # rebuild all configured pieces + manifest
 python scripts/extract.py --check     # audit JSON shape, quote placement, manifest consistency
 ```
 
-`--check` now passes with **0 problems and 0 warnings** across all five pieces.
+`--check` now passes with **0 problems and 0 warnings** across all 11 pieces.

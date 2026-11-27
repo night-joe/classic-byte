@@ -20,6 +20,11 @@ const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const MAX_READS = 500;
 const MAX_VISIT_COUNT = 100000;
 
+/** Return true when `slug` matches the safe URL/D1 piece identifier pattern. */
+export function isValidSlug(slug) {
+  return typeof slug === "string" && SLUG_RE.test(slug);
+}
+
 /**
  * Coerce arbitrary input into a well-formed state object.
  * Unknown keys, malformed slugs and negative/huge counts are dropped.

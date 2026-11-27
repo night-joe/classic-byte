@@ -1,0 +1,100 @@
+{
+  "slug": "i-wandered-lonely-as-a-cloud",
+  "title": "I Wandered Lonely as a Cloud",
+  "author": "William Wordsworth",
+  "year": 1807,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1807",
+    "wordsworth",
+    "nature",
+    "memory",
+    "solitude",
+    "romanticism"
+  ],
+  "form": "Lyric",
+  "meter": "Iambic tetrameter",
+  "era": "Romanticism",
+  "themes": [
+    "Nature",
+    "Memory",
+    "Solitude",
+    "Happiness"
+  ],
+  "first_line": "I wandered lonely as a cloud",
+  "remark": "Celebrates nature's restorative power through remembered vision. Shows how recollection turns loneliness into calm joy. Affirms Romantic faith in imagination as an inner store of happiness. Noted for musical cadence and iconic daffodils.",
+  "remark_source": "Notion — Poetry Database",
+  "text": "I wandered lonely as a Cloud\nThat floats on high o'er Vales and Hills,\nWhen all at once I saw a crowd,\nA host of golden Daffodils;\nBeside the Lake, beneath the trees,\nFluttering and dancing in the breeze.\n\nContinuous as the stars that shine\nAnd twinkle on the milky way,\nThey stretched in never-ending line\nAlong the margin of a bay:\nTen thousand saw I at a glance,\nTossing their heads in sprightly dance.\n\nThe waves beside them danced, but they\nOut-did the sparkling waves in glee:—\nA Poet could not but be gay\nIn such a jocund company:\nI gazed—and gazed—but little thought\nWhat wealth the shew to me had brought:\n\nFor oft when on my couch I lie\nIn vacant or in pensive mood,\nThey flash upon that inward eye\nWhich is the bliss of solitude,\nAnd then my heart with pleasure fills,\nAnd dances with the Daffodils.",
+  "quotes": [
+    {
+      "text": "I wandered lonely as a Cloud / That floats on high o'er Vales and Hills,",
+      "line": 1,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "When all at once I saw a crowd, / A host of golden Daffodils;",
+      "line": 3,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "Beside the Lake, beneath the trees, / Fluttering and dancing in the breeze.",
+      "line": 5,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "Continuous as the stars that shine / And twinkle on the milky way,",
+      "line": 7,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "Ten thousand saw I at a glance, / Tossing their heads in sprightly dance.",
+      "line": 11,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "A Poet could not but be gay / In such a jocund company:",
+      "line": 15,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "I gazed—and gazed—but little thought / What wealth the shew to me had brought:",
+      "line": 17,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "For oft when on my couch I lie / In vacant or in pensive mood,",
+      "line": 19,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "They flash upon that inward eye / Which is the bliss of solitude,",
+      "line": 21,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    },
+    {
+      "text": "And then my heart with pleasure fills, / And dances with the Daffodils.",
+      "line": 23,
+      "author": "William Wordsworth",
+      "title": "I Wandered Lonely as a Cloud"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": null,
+    "source": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Poems_(Wordsworth,_1815)/Volume_1/I_wandered_lonely",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First published in Poems, in Two Volumes (1807); definitive four-stanza text transcribed from the Wikisource scan of Poems (1815), Vol. 1, pp. 328–329. Public domain worldwide (Wordsworth died 1850)."
+  },
+  "ogImage": "/assets/og/i-wandered-lonely-as-a-cloud.png"
+}
