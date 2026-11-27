@@ -56,7 +56,7 @@ The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, an
 - `site/sitemap.xml` — generated XML sitemap (excludes `raven.html` redirect stub)
 - `site/robots.txt` — crawler rules and `Sitemap:` pointer
 - `wrangler.jsonc` — Cloudflare Workers + Static Assets config (mounts `site/` and runs edge middleware on `/book/piece*`)
-- `functions/worker.js` — Cloudflare Worker entry point delegating to `functions/book/_middleware.js`
+- `worker.js` — Cloudflare Worker entry point delegating to `functions/book/_middleware.js`
 - `functions/book/_middleware.js` — edge middleware injecting per-piece OG/Twitter tags for non-JS crawlers
 - `scripts/extract.py` — Gutenberg/Wikisource extract pipeline
 - `scripts/sync_site.py` — syncs static canonical/OG tags, sitemap, and `robots.txt` from `site.json`
