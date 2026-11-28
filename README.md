@@ -86,7 +86,3 @@ Cloudflare Workers + Static Assets (live at `https://classic-byte.joe-evil.worke
 ```bash
 npx wrangler deploy
 ```
-
-## Tools in use
-
-GitHub (repo), Notion (plan & bugs), Obsidian (personal notes), AI agents.
