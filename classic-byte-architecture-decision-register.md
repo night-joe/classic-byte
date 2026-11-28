@@ -1,7 +1,7 @@
 # Classic Byte — Architecture Decision Register
 
 **Document status:** Draft for Joe's review  
-**Version:** 1.0.0-draft  
+**Version:** 1.0.1-draft  
 **Prepared:** 28 November 2026  
 **Project:** Classic Byte  
 **Repository:** night-joe/classic-byte  
@@ -238,16 +238,19 @@ This permits one edition to contain multiple Expressions and one Expression to a
 
 A Manifestation may have many Items. Each Item belongs to its corresponding Manifestation.
 
+An Item denotes a particular copy of a Manifestation; an Asset denotes a managed digital resource that represents or derives from an entity. For example, a scan may be represented as an Item, with its image or PDF file recorded as an Asset; a generated cover image is an Asset, not an Item. When a digital resource also has copy identity, represent both roles and their relationship instead of collapsing the concepts.
+
 ### 4.4 Anthologies and component texts
 
 An anthology may be modelled as an independent Work when it has its own identity as a compilation. It may have its own Expressions and Manifestations.
 
 ExpressionComponent records the inclusion of component Expressions within an anthology Expression. Conceptual fields include component Expression, containing Expression, sequence, section, page reference, component role, and notes.
 
+Use Work-level `partOf` only when asserting an intellectual relationship between a component Work and the compilation Work. Use ExpressionComponent for actual textual inclusion in a particular anthology Expression. Do not create both automatically; neither relationship substitutes for the other.
+
 This avoids pretending that the anthology's text is simply one undifferentiated poem.
 
 ### 4.5 Expression-to-Expression relationships
-
 Expression relationships are directed. The subject is the newer or derived Expression; the object is its source Expression.
 
 Controlled relationship types include:
@@ -487,7 +490,7 @@ A Source is not merely a URL. Preserve source identity independently of access l
 
 Provenance should attach to a specific claim or assertion, not merely to an entire literary record.
 
-A ProvenanceAssertion may include subject type/ID, property, claim value or structured claim reference, Source ID, locator, method, agent/process, confidence, verification status, and notes.
+A ProvenanceAssertion may include subject type/ID, property, claim value or structured claim reference, Source ID, locator, method, agent/process, confidence, verification status, and notes. It must identify the specific claim it supports, contradicts, qualifies, or contextualises. When a claim has its own assertion record, such as a DateAssertion or RightsAssertion, reference that assertion; otherwise identify the subject and property/claim. Provenance records evidence about a claim; they do not themselves establish its truth. Keep current review status with the claim and record review history through VerificationEvent.
 
 ### 7.3 Evidence relationships
 
@@ -523,7 +526,7 @@ Record meaningful textual transformations, including:
 
 Conceptual fields include activityId, type, input, output, performedBy, performedAt, method, changesSummary, reviewStatus, and notes.
 
-Distinguish mechanical correction from editorial normalisation and substantive textual alteration.
+Distinguish mechanical correction from editorial normalisation and substantive textual alteration. Each transformation must remain traceable to its exact input and output text versions; later edits must not overwrite the only record of prior text. Quote and line locators must identify the Expression version they refer to and be rechecked when that version changes.
 
 ### 7.6 Structured locators
 
@@ -622,6 +625,8 @@ Clearance states:
 - withdrawn
 
 Unknown must never silently mean cleared.
+
+At publication time, assess every included component—such as the main text, third-party excerpts or quotations, annotations, images, and other Assets—against its rights scope, territory, and intended use. Clearance of a parent Work or page does not automatically clear separately sourced material. For excerpts, retain the source text or edition and locator where available, and assess the authorization or applicable exception for that use. The policy and physical representation for these checks remain subject to later design.
 
 ### 7.17 Corrected rights dimensions
 
@@ -856,7 +861,7 @@ All 74 recommendations below were explicitly approved. Original IDs and prioriti
 | Review 7 | 14 |
 | **Total** | **74 / 74** |
 
-The original recommendation IDs are the permanent traceability keys. The phrase “as recorded” in Reviews 1–5 indicates that the available decision record confirms approval and substance but does not preserve an independently restated priority for each of those individual actions. Do not invent a priority during implementation.
+The original recommendation IDs are the permanent traceability keys. Joe approved these 74 recommendations during the Phase 1.7 architecture-review conversations with an AI agent; Joe is the approval authority, and the agent assisted with review and drafting. The phrase “as recorded” in Reviews 1–5 indicates that the source conversation confirms approval and substance but does not preserve an independently restated priority for each individual action. Do not invent a priority during implementation.
 
 ---
 
@@ -905,6 +910,7 @@ These rules span multiple phases and should be treated as architecture-wide cons
 - Unknown rights status does not mean cleared.
 - Publication clearance depends on intended use and relevant material, not merely on whether a Work is old.
 - Moral rights and attribution obligations are not collapsed into economic copyright.
+- Third-party excerpts and other separately sourced components receive their own publication-use assessment; clearance of a containing Work or page does not imply clearance of those components.
 
 ### 10.6 Validation and release
 
@@ -997,7 +1003,6 @@ A migration must be repeatable. Running the same migration again must not create
 ### 12.1 Validation layers
 
 The approved validation architecture has nine layers:
-
 1. Schema.
 2. Entity-specific rules.
 3. Referential integrity.
@@ -1075,6 +1080,7 @@ A record can be structurally valid but not publishable because rights clearance 
 | Approximate composition date | May publish with uncertainty shown |
 | Missing optional metadata | Usually warning |
 | Unverified non-essential historical claim | Editorial review or disclosure, according to content policy |
+| Third-party excerpt or separately protected component | Assess the specific use, territory, and applicable authorization or exception before publication |
 
 Publication rules should be configurable by content type and intended use. They should not be indiscriminately embedded in every core entity schema.
 
@@ -1088,7 +1094,7 @@ Required test categories:
 - Migration tests for legacy mapping.
 - Regression tests for existing website functionality.
 
-Test edge cases should include anonymous medieval poetry, traditional attribution, multiple translations, revised Expressions, anthologies, disputed dates, co-authorship, jurisdictionally divergent copyright terms, separately protected translations, uncertain scan rights, and works without known publication dates.
+Test edge cases should include anonymous medieval poetry, traditional attribution, multiple translations, revised Expressions, anthologies, disputed dates, co-authorship, jurisdictionally divergent copyright terms, separately protected translations, uncertain scan rights, third-party excerpts and quotations, text-version changes that affect quote locators, and works without known publication dates.
 
 ### 12.8 Versioned validation
 
@@ -1122,30 +1128,15 @@ This section translates approved architecture into implementation areas. It does
 
 ### 13.2 Dependency overview
 
-    Approved architecture
-        |
-        +--> Core entity schemas
-        |       |
-        +--> Relationship and reference model
-        |       |
-        +--> Taxonomy and chronology
-        |       |
-        +--> Sources, provenance, and rights
-                |
-                v
-        Layered validation framework
-                |
-                v
-        Legacy mapping and migration pipeline
-                |
-                v
-        Staging, integrity, and regression tests
-                |
-                v
-        Published-data representation
-                |
-                v
-        Frontend integration and release audit
+This is an architectural dependency map, not a mandatory serial delivery plan:
+
+- Core entity and relationship contracts anchor the other work areas.
+- Taxonomy, chronology, sources/provenance, and rights can be designed in parallel once shared identity and reference conventions are agreed.
+- Layered validation depends on those conceptual contracts.
+- Migration depends on an agreed legacy mapping and validation rules.
+- The published-data representation and frontend integration depend on the publication gates and compatibility contract.
+
+Implementation work may overlap where these prerequisites are satisfied; migration and release must still pass the stated integrity, recovery, and publication checks.
 
 ### 13.3 Architectural constraints for the current stack
 
@@ -1174,6 +1165,7 @@ The following matters are not fully settled by the approved architecture and mus
 - Whether and how D1 participates in the literary catalogue model; current D1 use for reader-state functionality does not decide this.
 - Exact registry layout and lookup/index strategy.
 - Whether some assertion types share a physical representation while retaining distinct conceptual types.
+- Identifier format, allocation/generation, collision handling, and the mechanism for keeping stable IDs unique across registries.
 
 ### 14.2 Language and multilingual support
 
@@ -1206,6 +1198,7 @@ These are identified global-literature requirements, but the exact physical desi
 - Exact supported licence/permission document formats.
 - Whether automated term calculations are introduced later; no global calculator is approved initially.
 - Intended-use profiles and territory policy for public release.
+- The policy and approval workflow for quotations/excerpts, including how applicable permissions or statutory exceptions are assessed by territory and use.
 
 ### 14.6 Evidence and citations
 
@@ -1214,13 +1207,14 @@ These are identified global-literature requirements, but the exact physical desi
 - Source identifier authority policy.
 - Archive snapshot and URL availability checking workflow.
 - Exact editorial confidence vocabulary and thresholds, if any.
+- Physical representation of text versions and fragments, including stable quote/line anchors across transformations.
 
 ### 14.7 Migration and release
 
 - Exact migration script structure and execution environment.
 - Exact staging environment and deployment procedure.
 - Exact rollback mechanics for each physical storage target.
-- Final published-data contract and compatibility-layer implementation.
+- Final published-data contract and compatibility-layer implementation, including how per-component publication eligibility is represented or enforced.
 - Detailed test framework and CI integration.
 
 ### 14.8 Content and product scope
@@ -1323,7 +1317,7 @@ The recommended direction is:
 | Review 5 | 9 recommendations approved |
 | Review 6 | 11 recommendations approved |
 | Review 7 | 14 recommendations approved |
-| Total review recommendations | 74 / 74 approved |
+| Total review recommendations | 74 / 74 approved by Joe in the Phase 1.7 review conversations |
 | Consolidated register | Draft prepared 28 November 2026; owner approval pending |
 
 ### 18.2 Revision history
@@ -1331,6 +1325,7 @@ The recommended direction is:
 | Version | Date | Change | Status |
 |---|---|---|---|
 | 1.0.0-draft | 28 Nov 2026 | Initial consolidation of Phase 1.1–1.7 decisions and review actions | Awaiting review |
+| 1.0.1-draft | 28 Nov 2026 | Clarified approval provenance, conceptual boundaries, publication-use checks, text lineage, and implementation dependencies | Awaiting review |
 
 ### 18.3 Owner approval
 
