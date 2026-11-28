@@ -1,14 +1,14 @@
 # Classic Byte — Architecture Decision Register
 
-**Document status:** Draft for Joe's review  
-**Version:** 1.0.1-draft  
+**Document status:** Approved by Joe; authoritative architecture register  
+**Version:** 1.0.1  
 **Prepared:** 28 November 2026  
 **Project:** Classic Byte  
 **Repository:** night-joe/classic-byte  
 **Branch:** docs/architecture-decision-register-draft  
-**Proposed canonical filename:** classic-byte-architecture-decision-register.md
+**Canonical filename:** classic-byte-architecture-decision-register.md
 
-> **Authority note:** This register consolidates the decisions approved in Phase 1.1–1.6 and the 74 recommendations approved across the seven Phase 1.7 architecture reviews. It records architectural commitments and implementation constraints; it is not, by itself, an implementation specification or permission to change application code. This draft remains subject to Joe's review and approval.
+> **Authority note:** Joe approved this register on 28 November 2026. It consolidates the decisions approved in Phase 1.1–1.6 and the 74 recommendations approved across the seven Phase 1.7 architecture reviews. It records architectural commitments and implementation constraints; it is not, by itself, an implementation specification or permission to change application code. The implementation specification and any application changes remain separately gated.
 
 ---
 
@@ -47,7 +47,7 @@ It does not define every physical JSON field, database table, API endpoint, fron
 | Phase 1.7 Review 5 — Provenance, Sources & Evidence | Approved |
 | Phase 1.7 Review 6 — Copyright, Rights & Licensing | Approved |
 | Phase 1.7 Review 7 — Validation, Integrity & Migration Readiness | Approved |
-| This consolidated register | Draft; awaiting document approval |
+| This consolidated register | Approved by Joe on 28 November 2026; authoritative architecture register |
 | Physical implementation specification | Not started / separately gated |
 
 ### 1.4 Decision-state vocabulary
@@ -247,7 +247,6 @@ An anthology may be modelled as an independent Work when it has its own identity
 ExpressionComponent records the inclusion of component Expressions within an anthology Expression. Conceptual fields include component Expression, containing Expression, sequence, section, page reference, component role, and notes.
 
 Use Work-level `partOf` only when asserting an intellectual relationship between a component Work and the compilation Work. Use ExpressionComponent for actual textual inclusion in a particular anthology Expression. Do not create both automatically; neither relationship substitutes for the other.
-
 This avoids pretending that the anthology's text is simply one undifferentiated poem.
 
 ### 4.5 Expression-to-Expression relationships
@@ -997,7 +996,6 @@ A migration must be repeatable. Running the same migration again must not create
 - Keep legacy fields available through a compatibility layer where required during transition.
 
 ---
-
 ## 12. Validation, quality, and publication framework
 
 ### 12.1 Validation layers
@@ -1247,7 +1245,6 @@ This section records the repository state observed during register preparation. 
 - Python 3 standard-library extraction pipeline.
 - Cloudflare Workers with Static Assets.
 - Optional Cloudflare D1 for reader-state and readership functionality.
-
 ### 15.3 Existing content and provenance
 
 The repository documents 11 extracted pieces, per-piece sources and editions, quote selection and line matching, and jurisdiction-specific public-domain notes. Existing source and public-domain records are documented in docs/sources.md and in per-piece JSON data.
@@ -1299,7 +1296,7 @@ The recommended direction is:
 6. Preserve the current static-first architecture unless a separately approved technical decision demonstrates a need to change it.
 7. Do not begin broad implementation until the implementation specification is reviewed and approved.
 
-**Assessment:** Phase 1 architecture reviews complete; architecture register draft awaits owner approval.
+**Assessment:** Phase 1 architecture reviews complete; Joe approved this register as authoritative on 28 November 2026. The implementation specification remains a separate approval gate.
 
 ---
 
@@ -1318,18 +1315,18 @@ The recommended direction is:
 | Review 6 | 11 recommendations approved |
 | Review 7 | 14 recommendations approved |
 | Total review recommendations | 74 / 74 approved by Joe in the Phase 1.7 review conversations |
-| Consolidated register | Draft prepared 28 November 2026; owner approval pending |
+| Consolidated register | Approved by Joe on 28 November 2026; authoritative architecture register |
 
 ### 18.2 Revision history
 
 | Version | Date | Change | Status |
 |---|---|---|---|
 | 1.0.0-draft | 28 Nov 2026 | Initial consolidation of Phase 1.1–1.7 decisions and review actions | Awaiting review |
-| 1.0.1-draft | 28 Nov 2026 | Clarified approval provenance, conceptual boundaries, publication-use checks, text lineage, and implementation dependencies | Awaiting review |
+| 1.0.1 | 28 Nov 2026 | Clarified approval provenance, conceptual boundaries, publication-use checks, and implementation dependencies; approved by Joe as authoritative | Approved |
 
 ### 18.3 Owner approval
 
-This document becomes the authoritative Architecture Decision Register only after Joe reviews and explicitly approves this draft.
+Joe approved this document as the authoritative Architecture Decision Register on 28 November 2026.
 
 Approval of this register does not automatically approve the later implementation specification, a database migration, application-code changes, deployment, or any additional scope.
 
