@@ -15,6 +15,7 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 export const SESSION_COOKIE = "cb_session";
+export const ME_COOKIE = "cb_me";
 export const OAUTH_STATE_COOKIE = "cb_oauth_state";
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
 export const OAUTH_STATE_TTL_SECONDS = 60 * 10; // 10 minutes

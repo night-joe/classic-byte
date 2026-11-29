@@ -229,6 +229,11 @@
     slot.hidden = false;
     slot.innerHTML = me ? signedInMarkup(me) : signedOutMarkup();
 
+    const signin = slot.querySelector(".auth-signin");
+    if (signin) {
+      signin.addEventListener("click", clearCheck);
+    }
+
     const signout = slot.querySelector(".auth-signout");
     if (signout) {
       signout.addEventListener("click", async () => {
@@ -239,11 +244,7 @@
           /* cookie may not clear offline — reload still shows signed-out UI */
         }
         writeCookie(ME_COOKIE, "", 0);
-        try {
-          sessionStorage.removeItem(CHECK_KEY);
-        } catch {
-          /* storage blocked */
-        }
+        clearCheck();
         location.reload();
       });
     }
@@ -334,6 +335,9 @@
     banner.textContent = message;
     document.body.insertBefore(banner, document.body.firstChild);
 
+    // An OAuth error return invalidates any cached pre-login check.
+    clearCheck();
+
     // Strip the query flag so a refresh does not repeat the message.
     const clean = new URL(location.href);
     clean.searchParams.delete("auth");
@@ -364,14 +368,23 @@
     }
   }
 
-  function writeCheck(configuredFlag) {
+  function writeCheck(configuredFlag, userId) {
     try {
       sessionStorage.setItem(CHECK_KEY, JSON.stringify({
         at: Date.now(),
-        configured: Boolean(configuredFlag)
+        configured: Boolean(configuredFlag),
+        uid: userId || null
       }));
     } catch {
       /* storage blocked — the check simply repeats next page */
+    }
+  }
+
+  function clearCheck() {
+    try {
+      sessionStorage.removeItem(CHECK_KEY);
+    } catch {
+      /* storage blocked */
     }
   }
 
@@ -383,7 +396,7 @@
       configured = Boolean(data && data.configured);
       me = (data && data.user) || null;
       cacheUser(me);
-      writeCheck(configured);
+      writeCheck(configured, me && me.id);
       injectAuthWidget();
       if (me) await pullState();
       else await renderShelf();
@@ -400,20 +413,23 @@
 
     const cached = readJsonCookie(ME_COOKIE);
     const check = readCheck();
-    const fresh = Boolean(check) && Date.now() - check.at < CHECK_INTERVAL_MS;
+    const cachedUid = cached && typeof cached.id === "string" ? cached.id : null;
+    const checkUid = check && typeof check.uid === "string" ? check.uid : null;
+    const userChanged = Boolean(check) && cachedUid !== checkUid;
+    const fresh = Boolean(check) && !userChanged && Date.now() - check.at < CHECK_INTERVAL_MS;
 
-    if (cached) {
+    if (cached && cachedUid) {
       me = cached;
       configured = true;
       injectAuthWidget();
-    } else if (check && check.configured === false) {
-      // Known-unconfigured deployment: keep the header clean without a request.
-      configured = false;
+    } else if (check) {
+      // Reuse the cached configured flag (true or false) without a Worker call.
+      configured = Boolean(check.configured);
       injectAuthWidget();
     }
 
-    // At most one /api/me per tab per five minutes — including the anonymous
-    // case, so ordinary page views never invoke the Worker.
+    // At most one /api/me per tab per five minutes while session state matches,
+    // so ordinary page views never invoke the Worker.
     if (fresh) {
       if (me) void renderShelf();
     } else {

@@ -18,7 +18,9 @@
 
 import {
   SESSION_COOKIE,
+  ME_COOKIE,
   OAUTH_STATE_COOKIE,
+  SESSION_TTL_SECONDS,
   OAUTH_STATE_TTL_SECONDS,
   signSession,
   readSession,
@@ -227,8 +229,19 @@ async function handleCallback(request, env) {
       name: SESSION_COOKIE,
       value: session,
       path: "/",
-      maxAge: 60 * 60 * 24 * 30,
+      maxAge: SESSION_TTL_SECONDS,
       httpOnly: true
+    },
+    {
+      name: ME_COOKIE,
+      value: JSON.stringify({
+        id: user.id,
+        name: user.name,
+        picture: user.picture
+      }),
+      path: "/",
+      maxAge: SESSION_TTL_SECONDS,
+      httpOnly: false
     },
     { name: OAUTH_STATE_COOKIE, value: "", path: "/auth", maxAge: 0, httpOnly: true }
   ], secure);
@@ -239,7 +252,8 @@ async function handleCallback(request, env) {
 async function handleLogout(request, env) {
   const secure = isSecureRequest(request);
   return redirectResponse("/", [
-    { name: SESSION_COOKIE, value: "", path: "/", maxAge: 0, httpOnly: true }
+    { name: SESSION_COOKIE, value: "", path: "/", maxAge: 0, httpOnly: true },
+    { name: ME_COOKIE, value: "", path: "/", maxAge: 0, httpOnly: false }
   ], secure);
 }
 
