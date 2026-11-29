@@ -125,12 +125,12 @@ that as "not configured" and never throws.
 ## 4. Verification checklist
 
 - [x] Signed out: header shows **Sign in**; navigating its `/auth/google?redirect=%2F` link reaches Google's account chooser / consent screen.
-- [ ] Cancelling at Google returns to `/` with a readable banner, not a crash.
-- [ ] Completing sign-in returns to the page you started from (query string preserved).
-- [ ] Revisiting in a new tab shows the avatar without a visible flash of "Sign in".
+- [x] Cancelling at Google returns to `/` with a readable banner, not a crash. *(Verified 29 Nov 2026 via `prompt=select_account consent`.)*
+- [x] Completing sign-in returns to the page you started from (query string preserved). *(Verified 29 Nov 2026 via `/book/piece.html?slug=sonnet-116`.)*
+- [x] Revisiting in a new tab shows the avatar without a visible flash of "Sign in". *(Verified 29 Nov 2026 in same browser; server also sets `cb_me` on callback.)*
 - [ ] Read a piece, then open the catalog on another device: it appears under **Your shelf**.
 - [ ] Toggle the theme on device A; a fresh device B with no stored theme adopts it.
-- [ ] Sign out clears `cb_session` and `cb_me` and hides the shelf.
+- [x] Sign out clears `cb_session` and `cb_me` and hides the shelf.
 - [x] `curl -i https://<host>/api/state` returns `401`, not data.
 - [x] `curl -i https://<host>/auth/google` returns `302` to `accounts.google.com`.
 
