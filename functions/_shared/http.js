@@ -8,7 +8,7 @@
 export function json(data, status = 200, extraHeaders = {}) {
   const headers = new Headers(extraHeaders);
   headers.set("Content-Type", "application/json; charset=utf-8");
-  headers.set("Cache-Control", "no-store");
+  headers.set("Cache-Control", headers.get("Cache-Control") || "no-store");
   headers.set("X-Content-Type-Options", "nosniff");
   return new Response(JSON.stringify(data), { status, headers });
 }
