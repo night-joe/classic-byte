@@ -128,8 +128,8 @@ that as "not configured" and never throws.
 - [x] Cancelling at Google returns to `/` with a readable banner, not a crash. *(Verified 29 Nov 2026 via `prompt=select_account consent`.)*
 - [x] Completing sign-in returns to the page you started from (query string preserved). *(Verified 29 Nov 2026 via `/book/piece.html?slug=sonnet-116`.)*
 - [x] Revisiting in a new tab shows the avatar without a visible flash of "Sign in". *(Verified 29 Nov 2026 in same browser; server also sets `cb_me` on callback.)*
-- [ ] Read a piece, then open the catalog on another device: it appears under **Your shelf**.
-- [ ] Toggle the theme on device A; a fresh device B with no stored theme adopts it.
+- [x] Read a piece, then open the catalog on another device: it appears under **Your shelf**. *(Verified 30 Nov 2026 across Edge profiles `Default` and `Profile 1` signed into the same Google account: reading `the-good-morrow` in `Default` synced to `Profile 1`, and reading `sonnet-18` in `Profile 1` reverse-synced to `Default`.)*
+- [x] Toggle the theme on device A; a fresh device B with no stored theme adopts it. *(Verified 30 Nov 2026: toggling `light` → `dark` → `light` in Edge `Default` updated `/api/state`, and a fresh tab in Edge `Profile 1` with `cb-theme` cleared adopted `light` despite OS `prefers-color-scheme: dark`.)*
 - [x] Sign out clears `cb_session` and `cb_me` and hides the shelf.
 - [x] `curl -i https://<host>/api/state` returns `401`, not data.
 - [x] `curl -i https://<host>/auth/google` returns `302` to `accounts.google.com`.
