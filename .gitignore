@@ -10,3 +10,7 @@ node_modules/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Local planning docs (not published)
+plan.md
+implementation.md
