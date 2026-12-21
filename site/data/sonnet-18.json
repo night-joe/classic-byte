@@ -2,6 +2,7 @@
   "slug": "sonnet-18",
   "title": "Sonnet 18",
   "author": "William Shakespeare",
+  "author_note": "William Shakespeare (1564-1616) was an English playwright and poet from Stratford-upon-Avon, widely regarded as one of the greatest writers in the English language. His 154 sonnets, published in 1609, reshaped English love poetry.",
   "year": 1609,
   "type": "poem",
   "tags": [
@@ -22,7 +23,12 @@
     "Beauty",
     "Time",
     "Immortality",
-    "Art"
+    "Art",
+    "English Literature",
+    "Poetry",
+    "Sonnet",
+    "Renaissance",
+    "Shakespearean Sonnet"
   ],
   "first_line": "Shall I compare thee to a summer's day?",
   "remark": "Contrasts fleeting natural beauty with a steadier human ideal. Claims poetry preserves the beloved beyond time and decay. Frames art as a vessel of memory and value. Among the best-known sonnets, noted for its confident closing couplet.",
@@ -98,5 +104,42 @@
     "jurisdiction": "Worldwide",
     "note": "First published in Shake-speares Sonnets (1609). Public domain worldwide."
   },
-  "ogImage": "/assets/og/sonnet-18.png"
+  "ogImage": "/assets/og/sonnet-18.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "Shakespeare turns a conventional love comparison into an argument about art: summer fades, but the poem does not.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "The speaker considers comparing the beloved to a summer's day, but finds the beloved superior. Summer can be rough, brief and inconsistent. By contrast, the beloved's \"eternal summer\" will not fade, because the poem itself preserves that beauty beyond time and death."
+        ]
+      },
+      {
+        "heading": "Quatrain by quatrain",
+        "paragraphs": [
+          "Lines 1-4: the opening question is answered in the same breath - the beloved is \"more lovely and more temperate\" than a summer day, which rough winds shake and which passes far too quickly.",
+          "Lines 5-8: summer is not only short but imperfect. The sun is sometimes too hot, sometimes dimmed, and every fair thing eventually declines, whether by chance or by nature's changing course.",
+          "Lines 9-12: the volta (\"But thy eternal summer shall not fade\") turns from nature to the beloved and to the verse itself. Death cannot claim the beloved while the poem survives.",
+          "Lines 13-14: the closing couplet makes the promise explicit - as long as people can breathe and see, the poem lives, and it gives life to the beloved."
+        ]
+      },
+      {
+        "heading": "Deeper meanings & themes",
+        "bullets": [
+          "Love and beauty: the poem elevates the beloved's beauty above nature's, making it steadier and more perfect.",
+          "Time and mortality: summer is short and subject to decline. The sonnet acknowledges universal decay and opposes it with art.",
+          "Art as immortality: the volta declares that verse confers life - \"So long lives this, and this gives life to thee.\" Poetry becomes a vessel of permanence.",
+          "Renaissance humanism: faith in human craft and language to shape memory and legacy reflects Renaissance values.",
+          "Form and music: a Shakespearean sonnet in iambic pentameter with an ABAB CDCD EFEF GG rhyme scheme. The closing couplet clinches the claim of immortality."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Art can defy time. The sonnet promises that written verse preserves beauty and love, granting a symbolic immortality that nature cannot."
+        ]
+      }
+    ]
+  }
 }

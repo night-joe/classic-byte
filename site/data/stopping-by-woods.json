@@ -2,6 +2,7 @@
   "slug": "stopping-by-woods",
   "title": "Stopping by Woods on a Snowy Evening",
   "author": "Robert Frost",
+  "author_note": "Robert Frost (1874-1963) was an American poet whose work is rooted in rural New England, written in everyday speech and carrying quiet, often dark, philosophical weight. He won the Pulitzer Prize four times and read at John F. Kennedy inauguration in 1961.",
   "year": 1923,
   "type": "poem",
   "tags": [
@@ -89,5 +90,38 @@
     "jurisdiction": "US, India",
     "note": "First published in New Hampshire (1923); transcribed from the first-edition scan on Wikisource (printed p. 87). Public domain in the US and India; still protected in life + 70 jurisdictions until 2034."
   },
-  "ogImage": "/assets/og/stopping-by-woods.png"
+  "ogImage": "/assets/og/stopping-by-woods.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "A quiet winter pause becomes the poem's real subject: the pull between rest and responsibility, and how tempting the woods can look when life is tiring.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "A traveler on a horse-drawn sleigh stops on a winter night to watch snow fill the woods. He knows the owner lives in the village and will not see him. His horse, puzzled by the unscheduled stop, shakes its harness bells. Captivated by the dark, lovely scene, the speaker finally remembers his promises and the miles still ahead, and moves on."
+        ]
+      },
+      {
+        "heading": "Hidden meanings & messages",
+        "paragraphs": [
+          "Nearly every element works as a metaphor for the journey of life - cold, sometimes difficult and often solitary."
+        ],
+        "bullets": [
+          "The woods: not just scenery, but death, peace and the temptation of rest. They are \"lovely, dark and deep\" - lovely because rest is attractive, dark and deep because they hold mystery and oblivion.",
+          "The darkest evening of the year: literally the winter solstice; metaphorically a low point of exhaustion or sadness, when giving up is most tempting.",
+          "Sleep: the poem's most loaded symbol. The repeated closing line, \"And miles to go before I sleep,\" suggests sleep as death - first literally, then as the final rest still far off.",
+          "Promises to keep: duties to family, work, community and self - the anchors that pull the speaker back from the woods.",
+          "The horse: the practical, instinctive part of life; its harness bells are a man-made sound that breaks the natural silence and pulls the speaker back to reality."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "The poem holds two things in tension: the longing for rest and the demands of responsibility.",
+          "There are moments when simply stopping feels beautiful and peaceful, and the poem acknowledges that feeling without judgment. Yet the speaker consciously chooses his promises over the \"lovely, dark and deep\" woods.",
+          "The final repeated line is weary but resolute - the quiet sigh of anyone exhausted who knows they must carry on. It is an understated poem about endurance, duty and the dignity of continuing."
+        ]
+      }
+    ]
+  }
 }

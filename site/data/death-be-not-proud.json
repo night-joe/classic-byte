@@ -2,6 +2,7 @@
   "slug": "death-be-not-proud",
   "title": "Death Be Not Proud",
   "author": "John Donne",
+  "author_note": "John Donne (1572-1631) was an English poet and clergyman, the leading figure of the Metaphysical poets. His work fuses passionate argument with startling images, and he later became Dean of St Paul's Cathedral in London.",
   "year": 1633,
   "type": "poem",
   "tags": [
@@ -83,5 +84,42 @@
     "jurisdiction": "Worldwide",
     "note": "Holy Sonnet X, first printed in Songs and Sonnets (1633), posthumously. Spelling lightly modernized from the Wikisource transcription of the 1633 text; punctuation minimally normalized. Public domain worldwide."
   },
-  "ogImage": "/assets/og/death-be-not-proud.png"
+  "ogImage": "/assets/og/death-be-not-proud.png",
+  "interpretation": {
+    "source": "Classic Byte editorial note",
+    "overview": "Donne confronts Death like a boastful bully and argues it down: stripped of its terror, death is only a brief, subordinate passage into eternal life.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "Addressing Death directly, the speaker tells it to stop being proud. Even though people call it \"Mighty and dreadful,\" it cannot actually kill the faithful or the speaker. Rest and sleep are pleasant and serve only as \"pictures\" of Death, so Death itself must bring greater rest - relief for the body and \"soul's delivery.\" Nor is Death a powerful ruler: it is a \"slave\" to fate, chance, kings, and desperate people, keeping grim company with poison, war, and sickness, while opium (\"poppy\") and spells (\"charms\") can put us to sleep just as easily. In the closing couplet, the speaker turns the tables completely: after \"One short sleep,\" humans wake forever, and Death itself dies."
+        ]
+      },
+      {
+        "heading": "Argument by section",
+        "paragraphs": [
+          "Lines 1-4 (opening challenge): using direct address (apostrophe), the speaker immediately cuts Death down to size, calling it \"poor Death\" and insisting that those it thinks it conquers do not truly die.",
+          "Lines 5-8 (the sleep analogy): reasoning from everyday experience, he argues that if sleep and rest - mere copies of Death - give pleasure, then Death should offer even greater peace, noting that \"soonest our best men with thee do go\" to find rest and spiritual release.",
+          "Lines 9-12 (demotion and ridicule): Death loses its independence altogether. It is only a \"slave to Fate, Chance, kings, and desperate men,\" dwelling with \"poison, war, and sickness.\" Even sleeping potions match or beat its blow, prompting the mocking question: \"why swell'st thou then;\"",
+          "Lines 13-14 (the closing paradox): the poem resolves its courtroom-style argument with Christian triumph - \"One short sleep past, we wake eternally,\" leaving Death erased: \"Death, thou shalt die.\""
+        ]
+      },
+      {
+        "heading": "Deeper meanings & themes",
+        "bullets": [
+          "Christian hope and resurrection: rooted in the New Testament assurance (1 Corinthians 15) that death is the last enemy to be destroyed, the sonnet treats mortality as a temporary threshold rather than an ending.",
+          "Deflating fear through personification: casting Death as an arrogant servant rather than a dreaded monarch strips it of power. Calling it \"poor Death\" reverses the usual human posture of helplessness.",
+          "Metaphysical wit and paradox: the poem relies on sharp logic and startling contradictions - death brings freedom (\"soul's delivery\"), drugs rival its stroke, and Death itself is mortal.",
+          "Faith mixed with defiance: critics often note that beneath the bold scorn lies a very human effort to answer real anxiety. Like Donne's other Holy Sonnets, the poem argues fiercely toward reassurance rather than calm detachment.",
+          "Form and music: written in iambic pentameter, Holy Sonnet X blends a Petrarchan octave (ABBA ABBA) with an English-style quatrain and closing couplet (CDDC EE, using slant/historical rhymes on \"delivery\" and \"eternally\"/\"die\"), driving the argument toward a decisive final punchline."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Death does not hold the final word. Viewed through faith and unflinching reason, it is neither mighty nor permanent - only a short sleep before eternity, after which Death itself ceases to exist."
+        ]
+      }
+    ]
+  }
 }

@@ -124,12 +124,6 @@ body {
 .tag.public-domain { border-color: var(--old-gold); color: var(--ink); }
 
 /* --- Sections ---------------------------------------------------------------- */
-section.text-excerpt {
-  max-width: 720px;
-  margin: 0 auto 2.5rem;
-  padding: 0 1.25rem;
-}
-
 .section-title {
   font-family: var(--serif);
   font-size: 1.6rem;

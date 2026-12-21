@@ -2,6 +2,7 @@
   "slug": "sonnet-130",
   "title": "Sonnet 130",
   "author": "William Shakespeare",
+  "author_note": "William Shakespeare (1564-1616) was an English playwright and poet from Stratford-upon-Avon, widely regarded as one of the greatest writers in the English language. His 154 sonnets, published in 1609, reshaped English love poetry.",
   "year": 1609,
   "type": "poem",
   "tags": [
@@ -20,7 +21,12 @@
   "themes": [
     "Love",
     "Beauty",
-    "Honesty"
+    "Honesty",
+    "English Literature",
+    "Poetry",
+    "Sonnet",
+    "Renaissance",
+    "Shakespearean Sonnet"
   ],
   "first_line": "My mistress' eyes are nothing like the sun;",
   "remark": "Honest love mocks flowery praise and ideal beauty. The poem prizes truth over flattery, grounding affection in the real. It flips the sonnet tradition to affirm a steady, human bond.",
@@ -78,5 +84,37 @@
     "jurisdiction": "Worldwide",
     "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide."
   },
-  "ogImage": "/assets/og/sonnet-130.png"
+  "ogImage": "/assets/og/sonnet-130.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "A brilliant parody of the Petrarchan love sonnet - the dominant style of the age, in which a beloved was praised with a standard list of exaggerated, godlike clichés.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "The speaker moves through a checklist of features and refuses the usual glowing comparisons. Her eyes are not like the sun. Coral is redder than her lips. Her skin is a natural dun, not snow-white. Her hair is black hair, not spun gold. Her cheeks are not rosy with \"damask\" hues. Her breath is not perfume. Her voice is dear to him, but music is sweeter. She is no goddess gliding above the earth; she walks like everyone else. Then the couplet turns everything: despite rejecting all the false praise, he asserts his love is as rare as any founded on extravagant comparisons."
+        ]
+      },
+      {
+        "heading": "The anti-Petrarchan sonnet",
+        "paragraphs": [
+          "Shakespeare takes the standard Petrarchan comparisons and flips each one:"
+        ],
+        "bullets": [
+          "Cliché: eyes like the sun. Shakespeare: \"My mistress' eyes are nothing like the sun.\"",
+          "Cliché: lips like coral. Shakespeare: \"Coral is far more red than her lips' red.\"",
+          "Cliché: skin white as snow. Shakespeare: \"If snow be white, why then her breasts are dun.\"",
+          "Cliché: hair like golden wires. Shakespeare: \"If hairs be wires, black wires grow on her head.\"",
+          "Cliché: voice like music. Shakespeare: \"That music hath a far more pleasing sound.\""
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "For twelve lines it reads like a string of insults - the joke is deliberate. The key phrase is \"belied with false compare\": he is not insulting his mistress so much as the habit of poets who misrepresent reality with tired hyperbole.",
+          "The poem celebrates authentic love over idealized, artificial romance. True love needs no flattery or impossible metaphors; it honors a real person who \"treads on the ground.\" For its time this is quietly radical - sincerity over ornate convention - and it insists that such grounded love is rare, and therefore precious."
+        ]
+      }
+    ]
+  }
 }

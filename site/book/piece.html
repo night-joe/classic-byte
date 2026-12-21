@@ -47,14 +47,23 @@
     <div class="tags" id="tags" aria-label="Piece tags"></div>
   </main>
 
-  <section class="text-excerpt" aria-label="Opening text">
-    <h2 class="section-title">Opening</h2>
-    <div id="text-body"></div>
+  <section class="full-text-section" aria-label="The poem">
+    <h2 class="section-title">The poem</h2>
+    <div id="full-text"></div>
   </section>
 
-  <section class="full-text-section" aria-label="Full text">
-    <h2 class="section-title">Full text</h2>
-    <div id="full-text"></div>
+  <section class="about-section" id="about-section" aria-label="About this poem" hidden>
+    <h2 class="section-title">About this poem</h2>
+    <p class="about-description" id="about-description"></p>
+    <div class="about-author">
+      <h3 class="about-author-name" id="about-author-name"></h3>
+      <p class="about-author-note" id="about-author-note"></p>
+    </div>
+  </section>
+
+  <section class="interpretation-section" id="interpretation-section" aria-label="Meaning and interpretation" hidden>
+    <h2 class="section-title">Meaning &amp; interpretation</h2>
+    <div id="interpretation-body"></div>
   </section>
 
   <section class="wordcloud-section">
@@ -88,7 +97,12 @@
     } else {
       Dom.hydratePiece(slug).then((data) => {
         if (data && data.text && window.Dom && window.Dom.renderFullText) {
-          Dom.renderFullText(document.getElementById("full-text"), data.text, { collapsed: true });
+          Dom.renderFullText(document.getElementById("full-text"), data.text);
+        }
+        if (data && data.interpretation && window.Dom && window.Dom.renderInterpretation) {
+          Dom.renderInterpretation(document.getElementById("interpretation-body"), data.interpretation);
+          const interpretationSection = document.getElementById("interpretation-section");
+          if (interpretationSection) interpretationSection.hidden = false;
         }
         if (window.Dom && window.Dom.scrollToQuoteHash) {
           Dom.scrollToQuoteHash();
@@ -102,7 +116,6 @@
     function showError(heading, detail) {
       document.getElementById("piece-title").textContent = heading;
       document.getElementById("piece-subtitle").innerHTML = detail;
-      document.querySelector(".text-excerpt").style.display = "none";
       const fullTextSec = document.querySelector(".full-text-section");
       if (fullTextSec) fullTextSec.style.display = "none";
       document.querySelector(".wordcloud-section").style.display = "none";

@@ -19,6 +19,16 @@ export function fetchManifest(manifestUrl = "data/manifest.json") {
 }
 
 /* ---------------------------------------------------------------- helpers */
+const CARD_TAG_LIMIT = 4;
+const EXCERPT_LINE_LIMIT = 4;
+
+function poemLines(text) {
+  return String(text || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 export function formatTypeLabel(type) {
   const map = {
     poem: "Poems",
@@ -61,17 +71,35 @@ function cardHtml(p, index) {
   const meta = isReady
     ? `${esc(p.author)} · ${esc(String(p.year))} · ${esc(p.type)} · ready`
     : `${esc(p.author)} · Coming soon`;
-  const tags = (p.tags || [])
-    .map((t) => `<span class="tag">${esc(t)}</span>`)
-    .join(" ");
+
+  const allTags = p.tags || [];
+  const shownTags = allTags.slice(0, CARD_TAG_LIMIT);
+  const hiddenTags = allTags.slice(CARD_TAG_LIMIT);
+  const tags = shownTags.map((t) => `<span class="tag">${esc(t)}</span>`).join(" ");
+  const moreTags = hiddenTags.length
+    ? `<span class="tag tag-more" title="${esc(hiddenTags.join(", "))}">+${hiddenTags.length}</span>`
+    : "";
+  const tagRow = tags || moreTags ? `<span class="pc-tags">${tags}${moreTags ? ` ${moreTags}` : ""}</span>` : "";
+
+  // The excerpt toggle lives outside the link: no nested interactive elements.
+  const excerptId = `excerpt-${p.slug}`;
+  const excerpt = isReady
+    ? `<span class="pc-excerpt" id="${esc(excerptId)}" data-excerpt-slug="${esc(p.slug)}"></span>
+      <button type="button" class="pc-expand" data-expand-slug="${esc(p.slug)}" aria-controls="${esc(excerptId)}" aria-expanded="false" hidden>Expand poem</button>`
+    : "";
+  const linkState = isReady ? "" : ' aria-disabled="true" tabindex="-1"';
+  const cardState = isReady ? "" : ' style="opacity:0.45;pointer-events:none;"';
 
   return `<li style="--card-index: ${index}">
-    <a class="${cls}" href="${href}"${isReady ? "" : ' aria-disabled="true" tabindex="-1" style="opacity:0.45;pointer-events:none;"'}>
-      <span class="pc-badge ${isReady ? "badge-ready" : "badge-pending"}">${isReady ? "Ready" : "Coming soon"}</span>
-      <strong class="pc-title">${esc(p.title)}</strong>
-      <span class="pc-meta">${meta}</span>
-      ${tags ? `<span class="pc-tags">${tags}</span>` : ""}
-    </a>
+    <div class="${cls}"${cardState}>
+      <a class="pc-link" href="${href}"${linkState}>
+        <span class="pc-badge ${isReady ? "badge-ready" : "badge-pending"}">${isReady ? "Ready" : "Coming soon"}</span>
+        <strong class="pc-title">${esc(p.title)}</strong>
+        <span class="pc-meta">${meta}</span>
+      </a>
+      ${excerpt}
+      ${tagRow}
+    </div>
   </li>`;
 }
 
@@ -87,10 +115,13 @@ function emptyStateHtml() {
 
 /* ------------------------------------------------------------- CatalogApp */
 export class CatalogApp {
-  constructor(manifest, gridEl, controlsRoot = document) {
+  constructor(manifest, gridEl, controlsRoot = document, opts = {}) {
     this.manifest = manifest || [];
     this.gridEl = gridEl;
     this.root = controlsRoot;
+    this.dataBase = opts.dataBase || "data/";
+    this.excerptCache = new Map();
+    this.expandedSlugs = new Set();
 
     this.state = {
       query: "",
@@ -204,12 +235,27 @@ export class CatalogApp {
       });
     }
 
-    // Delegate empty state reset button
+    // Delegate empty-state reset and excerpt expand/collapse
     if (this.gridEl) {
       this.gridEl.addEventListener("click", (e) => {
         if (e.target && e.target.id === "btn-reset-filters") {
           this.resetFilters();
+          return;
         }
+
+        const expandBtn = e.target && e.target.closest && e.target.closest("button.pc-expand");
+        if (!expandBtn) return;
+
+        e.preventDefault();
+        const slug = expandBtn.dataset.expandSlug;
+        if (!slug) return;
+
+        if (this.expandedSlugs.has(slug)) {
+          this.expandedSlugs.delete(slug);
+        } else {
+          this.expandedSlugs.add(slug);
+        }
+        this.applyExcerpt(slug, this.excerptCache.get(slug) || []);
       });
     }
   }
@@ -311,6 +357,55 @@ export class CatalogApp {
       this.gridEl.innerHTML = emptyStateHtml();
     } else {
       this.gridEl.innerHTML = sorted.map((p, i) => cardHtml(p, i)).join("\n");
+      this.hydrateExcerpts(sorted);
+    }
+  }
+
+  /* ------------------------------------------------------- verse excerpts */
+  hydrateExcerpts(items) {
+    if (!this.gridEl) return;
+
+    items.forEach((p) => {
+      if (p.status !== "ready") return;
+
+      if (this.excerptCache.has(p.slug)) {
+        this.applyExcerpt(p.slug, this.excerptCache.get(p.slug));
+        return;
+      }
+
+      const url = `${this.dataBase}${encodeURIComponent(p.slug)}.json`;
+      loadJson(url)
+        .then((piece) => {
+          const lines = poemLines(piece && piece.text);
+          this.excerptCache.set(p.slug, lines);
+          this.applyExcerpt(p.slug, lines);
+        })
+        .catch(() => {
+          // A missing piece file should not break the catalog; keep the card usable.
+          this.excerptCache.set(p.slug, []);
+        });
+    });
+  }
+
+  applyExcerpt(slug, lines) {
+    if (!this.gridEl) return;
+
+    const el = this.gridEl.querySelector(`.pc-excerpt[data-excerpt-slug="${slug}"]`);
+    const btn = this.gridEl.querySelector(`.pc-expand[data-expand-slug="${slug}"]`);
+    const allLines = lines || [];
+    const expanded = this.expandedSlugs.has(slug);
+    const visible = expanded ? allLines : allLines.slice(0, EXCERPT_LINE_LIMIT);
+
+    if (el) {
+      el.textContent = visible.join("\n");
+      el.classList.toggle("has-excerpt", allLines.length > 0);
+      el.classList.toggle("is-expanded", expanded);
+    }
+
+    if (btn) {
+      btn.hidden = allLines.length <= EXCERPT_LINE_LIMIT;
+      btn.textContent = expanded ? "Collapse poem" : "Expand poem";
+      btn.setAttribute("aria-expanded", String(expanded));
     }
   }
 }
@@ -330,7 +425,10 @@ export function renderCatalog(manifestUrl = "data/manifest.json", containerEl, o
 
   return fetchManifest(manifestUrl).then((manifest) => {
     const controlsRoot = opts.controlsRoot || document.querySelector(".catalog-controls") || document;
-    const app = new CatalogApp(manifest, grid, controlsRoot);
+    const dataBase =
+      opts.dataBase ||
+      (manifestUrl.includes("/") ? manifestUrl.slice(0, manifestUrl.lastIndexOf("/") + 1) : "data/");
+    const app = new CatalogApp(manifest, grid, controlsRoot, { ...opts, dataBase });
     return app;
   });
 }

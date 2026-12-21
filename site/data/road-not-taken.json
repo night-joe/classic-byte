@@ -2,6 +2,7 @@
   "slug": "road-not-taken",
   "title": "The Road Not Taken",
   "author": "Robert Frost",
+  "author_note": "Robert Frost (1874-1963) was an American poet whose work is rooted in rural New England, written in everyday speech and carrying quiet, often dark, philosophical weight. He won the Pulitzer Prize four times and read at John F. Kennedy inauguration in 1961.",
   "year": 1916,
   "type": "poem",
   "tags": [
@@ -18,7 +19,9 @@
   "era": "Modernism",
   "themes": [
     "Choice",
-    "Narrative"
+    "Narrative",
+    "American Literature",
+    "Life's Journey"
   ],
   "first_line": "Two roads diverged in a yellow wood,",
   "remark": "Examines choice and the stories people tell afterward. Suggests paths often look different yet are truly alike, so meaning is constructed later. Encourages reflection on narrative rather than heroism. Known for ironic misreadings that celebrate nonconformity.",
@@ -94,5 +97,44 @@
     "jurisdiction": "US, India",
     "note": "Published in Mountain Interval (1916). Public domain in the US (pre-1929) and India (Frost died 1963; life + 60). Still protected in life + 70 jurisdictions until 2034."
   },
-  "ogImage": "/assets/og/road-not-taken.png"
+  "ogImage": "/assets/og/road-not-taken.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "A poem famous for the opposite of what it actually says: we rarely choose the braver road - we narrate it afterward.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "A traveler reaches a fork in an autumn wood and regrets that he cannot take both paths. He studies one for a while, then takes the other, thinking it might be slightly less traveled - before admitting that the two were \"really about the same\" and equally covered in fresh, untrodden leaves. He tells himself he will return for the first path someday, knowing he probably will not. He then imagines telling the story of this choice ages from now."
+        ]
+      },
+      {
+        "heading": "The popular (but misunderstood) meaning",
+        "paragraphs": [
+          "Most readers take the poem as a triumphant anthem of individualism and non-conformity, focusing almost entirely on the last two lines: \"I took the one less traveled by, / And that has made all the difference.\"",
+          "In that view it celebrates the brave individual who rejects the popular route and finds a unique identity as a result - which is why it shows up in graduation speeches and motivational posters."
+        ]
+      },
+      {
+        "heading": "The deeper, intended meaning",
+        "paragraphs": [
+          "The popular reading is almost certainly wrong. Frost himself was often frustrated by it and called the poem \"tricky.\" The real subject is not a good choice but the act of choosing - and how we justify it afterward.",
+          "Here is the evidence in the poem:"
+        ],
+        "bullets": [
+          "The roads were the same: one path was \"as just as fair,\" the wear on them was \"really about the same,\" and \"both that morning equally lay / In leaves no step had trodden black.\" There was no less-traveled road. The choice was arbitrary.",
+          "The \"sigh\": he predicts he will tell the story \"with a sigh.\" Relief? Satisfaction? Regret? The ambiguity is deliberate - a sigh is not a cheer of triumph.",
+          "The future story: the final stanza predicts a rationalization. \"Ages and ages hence\" he will claim he took the less traveled road and that it made all the difference. He is constructing a personal myth out of a 50/50 choice."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "The poem is not a celebration of choosing the right path. It is a commentary on the human tendency to create a narrative for our lives.",
+          "We face arbitrary choices all the time and cannot know where they lead. Years later we impose a story on them to make our lives seem coherent and meaningful: \"I made this brave choice, and that is why I am who I am today.\"",
+          "So the \"difference\" in the final line is not necessarily a good difference - it is just a difference. The poem is a quiet, ironic meditation on self-deception, regret and the way we build our life stories after the fact."
+        ]
+      }
+    ]
+  }
 }

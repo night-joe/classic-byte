@@ -2,6 +2,7 @@
   "slug": "raven",
   "title": "The Raven",
   "author": "Edgar Allan Poe",
+  "author_note": "Edgar Allan Poe (1809-1849) was an American writer of poetry, short stories and criticism, and a defining voice of Gothic literature. He is remembered for his explorations of grief, madness and death, and for shaping the modern detective story.",
   "year": 1845,
   "type": "poem",
   "tags": [
@@ -108,5 +109,42 @@
     "jurisdiction": "Worldwide",
     "note": "First published in the New-York Evening Mirror (29 January 1845) and in The Raven and Other Poems (1845). Public domain worldwide (Poe died 1849). Text from Project Gutenberg #1065."
   },
-  "ogImage": "/assets/og/raven.png"
+  "ogImage": "/assets/og/raven.png",
+  "interpretation": {
+    "source": "Classic Byte editorial note",
+    "overview": "A grieving scholar turns a stray raven's single word into a verdict on his own loss, showing how relentless sorrow erodes reason and turns memory into a trap.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "On a bleak December midnight, a lonely narrator tries to escape grief over \"the lost Lenore\" by reading \"forgotten lore.\" Startled by a tapping, he checks his door and finds only darkness, then opens his window lattice. A stately raven enters and perches on a bust of Pallas above the chamber door. Half amused at first, the speaker asks its name, and the bird replies \"Nevermore.\" Though he tells himself it is merely a word the bird learned from an \"unhappy master,\" his sorrow drives him to ask increasingly painful questions - whether he will find forgetfulness, healing, or reunion with Lenore in heaven. Every \"Nevermore\" deepens his despair until he screams for the bird to leave; it stays put, casting a shadow over his floor and his soul forever."
+        ]
+      },
+      {
+        "heading": "How the poem unfolds",
+        "paragraphs": [
+          "Stanzas 1-6 (intrusion and expectation): exhaustion, winter gloom, and a half-dreaming mind turn ordinary noises into dread. The speaker tries to calm himself with rational explanations (\"'Tis some visiter,\" \"'Tis the wind and nothing more.\"), yet the moment he peers into the dark he whispers \"Lenore?\"",
+          "Stanzas 7-12 (arrival and rationalization): the Raven perches atop the bust of Pallas and answers \"Nevermore.\" The narrator still resists despair, treating the word as harmless mimicry - the bird's only \"stock and store.\"",
+          "Stanzas 13-16 (obsession and descent): pulling a violet velvet chair before the bird (a cushion \"She shall press, ah, nevermore!\"), he slips into hallucination and treats the fowl as a \"Prophet\" and \"thing of evil.\" His questions escalate from \"respite and nepenthe\" (forgetfulness), to \"balm in Gilead\" (healing), to whether he will hold Lenore \"within the distant Aidenn\" (heaven).",
+          "Stanzas 17-18 (defeat and permanence): furious at the answer, he shrieks \"Take thy beak from out my heart,\" only to hear \"Nevermore\" one last time. The final stanza freezes the image: the Raven \"still is sitting,\" and the narrator's soul \"Shall be lifted—nevermore!\""
+        ]
+      },
+      {
+        "heading": "Deeper meanings & themes",
+        "bullets": [
+          "Grief and self-torment: in his 1846 essay \"The Philosophy of Composition,\" Poe described the poem's theme as \"Mournful and Never-ending Remembrance.\" Knowing the bird can speak only one word, the narrator still asks questions designed to confirm his worst fears.",
+          "Reason defeated by sorrow: the \"bust of Pallas\" depicts Athena, goddess of wisdom and rational thought. By perching on top of it and refusing to leave, the Raven signals that grief and obsession have overtaken reason.",
+          "The Raven as symbol: tied to ill omen and \"Night's Plutonian shore\" (Pluto being god of the underworld), the bird embodies death, permanence, and inescapable memory. Its unchanging refrain turns private mourning into something final and absolute.",
+          "Descent from doubt to despair: the poem tracks the steady unraveling of a grieving mind - from rational excuses to imagined angels, glowing eyes like a \"demon's that is dreaming,\" and permanent entrapment under the bird's shadow.",
+          "Form and sound: trochaic octameter (a falling, insistent beat), heavy internal rhyme, and the recurring \"-ore\" sound create a hypnotic chant. The shift from comforting \"nothing more\" to crushing \"Nevermore\" mirrors the speaker's collapse."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Unresolved grief can become its own cage. The poem's horror comes not from a talking bird, but from a human mind that clings so tightly to loss that it turns every memory and silence into proof that sorrow will never end."
+        ]
+      }
+    ]
+  }
 }

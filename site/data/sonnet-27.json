@@ -2,6 +2,7 @@
   "slug": "sonnet-27",
   "title": "Sonnet 27",
   "author": "William Shakespeare",
+  "author_note": "William Shakespeare (1564-1616) was an English playwright and poet from Stratford-upon-Avon, widely regarded as one of the greatest writers in the English language. His 154 sonnets, published in 1609, reshaped English love poetry.",
   "year": 1609,
   "type": "poem",
   "tags": [
@@ -20,7 +21,11 @@
   "themes": [
     "Love",
     "Solitude",
-    "Time"
+    "Time",
+    "English Literature",
+    "Sonnet",
+    "Renaissance",
+    "Shakespearean Sonnet"
   ],
   "first_line": "Weary with toil, I haste me to my bed,",
   "remark": "A meditation on restless love and sleepless nights. Explores the physical exhaustion of day versus the mental journeying of night. The beloved's image transforms darkness into beauty, like a jewel in night.",
@@ -78,5 +83,33 @@
     "jurisdiction": "Worldwide",
     "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041 (line 2 'respose' corrected to 'repose'). Public domain worldwide."
   },
-  "ogImage": "/assets/og/sonnet-27.png"
+  "ogImage": "/assets/og/sonnet-27.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "Shakespeare explores the restlessness of love by contrasting a tired body with a mind that refuses to rest.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "Exhausted from the day's labors, the speaker hurries to bed seeking rest. But once his body stops working, his mind begins another journey: thoughts that travel like pilgrims to his beloved, far away. Staring into darkness like a blind man, his imagination conjures the beloved's image - a precious jewel that transforms the ugly night into something beautiful."
+        ]
+      },
+      {
+        "heading": "Deeper meanings & themes",
+        "bullets": [
+          "Physical vs. mental labor: bodily exhaustion against mental restlessness shows how love transcends physical limits.",
+          "Love and distance: the beloved is physically absent yet mentally omnipresent, demonstrating love's power over separation.",
+          "Light in darkness: the imagined beloved turns darkness into beauty, symbolizing how love illuminates even the bleakest moments.",
+          "Sleeplessness and obsession: the torment of obsessive love that prevents rest, a common Renaissance theme.",
+          "Spiritual pilgrimage: the mind's journey is a \"zealous pilgrimage,\" elevating earthly love to spiritual devotion."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "True love knows no rest. Physical exhaustion cannot quiet a mind consumed by love, and the beloved's image can transform darkness into beauty. The poem reveals love's dual nature as both torment and transcendence."
+        ]
+      }
+    ]
+  }
 }

@@ -166,6 +166,7 @@ body {
 /* ---- Scrollbar (Webkit) ------------------------------------------------- */
 :root[data-theme="dark"] ::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
 :root[data-theme="dark"] ::-webkit-scrollbar-track {
   background: var(--bg);

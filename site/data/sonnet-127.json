@@ -2,6 +2,7 @@
   "slug": "sonnet-127",
   "title": "Sonnet 127",
   "author": "William Shakespeare",
+  "author_note": "William Shakespeare (1564-1616) was an English playwright and poet from Stratford-upon-Avon, widely regarded as one of the greatest writers in the English language. His 154 sonnets, published in 1609, reshaped English love poetry.",
   "year": 1609,
   "type": "poem",
   "tags": [
@@ -78,5 +79,42 @@
     "jurisdiction": "Worldwide",
     "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide."
   },
-  "ogImage": "/assets/og/sonnet-127.png"
+  "ogImage": "/assets/og/sonnet-127.png",
+  "interpretation": {
+    "source": "Classic Byte editorial note",
+    "overview": "Opening Shakespeare's Dark Lady sequence, Sonnet 127 flips Renaissance beauty standards on their head: when cosmetics counterfeit fairness, natural dark beauty becomes the rightful ideal.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "The speaker observes that in \"the old age,\" dark coloring (\"black\") was not considered beautiful - or at least was never given beauty's name. Now, however, darkness has become \"beauty's successive heir,\" because people routinely use cosmetics and artifice to fake fairness, leaving genuine beauty tainted and disgraced. That is why, he says, his mistress's eyes are \"raven black\" - dressed like mourners grieving over those who are not naturally fair yet borrow false beauty and insult nature's work. Yet her eyes mourn with such grace that everyone agrees true beauty ought to look just like hers."
+        ]
+      },
+      {
+        "heading": "Quatrain by quatrain",
+        "paragraphs": [
+          "Lines 1-4: introduces a reversal in taste. Once, pale fairness held the sole title of beauty and \"black\" was left out. Now dark beauty inherits the crown, while traditional beauty is \"slander'd with a bastard shame.\"",
+          "Lines 5-8: names the culprit - artifice and cosmetics. Because \"each hand\" has claimed \"Nature's power\" and painted plainness with \"Art's false borrowed face,\" authentic beauty loses its sacred home (\"no holy bower\") and lives in disgrace.",
+          "Lines 9-12: turns to the beloved: \"Therefore my mistress' eyes are raven black.\" Her dark eyes - \"so suited,\" like clothes worn in mourning - appear to grieve over those who lack natural beauty yet disguise themselves, \"Sland'ring creation with a false esteem.\"",
+          "Lines 13-14: delivers a witty twist in the couplet. Her dark eyes mourn so becomingly that \"every tongue says beauty should look so,\" turning unconventional coloring into the new standard."
+        ]
+      },
+      {
+        "heading": "Deeper meanings & themes",
+        "bullets": [
+          "Subverting Elizabethan ideals: in Shakespeare's day, \"fair\" meant both pale/blond and beautiful or virtuous, while \"black\" carried negative associations. The sonnet deliberately overturns that hierarchy to praise dark beauty.",
+          "Nature vs. artifice: reflecting widespread Renaissance suspicion of heavy makeup and hair dye, the poem condemns painted imitation as a fraud that cheapens genuine appearance.",
+          "Inheritance, law, and mourning: images such as \"successive heir,\" \"bastard shame,\" and \"slander'd\" treat beauty like a noble lineage corrupted by counterfeiters, while \"suited\" plays on both \"matching\" and wearing black mourning dress.",
+          "Opening the Dark Lady sequence: traditionally seen as the start of the Dark Lady sonnets (127-152), the poem shifts from the earlier Fair Youth sequence to a more earthly, unconventional beloved, setting up the honest realism of Sonnet 130.",
+          "Form and wit: a Shakespearean sonnet in iambic pentameter (ABAB CDCD EFEF GG). Critics often note its playful courtroom logic - the speaker praises his mistress's dark eyes as noble mourners, blending genuine admiration with clever poetic persuasion."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Authenticity outweighs fashion and imitation. When conventional beauty can be manufactured and borrowed, it loses its meaning - leaving natural, unadorned dark beauty as the truest standard of grace."
+        ]
+      }
+    ]
+  }
 }

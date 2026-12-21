@@ -127,14 +127,14 @@ export function renderFullText(containerEl, text, opts = {}) {
     const toggle = document.createElement("button");
     toggle.className = "full-text-toggle";
     toggle.type = "button";
-    toggle.innerHTML = "Read full text &#x25BC;";
+    toggle.innerHTML = "Read more &#x25BC;";
     toggle.setAttribute("aria-expanded", "false");
 
     toggle.addEventListener("click", () => {
       const isCollapsed = body.classList.toggle("collapsed");
       toggle.innerHTML = isCollapsed
-        ? "Read full text &#x25BC;"
-        : "Collapse text &#x25B2;";
+        ? "Read more &#x25BC;"
+        : "Show less &#x25B2;";
       toggle.setAttribute("aria-expanded", String(!isCollapsed));
     });
 
@@ -142,8 +142,59 @@ export function renderFullText(containerEl, text, opts = {}) {
   }
 }
 
+/* --------------------------------------------------- renderInterpretation */
+
+/**
+ * Render a structured interpretation block into `containerEl`.
+ *
+ * @param {HTMLElement} containerEl
+ * @param {object} interpretation
+ * @param {string} [interpretation.overview]
+ * @param {Array<{heading: string, paragraphs?: string[], bullets?: string[]}>} [interpretation.sections]
+ */
+export function renderInterpretation(containerEl, interpretation) {
+  if (!containerEl || !interpretation) return;
+
+  containerEl.innerHTML = "";
+
+  if (interpretation.overview) {
+    const overview = document.createElement("p");
+    overview.className = "interpretation-overview";
+    overview.textContent = interpretation.overview;
+    containerEl.appendChild(overview);
+  }
+
+  for (const section of interpretation.sections || []) {
+    if (!section || !section.heading) continue;
+
+    const heading = document.createElement("h3");
+    heading.className = "interpretation-heading";
+    heading.textContent = section.heading;
+    containerEl.appendChild(heading);
+
+    for (const paragraph of section.paragraphs || []) {
+      const p = document.createElement("p");
+      p.className = "interpretation-paragraph";
+      p.textContent = paragraph;
+      containerEl.appendChild(p);
+    }
+
+    if (section.bullets && section.bullets.length) {
+      const ul = document.createElement("ul");
+      ul.className = "interpretation-list";
+      for (const bullet of section.bullets) {
+        const li = document.createElement("li");
+        li.textContent = bullet;
+        ul.appendChild(li);
+      }
+      containerEl.appendChild(ul);
+    }
+  }
+}
+
 /* --- backward-compat: attach to window.Dom --- */
 if (typeof window !== "undefined") {
   window.Dom = window.Dom || {};
   window.Dom.renderFullText = renderFullText;
+  window.Dom.renderInterpretation = renderInterpretation;
 }

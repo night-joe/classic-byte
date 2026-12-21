@@ -2,6 +2,7 @@
   "slug": "the-good-morrow",
   "title": "The Good Morrow",
   "author": "John Donne",
+  "author_note": "John Donne (1572-1631) was an English poet and clergyman, the leading figure of the Metaphysical poets. His work fuses passionate argument with startling images, and he later became Dean of St Paul's Cathedral in London.",
   "year": 1633,
   "type": "poem",
   "tags": [
@@ -19,7 +20,12 @@
     "Love",
     "Spiritual Love",
     "Awakening",
-    "Discovery"
+    "Discovery",
+    "English Literature",
+    "Metaphysical Poetry",
+    "Union of Souls",
+    "Discovery/Cartography",
+    "Immortality through Equality"
   ],
   "first_line": "I wonder by my troth, what thou and I",
   "remark": "Metaphysical love lyric that moves from childish pleasures to a fearless, unified world through conceits of discovery, mapping, and equal \"mixing\".",
@@ -89,5 +95,35 @@
     "jurisdiction": "Worldwide",
     "note": "First printed posthumously in Songs and Sonets (1633). Text from Wikisource (Poems of John Donne, Vol. 1). Public domain worldwide."
   },
-  "ogImage": "/assets/og/the-good-morrow.png"
+  "ogImage": "/assets/og/the-good-morrow.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "An awakening from \"childish\" pleasures into a conscious, mutual love that unifies two people into a single world - dramatized through Donne's conceits of discovery, mapping and perfectly mixed elements that do not decay.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "The speaker asks what life meant before this love - mere childish diversions or a sleep-like existence - then greets a new dawn of mutual awareness between lovers who no longer watch each other out of fear. Love turns their room into an all-encompassing world. In the final stanza their reflected faces and \"two better hemispheres\" figure a harmonious cosmos where equally mixed love resists death and diminishment."
+        ]
+      },
+      {
+        "heading": "Common surface reading",
+        "paragraphs": [
+          "A straightforward reading sees an exuberant celebration of reciprocal love that banishes insecurity and grants the lovers a self-sufficient world, elevating private affection above external adventure or fame. The cartographic language and hemispheres mainly magnify their unity and the completeness they find in one another."
+        ]
+      },
+      {
+        "heading": "Deeper metaphysical design",
+        "paragraphs": [
+          "Donne's conceits link bodily nearness to spiritual awakening: the lovers move from sensual \"country pleasures\" to a refined, fearless communion. Allusions like the Seven Sleepers and the cartographic imagery that recasts their faces as \"hemispheres\" of a perfected world frame the shift. The line \"What ever dies, was not mixed equally\" invokes Renaissance ideas of balanced elements, implying their perfectly equal love is incorruptible - a metaphysical argument for love's durability through proportion and mirroring."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Mature, mutual love awakens the soul and reorders reality, granting an inner cosmos in which the lovers' unity eclipses outward quests and resists decay through perfect reciprocity. Donne's synthesis of sensual and spiritual registers shows love as discovery, cartography and alchemy - transmuting two lives into one enduring world."
+        ]
+      }
+    ]
+  }
 }

@@ -2,6 +2,7 @@
   "slug": "sonnet-116",
   "title": "Sonnet 116",
   "author": "William Shakespeare",
+  "author_note": "William Shakespeare (1564-1616) was an English playwright and poet from Stratford-upon-Avon, widely regarded as one of the greatest writers in the English language. His 154 sonnets, published in 1609, reshaped English love poetry.",
   "year": 1609,
   "type": "poem",
   "tags": [
@@ -20,7 +21,10 @@
   "themes": [
     "Love",
     "Time",
-    "Mortality"
+    "Mortality",
+    "English Literature",
+    "Renaissance",
+    "Sonnet"
   ],
   "first_line": "Let me not to the marriage of true minds",
   "remark": "A concise definition of ideal love as constant, unfaltering union. It holds that true love guides beyond circumstance and time, fixed like a lighthouse and the North Star. First printed in the 1609 Quarto, likely written in the 1590s.",
@@ -78,5 +82,33 @@
     "jurisdiction": "Worldwide",
     "note": "First published in Shake-speares Sonnets (1609). Text from Project Gutenberg #1041. Public domain worldwide."
   },
-  "ogImage": "/assets/og/sonnet-116.png"
+  "ogImage": "/assets/og/sonnet-116.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "A celebrated attempt to define ideal love in the abstract - first by saying what love is not, then by showing what it is.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "The speaker refuses to admit any impediments to the union of \"true minds.\" Genuine love does not change when circumstances do, nor vanish when a partner leaves. He portrays love as a steadfast guide - a lighthouse in a storm, the North Star for lost ships - and insists it is not subject to Time. Physical beauty fades, but true love persists until the end of the world. He ends with a challenge: if this definition is wrong, then he has never written anything, and no one has ever truly loved."
+        ]
+      },
+      {
+        "heading": "Deeper meanings & metaphors",
+        "bullets": [
+          "\"The marriage of true minds\": love is elevated beyond the physical to a spiritual and intellectual union. \"Impediments\" directly echoes the wedding ceremony's question about any impediment to marriage - Shakespeare reclaims it for a higher, more perfect connection.",
+          "The \"ever-fixed mark\": a seamark or lighthouse used by sailors. Love is a constant beacon that stays steady through life's \"tempests,\" an anchor of stability.",
+          "The \"star to every wandering bark\": the North Star, on which sailors relied. A \"bark\" is a ship. The line \"Whose worth's unknown, although his height be taken\" suggests we can measure the star's position but not its true value - just like love.",
+          "Love vs. Time: Time appears as the Grim Reaper with a \"bending sickle\" that cuts down youth and beauty (\"rosy lips and cheeks\"). The speaker declares love is \"not Time's fool\" - it cannot be mocked or destroyed by time's passage.",
+          "The final couplet (the proof): \"If this be error...\" is a logical trap. You are reading my words, so I have written; you believe in love; therefore my definition must hold. It leaves no room for argument."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Ideal love is an unchangeable, eternal and guiding force. It does not depend on circumstances, physical beauty or time's passage. It is a spiritual constant that provides stability and guidance through life's hardships, enduring until the end of time itself."
+        ]
+      }
+    ]
+  }
 }

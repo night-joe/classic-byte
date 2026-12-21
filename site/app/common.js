@@ -351,14 +351,20 @@
       /* ----- tags ----- */
       renderTags(document.getElementById("tags"), data.tags);
 
-      /* ----- text excerpt (first two stanzas / paragraphs) ----- */
-      const textBody = document.getElementById("text-body");
-      if (textBody && data.text) {
-        const paras = data.text.split(/\n\n/).slice(0, 2);
-        textBody.innerHTML = paras
-          .map((p) => `<p>${esc(p).replace(/\n/g, "<br>\n       ")}</p>`)
-          .join("\n");
-      }
+      /* ----- about this poem (description + author intro) ----- */
+      const aboutSection = document.getElementById("about-section");
+      const description = data.description || data.remark || "";
+
+      const descriptionEl = document.getElementById("about-description");
+      if (descriptionEl && description) descriptionEl.textContent = description;
+
+      const authorNameEl = document.getElementById("about-author-name");
+      if (authorNameEl && data.author) authorNameEl.textContent = `About ${data.author}`;
+
+      const authorNoteEl = document.getElementById("about-author-note");
+      if (authorNoteEl && data.author_note) authorNoteEl.textContent = data.author_note;
+
+      if (aboutSection && (description || data.author_note)) aboutSection.hidden = false;
 
       /* ----- wordcloud ----- */
       const canvas = document.getElementById("wordcloud");
@@ -383,10 +389,6 @@
       /* ----- aria label for wordcloud ----- */
       const wcDiv = $(".wordcloud");
       if (wcDiv) wcDiv.setAttribute("aria-label", `Interactive word cloud of ${data.title}`);
-
-      /* ----- aria label for text section ----- */
-      const textSection = $("section.text-excerpt");
-      if (textSection) textSection.setAttribute("aria-label", `Opening of ${data.title}`);
 
       if (window.Dom && window.Dom.applySiteMeta) {
         window.Dom.applySiteMeta({

@@ -2,6 +2,7 @@
   "slug": "i-wandered-lonely-as-a-cloud",
   "title": "I Wandered Lonely as a Cloud",
   "author": "William Wordsworth",
+  "author_note": "William Wordsworth (1770-1850) was an English poet and a central figure of Romanticism, who argued that poetry should come from ordinary language and deep feeling. With Coleridge he published Lyrical Ballads in 1798, and he later served as Poet Laureate.",
   "year": 1807,
   "type": "poem",
   "tags": [
@@ -20,7 +21,12 @@
     "Nature",
     "Memory",
     "Solitude",
-    "Happiness"
+    "Happiness",
+    "Pastoral",
+    "English Literature",
+    "Romanticism",
+    "Spirituality",
+    "Lyric Poem"
   ],
   "first_line": "I wandered lonely as a cloud",
   "remark": "Celebrates nature's restorative power through remembered vision. Shows how recollection turns loneliness into calm joy. Affirms Romantic faith in imagination as an inner store of happiness. Noted for musical cadence and iconic daffodils.",
@@ -96,5 +102,35 @@
     "jurisdiction": "Worldwide",
     "note": "First published in Poems, in Two Volumes (1807); definitive four-stanza text transcribed from the Wikisource scan of Poems (1815), Vol. 1, pp. 328–329. Public domain worldwide (Wordsworth died 1850)."
   },
-  "ogImage": "/assets/og/i-wandered-lonely-as-a-cloud.png"
+  "ogImage": "/assets/og/i-wandered-lonely-as-a-cloud.png",
+  "interpretation": {
+    "source": "Notion Poetry Database, verified and lightly polished",
+    "overview": "The quintessential expression of Wordsworth's philosophy of poetry and his belief in the healing power of nature.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "The speaker walks alone, aimless and lonely as a cloud floating over the landscape. Suddenly he comes upon a vast field of daffodils by a lake. The flowers are so numerous they seem a \"crowd\" or a \"host,\" and they dance in the wind, filling him with immediate joy. The poem then shifts to a later time: lying on his couch, empty or thoughtful, the memory of the daffodils flashes before his \"inward eye\" and fills his heart with the same pleasure - a spiritual connection to the dancing flowers."
+        ]
+      },
+      {
+        "heading": "Deeper meanings & themes",
+        "paragraphs": [
+          "This poem is about far more than pretty flowers. It is a statement on nature, emotion and memory."
+        ],
+        "bullets": [
+          "The power of nature to heal: the poem begins in passive loneliness; nature interrupts it. The daffodils are a \"crowd,\" a \"host,\" a \"jocund company\" - a spirit that directly affects the poet's soul. For the Romantics, nature was a living force, not a backdrop.",
+          "Memory and the \"inward eye\": the lasting \"wealth\" of the experience matters more than the moment itself. The inward eye is the imagination, the faculty that lets us re-experience past emotion - Wordsworth's idea of poetry as \"emotion recollected in tranquility.\"",
+          "From loneliness to \"the bliss of solitude\": the poem moves from negative isolation to chosen, positive solitude, made possible by the inner resource of memory.",
+          "The spiritual in the natural: compared to stars twinkling on the Milky Way, the daffodils take on cosmic significance - part of an eternal fabric the speaker connects with."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Experiences in nature provide a lasting spiritual and emotional wealth we can draw on later. The true gift is not the momentary pleasure but the memories that become part of consciousness - recalled through imagination to combat emptiness and turn solitude into blissful reflection."
+        ]
+      }
+    ]
+  }
 }

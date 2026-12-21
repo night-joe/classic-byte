@@ -821,6 +821,55 @@ PIECES: dict[str, dict] = {
 # Build + write
 # --------------------------------------------------------------------------- #
 
+def load_existing_piece(slug: str) -> dict:
+    """Load an existing piece JSON so editorial fields survive re-extraction."""
+    path = DATA_DIR / f"{slug}.json"
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise RuntimeError(f"cannot read existing piece JSON {path}: {exc}") from exc
+    return data if isinstance(data, dict) else {}
+
+
+def merge_themes(base_themes: list[str], existing_themes: list[str]) -> list[str]:
+    """Keep config themes first, then append unseen existing themes (case-insensitive)."""
+    merged: list[str] = []
+    seen: set[str] = set()
+    for theme in (*base_themes, *existing_themes):
+        if not isinstance(theme, str):
+            continue
+        cleaned = theme.strip()
+        key = cleaned.casefold()
+        if not cleaned or key in seen:
+            continue
+        seen.add(key)
+        merged.append(cleaned)
+    return merged
+
+
+def preserve_editorial_fields(piece_record: dict, existing: dict) -> dict:
+    """Preserve author_note, merged themes, and interpretation from an existing piece."""
+    if not existing:
+        return piece_record
+    existing_themes = existing.get("themes")
+    if isinstance(existing_themes, list):
+        piece_record["themes"] = merge_themes(piece_record.get("themes", []), existing_themes)
+    author_note = existing.get("author_note")
+    if isinstance(author_note, str) and author_note.strip():
+        rebuilt: dict = {}
+        for key, value in piece_record.items():
+            rebuilt[key] = value
+            if key == "author":
+                rebuilt["author_note"] = author_note
+        piece_record = rebuilt
+    interpretation = existing.get("interpretation")
+    if isinstance(interpretation, dict) and interpretation:
+        piece_record["interpretation"] = interpretation
+    return piece_record
+
+
 def build_piece(slug: str) -> dict:
     config = PIECES[slug]
     source = config["source"]
@@ -892,7 +941,7 @@ def build_piece(slug: str) -> dict:
     og_path = SITE_DIR / "assets" / "og" / f"{slug}.png"
     if og_path.is_file():
         piece_record["ogImage"] = f"/assets/og/{slug}.png"
-    return piece_record
+    return preserve_editorial_fields(piece_record, load_existing_piece(slug))
 
 
 def write_piece(piece: dict) -> None:
@@ -1007,6 +1056,25 @@ def cmd_check() -> int:
             og_file = SITE_DIR / str(og_image).lstrip("/")
             if not og_file.is_file():
                 print(f"FAIL {slug}: ogImage not found on disk ({og_file.relative_to(BASE)})")
+                problems += 1
+        if "author_note" in piece and (
+            not isinstance(piece["author_note"], str) or not piece["author_note"].strip()
+        ):
+            print(f"FAIL {slug}: author_note must be a non-empty string")
+            problems += 1
+        if "interpretation" in piece:
+            interp = piece["interpretation"]
+            sections = interp.get("sections") if isinstance(interp, dict) else None
+            if not isinstance(interp, dict) or not isinstance(sections, list) or not sections:
+                print(f"FAIL {slug}: interpretation must be an object with non-empty sections")
+                problems += 1
+            elif any(
+                not isinstance(s, dict)
+                or not s.get("heading")
+                or not (s.get("paragraphs") or s.get("bullets"))
+                for s in sections
+            ):
+                print(f"FAIL {slug}: interpretation section missing heading or content")
                 problems += 1
 
         lines, stanzas = stanza_stats(piece["text"])
