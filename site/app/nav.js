@@ -21,30 +21,93 @@ export function formatEditionDate(d = new Date()) {
 
 /**
  * Initialises smooth sticky compression of the header on scroll.
+ *
+ * The header's in-flow height is pinned to its expanded height via
+ * --cb-header-expanded-h and the visible chrome lives on .broadsheet-wrapper.
+ * Compacting therefore never reflows the page (the compact bar simply overlays
+ * content), so scroll anchoring cannot feed scroll changes back into the
+ * compact/expanded threshold and make the masthead flicker.
  */
 function initStickyScroll(header) {
   if (!header || header._stickyInitialized) return;
   header._stickyInitialized = true;
 
   const SCROLL_THRESHOLD = 110;
+  const SETTLE_MS = 450;
+  const wrapper = header.querySelector(".broadsheet-wrapper");
+  let expandedHeight = 0;
   let ticking = false;
+  let transitionSettling = false;
+  let settleTimer = null;
+  let resizeTimer = null;
+
+  const isCompact = () => header.classList.contains("is-compact");
+
+  const setExpandedHeight = (height) => {
+    const rounded = Math.ceil(height);
+    if (!rounded || rounded < 1 || Math.abs(rounded - expandedHeight) < 1) return;
+    expandedHeight = rounded;
+    header.style.setProperty("--cb-header-expanded-h", `${rounded}px`);
+  };
+
+  // Measures the header as if expanded. Runs synchronously with transitions
+  // disabled, so nothing is painted in an intermediate state.
+  const measureExpanded = () => {
+    if (!wrapper) return;
+    const wasCompact = isCompact();
+    header.classList.add("is-measuring");
+    header.classList.remove("is-compact");
+    setExpandedHeight(wrapper.getBoundingClientRect().height);
+    if (wasCompact) header.classList.add("is-compact");
+    header.classList.remove("is-measuring");
+  };
+
+  const applyScrollState = () => {
+    const shouldCompact = window.scrollY > SCROLL_THRESHOLD;
+    if (shouldCompact !== isCompact()) {
+      // Refresh the pinned height before expanding so a stale measurement
+      // can never shift the page when the full masthead returns.
+      if (!shouldCompact) measureExpanded();
+      header.classList.toggle("is-compact", shouldCompact);
+      transitionSettling = true;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        transitionSettling = false;
+        if (!isCompact() && wrapper) {
+          setExpandedHeight(wrapper.getBoundingClientRect().height);
+        }
+      }, SETTLE_MS);
+    }
+    ticking = false;
+  };
 
   const onScroll = () => {
     if (!ticking) {
-      window.requestAnimationFrame(() => {
-        if (window.scrollY > SCROLL_THRESHOLD) {
-          header.classList.add("is-compact");
-        } else {
-          header.classList.remove("is-compact");
-        }
-        ticking = false;
-      });
       ticking = true;
+      window.requestAnimationFrame(applyScrollState);
     }
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  // Check initial state
+
+  // Track natural height changes while expanded (ticker load, auth slot, wrapping).
+  if (typeof ResizeObserver !== "undefined" && wrapper) {
+    const ro = new ResizeObserver(() => {
+      if (transitionSettling || isCompact()) return;
+      setExpandedHeight(wrapper.getBoundingClientRect().height);
+    });
+    ro.observe(wrapper);
+  }
+
+  // Re-measure after viewport changes (wrapping breakpoints); compact hides the
+  // natural height, so measure with the temporary expanded state.
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(measureExpanded, 120);
+  });
+
+  // Initial measurement + state check
+  measureExpanded();
   onScroll();
 }
 
