@@ -1,0 +1,151 @@
+{
+  "slug": "the-solitary-reaper",
+  "title": "The Solitary Reaper",
+  "author": "William Wordsworth",
+  "author_note": "William Wordsworth (1770-1850) was an English poet and a central figure of Romanticism, who argued that poetry should come from ordinary language and deep feeling. With Coleridge he published Lyrical Ballads in 1798, and he later served as Poet Laureate.",
+  "year": 1807,
+  "type": "poem",
+  "tags": [
+    "poem",
+    "1807",
+    "wordsworth",
+    "nature",
+    "music",
+    "solitude",
+    "romanticism"
+  ],
+  "form": "Lyric",
+  "meter": "Iambic tetrameter",
+  "era": "Romanticism",
+  "themes": [
+    "Music",
+    "Solitude",
+    "Nature",
+    "Memory"
+  ],
+  "first_line": "Behold her, single in the field,",
+  "remark": "An encounter with a solitary Highland girl reaping and singing in a field. Her voice, compared to a nightingale and a cuckoo, moves the speaker as much for its mystery as its beauty. Whether her song tells of old sorrows or familiar pain, he carries its music long after it falls silent. A central Romantic lyric on nature, music, solitude, and the enduring power of song.",
+  "remark_source": "Classic Byte editorial note",
+  "text": "Behold her, single in the field,\nYon solitary Highland Lass!\nReaping and singing by herself;\nStop here, or gently pass!\nAlone she cuts, and binds the grain,\nAnd sings a melancholy strain;\nO listen! for the Vale profound\nIs overflowing with the sound.\n\nNo Nightingale did ever chaunt\nSo sweetly to reposing bands\nOf Travellers in some shady haunt.\nAmong Arabian Sands:\nNo sweeter voice was ever heard\nIn spring-time from the Cuckoo-bird,\nBreaking the silence of the seas\nAmong the farthest Hebrides.\n\nWill no one tell me what she sings?\nPerhaps the plaintive numbers flow\nFor old, unhappy, far-off things,\nAnd battles long ago:\nOr is it some more humble lay,\nFamiliar matter of today?\nSome natural sorrow, loss, or pain,\nThat has been, and may be again!\n\nWhate'er the theme, the Maiden sung\nAs if her song could have no ending;\nI saw her singing at her work,\nAnd o'er the sickle bending;\nI listen'd till I had my fill:\nAnd, as I mounted up the hill,\nThe music in my heart I bore,\nLong after it was heard no more.",
+  "quotes": [
+    {
+      "text": "Behold her, single in the field, / Yon solitary Highland Lass!",
+      "line": 1,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "Reaping and singing by herself; / Stop here, or gently pass!",
+      "line": 3,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "Alone she cuts, and binds the grain, / And sings a melancholy strain;",
+      "line": 5,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "O listen! for the Vale profound / Is overflowing with the sound.",
+      "line": 7,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "No Nightingale did ever chaunt / So sweetly to reposing bands",
+      "line": 9,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "No sweeter voice was ever heard / In spring-time from the Cuckoo-bird,",
+      "line": 13,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "Breaking the silence of the seas / Among the farthest Hebrides.",
+      "line": 15,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "Will no one tell me what she sings? / Perhaps the plaintive numbers flow",
+      "line": 17,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "For old, unhappy, far-off things, / And battles long ago:",
+      "line": 19,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "Some natural sorrow, loss, or pain, / That has been, and may be again!",
+      "line": 23,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "Whate'er the theme, the Maiden sung / As if her song could have no ending;",
+      "line": 25,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    },
+    {
+      "text": "The music in my heart I bore, / Long after it was heard no more.",
+      "line": 31,
+      "author": "William Wordsworth",
+      "title": "The Solitary Reaper"
+    }
+  ],
+  "pd": {
+    "gutenberg_id": null,
+    "source": "Wikisource",
+    "source_url": "https://en.wikisource.org/wiki/Poems,_in_Two_Volumes_(Wordsworth,_1807)/Volume_2/The_solitary_Reaper",
+    "copyright": false,
+    "jurisdiction": "Worldwide",
+    "note": "First published in Poems, in Two Volumes (1807). Text transcribed from the first-edition scan on Wikisource (Vol. 2, printed pp. 11-13), preserving original spelling and punctuation. Public domain worldwide (Wordsworth died 1850)."
+  },
+  "ogImage": "/assets/og/the-solitary-reaper.png",
+  "interpretation": {
+    "source": "Classic Byte editorial note",
+    "overview": "A passing traveller is halted by a Highland girl's solitary song; though he cannot know what her words mean, its music becomes a lasting possession of his heart.",
+    "sections": [
+      {
+        "heading": "Literal summary",
+        "paragraphs": [
+          "Travelling through the Highlands, the speaker comes upon a girl reaping alone in a field. She cuts and binds the grain while singing a melancholy song, and he bids the passing traveller stop here or gently pass so as not to disturb her. Her voice, he says, was sweeter than a nightingale's to resting bands of travellers in a shady haunt among Arabian sands and more thrilling than a cuckoo-bird's in spring, breaking the silence of the seas among the farthest Hebrides. Since he cannot tell what she sings, he wonders whether her song tells of old, unhappy, far-off things and battles long ago, or of some more humble matter familiar today - some natural sorrow, loss, or pain that has been and may be again. Whatever its subject, she sings as if her song could have no ending. He listens till he has had his fill, then climbs the hill carrying the music in his heart long after it was heard no more."
+        ]
+      },
+      {
+        "heading": "Stanza by stanza",
+        "paragraphs": [
+          "Stanza 1 (lines 1-8): The speaker comes upon a Highland girl \"single in the field,\" reaping and singing by herself. His repeated call to \"Stop here, or gently pass!\" makes the moment feel like a threshold, and the \"Vale profound\" seems to overflow with her \"melancholy strain.\"",
+          "Stanza 2 (lines 9-16): Two far-flung comparisons measure her voice. No nightingale ever sang so sweetly to resting bands of travellers in some shady haunt among Arabian sands, and no voice was sweeter in spring-time than the cuckoo-bird's, breaking the silence of the seas among the farthest Hebrides. The celebrated songbirds of distance and spring are both outdone by a working girl in a field.",
+          "Stanza 3 (lines 17-24): Unable to follow her words, the speaker asks what she sings. He guesses at two extremes: ancient, heroic sorrow - \"old, unhappy, far-off things, / And battles long ago\" - or a \"more humble lay\" about ordinary life today, some \"natural sorrow, loss, or pain\" that has happened before and will happen again.",
+          "Stanza 4 (lines 25-32): He stops guessing and simply listens. She sings \"As if her song could have no ending,\" and he listens \"till I had my fill.\" Then, mounting the hill, he bears the music in his heart \"Long after it was heard no more\": the song outlasts the moment of hearing and becomes an inner possession."
+        ]
+      },
+      {
+        "heading": "Deeper meanings & themes",
+        "bullets": [
+          "Music beyond meaning: the girl is generally understood to be singing in Gaelic, a language the English-speaking traveller does not know. The poem never names the language, and the speaker's question - \"Will no one tell me what she sings?\" - stays open, yet her song moves him without being translated. Music can carry feeling and presence more directly than any paraphrase, a central Romantic conviction that the poem itself enacts.",
+          "Solitude and sympathy: she is \"single\" and \"by herself,\" yet her singing fills the whole vale and stops the passer-by in his tracks. Her solitude is not isolation but a self-sufficient, creative aloneness that the speaker can witness and share without intruding on it.",
+          "Songbirds outdone: the nightingale is a long-standing emblem of lyric sweetness, and the cuckoo's two-note call is a familiar signal of spring. Placing the reaper above both makes her voice a new standard of natural song - unpolished, unrepeatable, and bound to a place and a task.",
+          "Work, place, and history: reaping and singing are one act (\"Reaping and singing by herself\"; \"sings a melancholy strain\"). The speaker's guesses stretch from \"battles long ago\" to \"Familiar matter of today,\" linking a local Highland scene to distant history and to the recurring human experience of loss.",
+          "Memory and inner wealth: as in Wordsworth's \"I Wandered Lonely as a Cloud,\" an outdoor encounter is stored up and carried home within the mind. \"The music in my heart I bore\" turns a passing sound into lasting inner wealth - experience held as \"emotion recollected in tranquility.\"",
+          "Form and rhythm: four octaves of eight lines, written mainly in iambic tetrameter with a strongly song-like cadence. Its rhyme is loose: some stanzas close on clear couplets (\"profound / sound,\" \"pain / again,\" \"bore / more\"), while others rely on near-rhymes (\"heard / Cuckoo-bird,\" \"seas / Hebrides\") and unrhymed lines. Feminine endings such as \"ending / bending\" and long vowels slow the lines to mimic a lingering song."
+        ]
+      },
+      {
+        "heading": "Central message",
+        "paragraphs": [
+          "Some experiences cannot be translated, only carried. The reaper's song is never fully explained, yet it joins the speaker to a wider human world of work, history, and sorrow and leaves him with a lasting source of inner wealth."
+        ]
+      }
+    ]
+  }
+}

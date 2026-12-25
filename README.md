@@ -6,7 +6,7 @@ Interactive public-domain classics: quote vaults, stanza-aware reading rooms, SV
 ## Status
 
 Batches 1–4 complete — see `implementation.md` for the sprint ledger and `plan.md` for the charter.
-All 11 pieces (v1 + v2: Poe, Frost ×2, Shakespeare Sonnets 18/27/116/127/130, Wordsworth, and Donne ×2) are ready in the catalog with lined quotes, stanza-aware reading rooms, and OG share cards.
+All 12 pieces (v1 + v2 + *The Solitary Reaper*: Poe, Frost ×2, Shakespeare Sonnets 18/27/116/127/130, Wordsworth ×2, and Donne ×2) are ready in the catalog with lined quotes, stanza-aware reading rooms, and OG share cards.
 
 Google sign-in, synced reader state, and the 7-day D1 readership index are wired (`classic-byte-auth` D1 database + published Google OAuth client; latest Task 6.2 v2 catalog & live readership endpoints ready to deploy to `workers.dev`) — see `docs/integration/google-sign-in.md`. Without an active DB binding or secrets in another environment, the site falls back cleanly to static-only mode with `"Sample"` demo ticker data.
 

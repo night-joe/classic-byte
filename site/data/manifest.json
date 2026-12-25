@@ -201,5 +201,21 @@
       "metaphysical"
     ],
     "status": "ready"
+  },
+  {
+    "slug": "the-solitary-reaper",
+    "title": "The Solitary Reaper",
+    "author": "William Wordsworth",
+    "year": 1807,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "wordsworth",
+      "nature",
+      "music",
+      "solitude",
+      "romanticism"
+    ],
+    "status": "ready"
   }
 ]

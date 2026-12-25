@@ -262,6 +262,32 @@ def resolve_templates(text: str) -> str:
         text = text[: match.start()] + value + text[match.end():]
 
 
+def poem_from_ppoem(wikitext: str) -> str:
+    """Extract a ``{{ppoem|...}}`` poem body (used on validated Page: scans).
+
+    Named layout parameters (``start=``, ``end=``, ``align=``, ...) are dropped
+    and the remaining poem text is kept verbatim, including blank lines between
+    stanzas.
+    """
+    match = re.search(r"\{\{ppoem\s*\|(.*?)\}\}", wikitext, flags=re.S | re.I)
+    if not match:
+        raise RuntimeError("no {{ppoem}} body found on Wikisource page")
+    body = match.group(1)
+    body = re.sub(r"<noinclude>.*?</noinclude>", "", body, flags=re.S | re.I)
+    body = re.sub(r"<ref\b[^>]*>.*?</ref>", "", body, flags=re.S | re.I)
+    chunks = [
+        chunk
+        for chunk in body.split("|")
+        if not re.match(r"^\s*[A-Za-z_][\w-]*\s*=", chunk)
+    ]
+    body = "|".join(chunks)
+    body = resolve_templates(body)
+    body = re.sub(r"<br\s*/?>[ \t]*\r?\n", "\n", body, flags=re.I)
+    body = re.sub(r"<br\s*/?>", "\n", body, flags=re.I)
+    body = re.sub(r"<[^>]+>", "", body)
+    return clean_text(html.unescape(body))
+
+
 def poem_from_wikitext(wikitext: str) -> str:
     match = re.search(r"<poem>(.*?)</poem>", wikitext, flags=re.S | re.I)
     if not match:
@@ -271,6 +297,8 @@ def poem_from_wikitext(wikitext: str) -> str:
             flags=re.S | re.I,
         )
     if not match:
+        if re.search(r"\{\{ppoem\s*\|", wikitext, flags=re.I):
+            return poem_from_ppoem(wikitext)
         raise RuntimeError("no <poem> or block-center body found on Wikisource page")
     body = match.group(1)
     body = re.sub(r"<noinclude>.*?</noinclude>", "", body, flags=re.S | re.I)
@@ -772,6 +800,56 @@ PIECES: dict[str, dict] = {
             "For oft when on my couch I lie / In vacant or in pensive mood,",
             "They flash upon that inward eye / Which is the bliss of solitude,",
             "And then my heart with pleasure fills, / And dances with the Daffodils.",
+        ],
+    },
+    "the-solitary-reaper": {
+        "title": "The Solitary Reaper",
+        "author": "William Wordsworth",
+        "year": 1807,
+        "type": "poem",
+        "tags": ["poem", "1807", "wordsworth", "nature", "music", "solitude", "romanticism"],
+        "manifest_tags": ["poem", "wordsworth", "nature", "music", "solitude", "romanticism"],
+        "form": "Lyric",
+        "meter": "Iambic tetrameter",
+        "era": "Romanticism",
+        "themes": ["Music", "Solitude", "Nature", "Memory"],
+        "first_line": "Behold her, single in the field,",
+        "remark": (
+            "An encounter with a solitary Highland girl reaping and singing in a field. "
+            "Her voice, compared to a nightingale and a cuckoo, moves the speaker as much "
+            "for its mystery as its beauty. Whether her song tells of old sorrows or "
+            "familiar pain, he carries its music long after it falls silent. A central "
+            "Romantic lyric on nature, music, solitude, and the enduring power of song."
+        ),
+        "remark_source": "Classic Byte editorial note",
+        "jurisdiction": "Worldwide",
+        "pd_note": (
+            "First published in Poems, in Two Volumes (1807). Text transcribed from the "
+            "first-edition scan on Wikisource (Vol. 2, printed pp. 11-13), preserving "
+            "original spelling and punctuation. Public domain worldwide (Wordsworth died 1850)."
+        ),
+        "source": {
+            "kind": "wikisource",
+            "pages": [
+                "Page:Poems, in two volumes (IA poemsintwovolume00word).pdf/23",
+                "Page:Poems, in two volumes (IA poemsintwovolume00word).pdf/24",
+                "Page:Poems, in two volumes (IA poemsintwovolume00word).pdf/25",
+            ],
+            "url": "https://en.wikisource.org/wiki/Poems,_in_Two_Volumes_(Wordsworth,_1807)/Volume_2/The_solitary_Reaper",
+        },
+        "quotes": [
+            "Behold her, single in the field, / Yon solitary Highland Lass!",
+            "Reaping and singing by herself; / Stop here, or gently pass!",
+            "Alone she cuts, and binds the grain, / And sings a melancholy strain;",
+            "O listen! for the Vale profound / Is overflowing with the sound.",
+            "No Nightingale did ever chaunt / So sweetly to reposing bands",
+            "No sweeter voice was ever heard / In spring-time from the Cuckoo-bird,",
+            "Breaking the silence of the seas / Among the farthest Hebrides.",
+            "Will no one tell me what she sings? / Perhaps the plaintive numbers flow",
+            "For old, unhappy, far-off things, / And battles long ago:",
+            "Some natural sorrow, loss, or pain, / That has been, and may be again!",
+            "Whate'er the theme, the Maiden sung / As if her song could have no ending;",
+            "The music in my heart I bore, / Long after it was heard no more.",
         ],
     },
     "the-good-morrow": {
