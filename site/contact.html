@@ -44,12 +44,46 @@
   }
   .contact-card p { margin: 0 0 0.5rem; }
   .contact-card p:last-child { margin-bottom: 0; }
-  .contact-email {
-    font-size: 1.45rem;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
   .contact-hint { margin: 0; color: var(--ink-light); font-size: 0.95rem; }
+  .contact-form { display: grid; gap: 0.9rem; margin-top: 1rem; }
+  .contact-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+  .contact-form input,
+  .contact-form textarea {
+    padding: 0.65rem 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--dust);
+    border-radius: 6px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .contact-form textarea { min-height: 8rem; resize: vertical; }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 2px;
+  }
+  .contact-form button {
+    justify-self: start;
+    padding: 0.65rem 1.2rem;
+    background: var(--terracotta);
+    border: 0;
+    border-radius: 999px;
+    color: var(--bg);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
   .rule { height: 1px; margin: 2rem 0; background: var(--dust); border: 0; }
   .back { font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; }
   footer { margin-top: 3rem; font-family: var(--sans); font-size: 0.78rem; color: var(--ink-light); }
@@ -58,11 +92,33 @@
 <body>
 <main>
   <h1>Contact</h1>
-  <p class="lede">Found a typo, questioned a note, or want your reader record removed? Write directly — no form, no account, no topic to pick.</p>
+  <p class="lede">Found a typo, questioned a note, or want your reader record removed? Send a note below. No account, no topic to pick.</p>
 
   <div class="contact-card">
-    <p>Email <a class="contact-email" href="mailto:joe.evil@proton.me">joe.evil@proton.me</a></p>
-    <p class="contact-hint">Opens a blank message in your own email app. Type whatever you want in the body — subject optional.</p>
+    <p class="contact-hint">Send a note below. Replies go to the email address you enter.</p>
+    <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="423cb22e-15f5-4543-9126-04db2cc21871">
+      <input type="hidden" name="subject" value="New message from Classic Byte">
+      <input type="hidden" name="from_name" value="Classic Byte">
+      <input type="hidden" name="redirect" value="https://classic-byte.joe-evil.workers.dev/thanks.html">
+
+      <label>
+        Your name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>
+        Your email
+        <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>
+        Message
+        <textarea name="message" required></textarea>
+      </label>
+
+      <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="h-captcha" data-captcha="true"></div>
+      <button type="submit">Send message</button>
+    </form>
   </div>
 
   <h2>What to write about</h2>
@@ -75,7 +131,7 @@
   </ul>
 
   <h2>How to write</h2>
-  <p>No subject format or topic selection is required — just type your message. If you want a useful habit, put the poem title in the subject (for example, <em>Classic Byte — Correction: The Solitary Reaper</em>) and mention the line or section in the body. That is all that is needed to check a fix against the cited edition.</p>
+  <p>No topic selection is required, just type your message. If you want a useful habit, start with the poem title (for example, <em>Correction: The Solitary Reaper</em>) and mention the line or section. That is all that is needed to check a fix against the cited edition.</p>
 
   <h2>What happens next</h2>
   <p>Replies are best-effort and usually take a few days. Corrections are verified against the edition recorded on the piece before anything changes.</p>
@@ -88,5 +144,6 @@
     <p>Classic Byte publishes public-domain texts. Poem texts and metadata come from Project Gutenberg and Wikisource; see the per-piece source notes.</p>
   </footer>
 </main>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
