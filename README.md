@@ -67,6 +67,7 @@ The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, an
 - `migrations/0001_auth.sql`, `0002_readership.sql` — `users`, `user_state`, and `piece_reads_daily` D1 tables
 - `site/app/auth.js`, `site/auth.css` — account control, cross-device sync, "Your shelf"
 - `site/privacy.html` — privacy policy (required to publish the Google OAuth app)
+- `site/contact.html` — static contact page (visible `mailto:` address, no form or backend)
 - `docs/integration/google-sign-in.md` — credentials, D1, local dev and verification steps
 - `scripts/extract.py` — Gutenberg/Wikisource extract pipeline
 - `scripts/sync_site.py` — syncs static canonical/OG tags, sitemap, and `robots.txt` from `site.json`
