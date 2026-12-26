@@ -44,10 +44,10 @@
 <body>
 <main>
   <h1>Privacy</h1>
-  <p class="lede">Short version: no ads, no tracking pixels, no selling data. Signing in exists only so your reading history follows you between devices.</p>
+  <p class="lede">Short version: no ads, no advertising trackers, no selling data. Signing in exists only so your reading history follows you between devices. The contact page is the exception: it loads form and captcha services so notes can be delivered without publishing an email address.</p>
 
   <h2>Reading without an account</h2>
-  <p>Classic Byte works fully without signing in. In that case nothing leaves your browser: your theme choice is kept in <code>localStorage</code> under <code>cb-theme</code>, and per-piece visit counts under <code>cb_reads</code>. Clearing site data removes them.</p>
+  <p>Classic Byte works fully without signing in. Your reading history stays in your browser: your theme choice is kept in <code>localStorage</code> under <code>cb-theme</code>, and per-piece visit counts under <code>cb_reads</code>. Clearing site data removes them. The hosting provider still receives the ordinary connection data needed to deliver pages, and the contact page uses separate services described below.</p>
 
   <h2>If you sign in with Google</h2>
   <p>Sign-in uses Google OAuth. Classic Byte never sees or stores your Google password. Google returns:</p>
@@ -56,27 +56,30 @@
     <li>your email address, display name, and profile picture, used only to label the account control.</li>
   </ul>
   <p>Alongside that, the site stores the reader state it syncs: which pieces you have opened and how often, plus your light/dark theme preference.</p>
-  <p>That is the entire record. No reading text, no quotes you copy, no location, no device fingerprint.</p>
+  <p>That is the entire reader record. It contains no reading text, no quotes you copy, no location, and no device fingerprint.</p>
 
   <h2>Why it is stored</h2>
-  <p>So that a piece you read on one device appears on your shelf on another, and so your theme follows you. That is the only purpose.</p>
+  <p>So that a piece you read on one device appears on your shelf on another, and so your theme follows you. That is the only purpose of the reader record.</p>
 
   <h2>Where it is stored</h2>
   <ul>
     <li>Account records and synced reader state: Cloudflare D1, in the region Cloudflare provisions for the database.</li>
     <li>Your session: a signed, <code>HttpOnly</code> cookie named <code>cb_session</code>, valid for 30 days. It contains an internal user id and an expiry, nothing else.</li>
     <li>A display-only cookie named <code>cb_me</code> holds your name and picture so the header can render without a network call. It is not trusted by the server.</li>
+    <li>Contact-form submissions: handled by the form service and delivered to the site inbox, as described under Contact form below.</li>
   </ul>
   <p>Hosting, TLS, and basic request analytics are provided by Cloudflare. Google processes the sign-in itself under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
 
   <h2>Sharing</h2>
-  <p>Reader data is never sold, rented, or shared with advertisers. It is not used to train models. It is disclosed only if legally compelled.</p>
+  <p>Reader and contact data are never sold, rented, or shared with advertisers, and are not used to train models. The exceptions are the service providers that process data to host the site, handle sign-in, deliver contact notes, and block spam. Data may also be disclosed if legally compelled.</p>
 
   <h2>Contact form</h2>
-  <p>If you send a note through the <a href="contact.html">Contact page</a>, the name, email address, and message you enter are sent to <a href="https://web3forms.com/" rel="noopener">Web3Forms</a>, which emails the note to Classic Byte and stores the submission on its own servers (by default for up to three years). Web3Forms may also record technical details such as your IP address, browser user agent, submission time, and referring URL — see the <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms privacy policy</a>. The form is protected by <a href="https://www.hcaptcha.com/" rel="noopener">hCaptcha</a>, which processes similar technical data to block spam; see the <a href="https://www.hcaptcha.com/privacy" rel="noopener">hCaptcha privacy policy</a>. Classic Byte itself does not store contact-form messages on its servers; replies go to the email address you enter.</p>
+  <p>Opening the <a href="contact.html">Contact page</a> loads code from <a href="https://web3forms.com/" rel="noopener">Web3Forms</a> and <a href="https://www.hcaptcha.com/" rel="noopener">hCaptcha</a> before you send anything, so those services may receive technical data such as your IP address and browser or device details. The captcha check may also use interaction signals and cookies to tell people from bots; see the <a href="https://www.hcaptcha.com/privacy" rel="noopener">hCaptcha privacy policy</a>.</p>
+  <p>If you send a note, the name, email address, and message you enter are sent to Web3Forms, which emails the note to Classic Byte and stores the submission on its own servers (by default for up to three years). Web3Forms may also record technical details such as your IP address, browser user agent, submission time, and referring URL. For spam prevention, your IP address and email address may be sent to <a href="https://cleantalk.org/publicoffer#privacy" rel="noopener">CleanTalk</a> and <a href="https://automattic.com/privacy/" rel="noopener">Akismet</a>. See the <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms privacy policy</a> for details.</p>
+  <p>Contact details are used only to reply or to handle your correction or deletion request, not for marketing. A copy of your note remains in the site inbox until it is deleted. Contact messages are not added to the reader record or the site database, and replies go to the email address you enter.</p>
 
   <h2>Deleting your data</h2>
-  <p>Signing out clears the session cookie, but your synced record remains so it can be restored if you sign in again. To delete the record itself, ask via the <a href="contact.html">Contact page</a> and it will be removed.</p>
+  <p>Signing out clears the session cookie, but your synced record remains so it can be restored if you sign in again. To delete the record itself, ask via the <a href="contact.html">Contact page</a> and it will be removed. You can also ask for a contact message to be deleted; it will be removed from the site inbox and the form dashboard. Backup copies held by the form service may remain until they are overwritten in its regular backup cycle.</p>
 
   <hr class="rule">
 
