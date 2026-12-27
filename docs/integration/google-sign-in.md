@@ -29,8 +29,8 @@ Signed-in readers get:
 **Workers, not Pages.** The routes live in `functions/api/` and are dispatched by
 `functions/worker.js`. Cloudflare recommends Workers Static Assets for new
 projects, and the D1 binding is versioned in `wrangler.jsonc` rather than
-configured per environment in a dashboard. See the superseded banner in
-`docs/superpowers/plans/2026-11-27-github-pages-deployment.md`.
+configured per environment in a dashboard. See the superseded banner in the
+original GitHub Pages deployment plan (kept locally, no longer tracked).
 
 **Stateless sessions.** The session cookie is an HMAC-SHA256 signed payload
 (`v1.<body>.<sig>`) holding only an internal user id and an expiry. No session

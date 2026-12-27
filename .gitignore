@@ -14,3 +14,7 @@ Thumbs.db
 # Local planning docs (not published)
 plan.md
 implementation.md
+
+# Local-only agent docs (not tracked)
+AGENTS.md
+docs/superpowers/
