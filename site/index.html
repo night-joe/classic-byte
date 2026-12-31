@@ -38,8 +38,8 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header"></header>
   <main class="catalog" id="main-content">
-    <h1 class="catalog-headline" style="text-align: center; font-family: var(--serif); font-size: 1.65rem; margin: 1.5rem 0 0.3rem; color: var(--ink);">The Archival Vault</h1>
-    <p class="catalog-intro" style="color: var(--ink-light); text-align: center; margin: 0 auto 1.5rem; font-size: 0.95rem;">
+    <h1 class="catalog-headline">The Archival Vault</h1>
+    <p class="catalog-intro">
       Public-domain poetry &bull; Curated quotes, reading rooms, and word clouds.
     </p>
 
@@ -66,17 +66,40 @@
             <option value="year-desc">Year (Latest–Earliest)</option>
           </select>
         </div>
+
+        <div class="catalog-view-toggle" id="catalog-view-toggle" role="group" aria-label="Catalog view mode">
+          <button type="button" class="view-toggle-btn active" data-view="grid" aria-pressed="true" title="Uniform grid view">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="0.5"></rect>
+              <rect x="9" y="1.5" width="5.5" height="5.5" rx="0.5"></rect>
+              <rect x="1.5" y="9" width="5.5" height="5.5" rx="0.5"></rect>
+              <rect x="9" y="9" width="5.5" height="5.5" rx="0.5"></rect>
+            </svg>
+            <span>Grid</span>
+          </button>
+          <button type="button" class="view-toggle-btn" data-view="masonry" aria-pressed="false" title="Asymmetrical masonry view">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="1.5" y="1.5" width="5.5" height="8" rx="0.5"></rect>
+              <rect x="9" y="1.5" width="5.5" height="4.5" rx="0.5"></rect>
+              <rect x="9" y="8" width="5.5" height="6.5" rx="0.5"></rect>
+              <rect x="1.5" y="11.5" width="5.5" height="3" rx="0.5"></rect>
+            </svg>
+            <span>Masonry</span>
+          </button>
+        </div>
+
+        <span id="catalog-result-count" class="catalog-result-count" aria-live="polite">Loading classics...</span>
       </div>
 
-      <div class="catalog-filter-row">
-        <div class="filter-group" role="group" aria-label="Filter by piece type">
+      <div class="catalog-filter-row" id="catalog-filter-row">
+        <div class="filter-group" id="type-filter-group" role="group" aria-label="Filter by piece type">
           <span class="filter-group-label">Type:</span>
           <div class="pill-group" id="type-pills">
             <button type="button" class="filter-pill active" data-type="all">All</button>
           </div>
         </div>
 
-        <div class="filter-group" role="group" aria-label="Filter by availability">
+        <div class="filter-group" id="status-filter-group" role="group" aria-label="Filter by availability">
           <span class="filter-group-label">Status:</span>
           <div class="pill-group" id="status-pills">
             <button type="button" class="filter-pill active" data-status="all">All</button>
@@ -85,11 +108,10 @@
           </div>
         </div>
       </div>
-
-      <div class="catalog-meta-bar" aria-live="polite">
-        <span id="catalog-result-count" class="catalog-result-count">Loading classics...</span>
-      </div>
     </section>
+
+    <!-- Featured Editorial Spotlight (auto-hidden when filtering) -->
+    <section class="catalog-spotlight" id="catalog-spotlight" aria-label="Featured in the Vault" hidden></section>
 
     <ul class="catalog-list" id="catalog-grid"></ul>
   </main>

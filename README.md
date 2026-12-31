@@ -30,6 +30,15 @@ python -m http.server 8000 --directory site
 
 Open `http://localhost:8000/`.
 
+### Node preview server (AI Studio / local API testing only)
+
+```bash
+npm install
+npm run dev   # node server.js on http://localhost:3000 (PORT overridable)
+```
+
+`server.js` is an Express adapter for previewing the Worker API locally. **It is not production:** it uses an in-memory D1 stand-in (users, reader state, and read counts reset on restart), serves no `site/_headers` CSP/cache rules, and omits `frame-ancestors` so preview iframes work. Production is Cloudflare Workers + Static Assets via `wrangler.jsonc` (see Deploy). Optional secrets (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`) go in a local `.env` — see `.env.example`; `.env` is gitignored.
+
 ### Piece data
 
 ```bash
@@ -59,6 +68,7 @@ The pipeline falls back between Gutenberg mirrors, handles CP1252/UTF-8 text, an
 - `site/sitemap.xml` — generated XML sitemap (excludes `raven.html` redirect stub and noindex pages)
 - `site/robots.txt` — crawler rules and `Sitemap:` pointer
 - `wrangler.jsonc` — Cloudflare Workers + Static Assets config (mounts `site/` and runs edge middleware on `/book/piece*`)
+- `server.js`, `package.json`, `.env.example` — local/AI Studio preview server only (in-memory D1, not production; see Local development)
 - `functions/worker.js` — Cloudflare Worker entry point: routes `/auth/*` and `/api/*`, delegates the rest to `functions/book/_middleware.js`
 - `functions/book/_middleware.js` — edge middleware injecting per-piece OG/Twitter tags for non-JS crawlers
 - `functions/api/auth.js` — Google sign-in start, callback (code exchange), logout

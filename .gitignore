@@ -7,6 +7,10 @@ node_modules/
 .wrangler/
 .worktrees/
 
+# Secrets / AI Studio artifacts (never publish)
+.env
+.aistudio/
+
 # OS / Editor
 .DS_Store
 Thumbs.db

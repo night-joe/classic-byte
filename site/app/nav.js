@@ -119,10 +119,24 @@ export function renderNav() {
   if (!header) return;
 
   // Determine correct links whether in root or subfolder (/book/)
-  const isSubdir = typeof window !== "undefined" && window.location.pathname.includes("/book/");
+  const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+  const isSubdir = pathname.includes("/book/");
+  const isHomePage = !isSubdir && (pathname === "/" || pathname === "" || pathname.endsWith("/index.html"));
   const homeHref = isSubdir ? "../index.html" : "index.html";
   const catalogHref = homeHref;
   const editionDate = formatEditionDate();
+
+  const quickSearchMarkup = isHomePage
+    ? ""
+    : `
+          <span class="broadsheet-divider">|</span>
+          <a href="${catalogHref}#catalog-search" class="broadsheet-quick-search" aria-label="Search Library Vault" title="Search Library Vault">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search Vault</span>
+          </a>`;
 
   header.classList.add("broadsheet-header");
   header.innerHTML = `
@@ -133,15 +147,7 @@ export function renderNav() {
           <!-- Populated by ticker.js -->
         </div>
         <div class="broadsheet-top-right">
-          <span class="broadsheet-edition-date">${editionDate}</span>
-          <span class="broadsheet-divider">|</span>
-          <a href="${catalogHref}#catalog-search" class="broadsheet-quick-search" aria-label="Search Library Vault" title="Search Library Vault">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <span>Search Vault</span>
-          </a>
+          <span class="broadsheet-edition-date">${editionDate}</span>${quickSearchMarkup}
           <div class="broadsheet-auth-slot" id="auth-slot-top" hidden>
             <!-- Populated by auth.js -->
           </div>
@@ -180,7 +186,7 @@ export function renderNav() {
             </a>
           </div>
           <nav class="ribbon-nav" aria-label="Primary sections">
-            <a href="${homeHref}" class="ribbon-link active">Home</a>
+            <a href="${homeHref}" class="ribbon-link${isHomePage ? " active" : ""}">Home</a>
             <a href="${homeHref}#type=poem" class="ribbon-link">Poetry</a>
             <a href="${homeHref}#type=story" class="ribbon-link">Short Fiction</a>
             <a href="${homeHref}#type=sonnet" class="ribbon-link">Sonnets</a>

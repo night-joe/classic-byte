@@ -18,15 +18,97 @@ export function fetchManifest(manifestUrl = "data/manifest.json") {
   });
 }
 
+/* Live 7-day readership (same guard as ticker.js): only trust
+ * /api/readership when configured with recorded reads; otherwise the
+ * catalog keeps the manifest's seeded sample readership as fallback. */
+export function fetchLiveReadership() {
+  return loadJson("/api/readership").catch(() => null);
+}
+
+export function mergeLiveReadership(manifest, liveData) {
+  const usable =
+    liveData &&
+    liveData.configured &&
+    Number(liveData.total7d) > 0 &&
+    Array.isArray(liveData.pieces);
+  if (!usable) return { pieces: manifest, liveApplied: false };
+
+  // /api/readership pieces arrive sorted by reads7d desc; index + 1 is the rank.
+  const bySlug = new Map();
+  liveData.pieces.forEach((p, i) => {
+    if (p && p.slug) bySlug.set(p.slug, { ...p, rank: i + 1 });
+  });
+  const pieces = manifest.map((p) => {
+    const live = bySlug.get(p.slug);
+    if (!live) return p;
+    return {
+      ...p,
+      readership: {
+        reads7d: Number(live.reads7d) || 0,
+        rank: live.rank,
+        share: live.share,
+        trend: live.trend,
+        direction: live.direction
+      }
+    };
+  });
+  return { pieces, liveApplied: true };
+}
+
 /* ---------------------------------------------------------------- helpers */
 const CARD_TAG_LIMIT = 4;
 const EXCERPT_LINE_LIMIT = 4;
+const MASONRY_MAX_STANZA_LINES = 8;
+const VIEW_STORAGE_KEY = "classic-byte-catalog-view";
+
+function readStoredView() {
+  try {
+    const saved = window.localStorage.getItem(VIEW_STORAGE_KEY);
+    return saved === "masonry" ? "masonry" : "grid";
+  } catch {
+    return "grid";
+  }
+}
+
+function saveStoredView(view) {
+  try {
+    window.localStorage.setItem(VIEW_STORAGE_KEY, view);
+  } catch {
+    // Ignore storage errors (private browsing, disabled storage, etc.).
+  }
+}
+
+function getMasonryColumnCount() {
+  const width = typeof window !== "undefined" ? window.innerWidth : 1200;
+  if (width <= 640) return 1;
+  if (width <= 980) return 2;
+  return 3;
+}
 
 function poemLines(text) {
   return String(text || "")
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
+}
+
+function parsePieceMeta(piece) {
+  const text = String((piece && piece.text) || "");
+  const stanzas = text
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) => block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean))
+    .filter((block) => block.length > 0);
+  const allLines = poemLines(text);
+  const firstStanza = stanzas.length ? stanzas[0] : allLines;
+  const rawRemark = String((piece && (piece.remark || piece.description)) || "").trim();
+  const sentenceMatch = rawRemark.match(/^[^.!?]+[.!?]/);
+  const remarkSnippet = sentenceMatch ? sentenceMatch[0].trim() : rawRemark;
+  return {
+    lines: allLines,
+    stanzaCount: stanzas.length,
+    firstStanza,
+    remarkSnippet
+  };
 }
 
 export function formatTypeLabel(type) {
@@ -44,13 +126,22 @@ export function formatTypeLabel(type) {
   return key.charAt(0).toUpperCase() + key.slice(1) + "s";
 }
 
+function getCardTags(p) {
+  const typeTag = String(p.type || "").trim().toLowerCase();
+  const authorParts = String(p.author || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const surnameTag = authorParts.length ? authorParts[authorParts.length - 1] : "";
+  const redundant = new Set([typeTag, surnameTag].filter(Boolean));
+  return (p.tags || []).filter((t) => !redundant.has(String(t || "").trim().toLowerCase()));
+}
+
 function sortItems(items, sortKey) {
   const sorted = [...items];
+  const natOpts = { numeric: true, sensitivity: "base" };
   switch (sortKey) {
     case "title-asc":
-      return sorted.sort((a, b) => a.title.localeCompare(b.title));
+      return sorted.sort((a, b) => a.title.localeCompare(b.title, undefined, natOpts));
     case "title-desc":
-      return sorted.sort((a, b) => b.title.localeCompare(a.title));
+      return sorted.sort((a, b) => b.title.localeCompare(a.title, undefined, natOpts));
     case "author-asc":
       return sorted.sort((a, b) => a.author.localeCompare(b.author));
     case "author-desc":
@@ -64,15 +155,26 @@ function sortItems(items, sortKey) {
   }
 }
 
-function cardHtml(p, index) {
+function cardHtml(p, index, opts = {}) {
   const isReady = p.status === "ready";
+  const isMasonry = Boolean(opts.isMasonry);
+  const isFeatured = isMasonry && p.readership && p.readership.rank === 1;
   const href = isReady ? `book/piece.html?slug=${encodeURIComponent(p.slug)}` : "#";
-  const cls = isReady ? "piece-card ready" : "piece-card pending";
-  const meta = isReady
-    ? `${esc(p.author)} · ${esc(String(p.year))} · ${esc(p.type)} · ready`
-    : `${esc(p.author)} · Coming soon`;
+  const cls = [
+    "piece-card",
+    isReady ? "ready" : "pending",
+    isFeatured ? "is-featured" : ""
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const meta = p.year
+    ? `${esc(p.author)} · ${esc(String(p.year))}`
+    : `${esc(p.author)}`;
+  const badge = isReady
+    ? ""
+    : `<span class="pc-badge badge-pending">Coming soon</span>`;
 
-  const allTags = p.tags || [];
+  const allTags = getCardTags(p);
   const shownTags = allTags.slice(0, CARD_TAG_LIMIT);
   const hiddenTags = allTags.slice(CARD_TAG_LIMIT);
   const tags = shownTags.map((t) => `<span class="tag">${esc(t)}</span>`).join(" ");
@@ -84,21 +186,29 @@ function cardHtml(p, index) {
   // The excerpt toggle lives outside the link: no nested interactive elements.
   const excerptId = `excerpt-${p.slug}`;
   const excerpt = isReady
-    ? `<span class="pc-excerpt" id="${esc(excerptId)}" data-excerpt-slug="${esc(p.slug)}"></span>
-      <button type="button" class="pc-expand" data-expand-slug="${esc(p.slug)}" aria-controls="${esc(excerptId)}" aria-expanded="false" hidden>Expand poem</button>`
+    ? `<span class="pc-excerpt" id="${esc(excerptId)}" data-excerpt-slug="${esc(p.slug)}"></span>`
+    : "";
+  const remark = isReady
+    ? `<p class="pc-remark" data-remark-slug="${esc(p.slug)}" hidden></p>`
+    : "";
+  const expandBtn = isReady
+    ? `<button type="button" class="pc-expand" data-expand-slug="${esc(p.slug)}" aria-controls="${esc(excerptId)}" aria-expanded="false" hidden>Expand poem</button>`
+    : "";
+  const footer = expandBtn || tagRow
+    ? `<div class="pc-footer">${expandBtn}${tagRow}</div>`
     : "";
   const linkState = isReady ? "" : ' aria-disabled="true" tabindex="-1"';
-  const cardState = isReady ? "" : ' style="opacity:0.45;pointer-events:none;"';
 
   return `<li style="--card-index: ${index}">
-    <div class="${cls}"${cardState}>
+    <div class="${cls}">
       <a class="pc-link" href="${href}"${linkState}>
-        <span class="pc-badge ${isReady ? "badge-ready" : "badge-pending"}">${isReady ? "Ready" : "Coming soon"}</span>
+        ${badge}
         <strong class="pc-title">${esc(p.title)}</strong>
         <span class="pc-meta">${meta}</span>
       </a>
       ${excerpt}
-      ${tagRow}
+      ${remark}
+      ${footer}
     </div>
   </li>`;
 }
@@ -121,35 +231,130 @@ export class CatalogApp {
     this.root = controlsRoot;
     this.dataBase = opts.dataBase || "data/";
     this.excerptCache = new Map();
+    this.pieceMetaCache = new Map();
     this.expandedSlugs = new Set();
+    this.renderToken = 0;
+    this.resizeTimer = null;
+    this.lastMasonryCols = getMasonryColumnCount();
 
     this.state = {
       query: "",
       type: "all",
       status: "all",
-      sort: "title-asc"
+      sort: "title-asc",
+      view: readStoredView()
     };
 
     this.searchEl = this.root.querySelector("#catalog-search");
     this.clearBtn = this.root.querySelector("#catalog-search-clear");
     this.sortEl = this.root.querySelector("#catalog-sort");
+    this.viewToggleEl = this.root.querySelector("#catalog-view-toggle");
+    this.filterRow = this.root.querySelector("#catalog-filter-row");
+    this.typeGroup = this.root.querySelector("#type-filter-group");
+    this.statusGroup = this.root.querySelector("#status-filter-group");
     this.typePillsContainer = this.root.querySelector("#type-pills");
     this.statusPillsContainer = this.root.querySelector("#status-pills");
     this.countEl = this.root.querySelector("#catalog-result-count");
+    this.spotlightEl = document.getElementById("catalog-spotlight");
+    this.liveReadership = Boolean(opts.liveReadership);
+    this.featuredPiece = this.selectFeatured();
 
     this.init();
   }
 
   init() {
     this.populateTypePills();
+    this.syncViewToggleUI();
     this.bindEvents();
+    this.hydrateSpotlight();
     this.render();
   }
 
-  populateTypePills() {
-    if (!this.typePillsContainer) return;
+  syncViewToggleUI() {
+    if (!this.viewToggleEl) return;
+    this.viewToggleEl.querySelectorAll("button.view-toggle-btn").forEach((btn) => {
+      const active = btn.dataset.view === this.state.view;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
 
-    // Discover unique types from manifest
+  setView(view) {
+    const next = view === "masonry" ? "masonry" : "grid";
+    if (this.state.view === next) return;
+    this.state.view = next;
+    saveStoredView(next);
+    this.syncViewToggleUI();
+    this.render();
+  }
+
+  selectFeatured() {
+    const ready = (this.manifest || []).filter((p) => p.status === "ready");
+    if (!ready.length) return null;
+    const byReads = [...ready].sort(
+      (a, b) => ((b.readership && b.readership.reads7d) || 0) - ((a.readership && a.readership.reads7d) || 0)
+    );
+    return byReads[0];
+  }
+
+  hydrateSpotlight() {
+    if (!this.spotlightEl || !this.featuredPiece) return;
+    const piece = this.featuredPiece;
+    const href = `book/piece.html?slug=${encodeURIComponent(piece.slug)}`;
+    const eyebrow = this.liveReadership && piece.readership && piece.readership.rank === 1
+      ? `Featured in the Vault · Most read`
+      : `Featured in the Vault`;
+    const byline = piece.year
+      ? `${esc(piece.author)} · ${esc(String(piece.year))}`
+      : esc(piece.author);
+
+    const paint = (excerptLines, fallbackRemark) => {
+      const verseHtml = excerptLines && excerptLines.length
+        ? excerptLines.map((line) => esc(line)).join("<br>")
+        : esc(fallbackRemark || "");
+      const rightCol = verseHtml
+        ? `<div class="spotlight-verse-col"><p class="spotlight-excerpt">${verseHtml}</p></div>`
+        : "";
+      this.spotlightEl.innerHTML = `
+        <div class="spotlight-meta-col">
+          <span class="spotlight-eyebrow">${esc(eyebrow)}</span>
+          <h2 class="spotlight-title"><a href="${href}">${esc(piece.title)}</a></h2>
+          <p class="spotlight-byline">${byline}</p>
+          <a class="spotlight-cta" href="${href}">Enter reading room &rarr;</a>
+        </div>
+        ${rightCol}
+      `;
+      this.updateSpotlightVisibility();
+    };
+
+    const url = `${this.dataBase}${encodeURIComponent(piece.slug)}.json`;
+    loadJson(url)
+      .then((data) => {
+        const meta = parsePieceMeta(data);
+        if (meta.lines.length && !this.excerptCache.has(piece.slug)) {
+          this.excerptCache.set(piece.slug, meta.lines);
+        }
+        if (!this.pieceMetaCache.has(piece.slug)) {
+          this.pieceMetaCache.set(piece.slug, meta);
+        }
+        paint(meta.lines.slice(0, 3), data && (data.remark || data.description));
+      })
+      .catch(() => {
+        paint([], "");
+      });
+  }
+
+  updateSpotlightVisibility() {
+    if (!this.spotlightEl) return;
+    const isFiltering =
+      Boolean(this.state.query) ||
+      this.state.type !== "all" ||
+      this.state.status !== "all";
+    this.spotlightEl.hidden = !this.featuredPiece || isFiltering || !this.spotlightEl.innerHTML.trim();
+  }
+
+  populateTypePills() {
+    // Discover unique types & statuses from manifest
     const types = Array.from(
       new Set(
         this.manifest
@@ -158,16 +363,32 @@ export class CatalogApp {
       )
     ).sort();
 
-    // Preserve existing 'All' pill, append discovered types
-    this.typePillsContainer.innerHTML = `
-      <button type="button" class="filter-pill active" data-type="all">All</button>
-      ${types
-        .map(
-          (t) =>
-            `<button type="button" class="filter-pill" data-type="${esc(t)}">${esc(formatTypeLabel(t))}</button>`
-        )
-        .join("")}
-    `;
+    const statuses = Array.from(
+      new Set(
+        this.manifest
+          .map((p) => (p.status || "").trim().toLowerCase())
+          .filter(Boolean)
+      )
+    );
+
+    const showTypes = types.length > 1;
+    const showStatuses = statuses.length > 1;
+
+    if (this.typePillsContainer) {
+      this.typePillsContainer.innerHTML = `
+        <button type="button" class="filter-pill active" data-type="all">All</button>
+        ${types
+          .map(
+            (t) =>
+              `<button type="button" class="filter-pill" data-type="${esc(t)}">${esc(formatTypeLabel(t))}</button>`
+          )
+          .join("")}
+      `;
+    }
+
+    if (this.typeGroup) this.typeGroup.hidden = !showTypes;
+    if (this.statusGroup) this.statusGroup.hidden = !showStatuses;
+    if (this.filterRow) this.filterRow.hidden = !showTypes && !showStatuses;
   }
 
   bindEvents() {
@@ -200,6 +421,30 @@ export class CatalogApp {
       this.sortEl.addEventListener("change", () => {
         this.state.sort = this.sortEl.value;
         this.render();
+      });
+    }
+
+    // View toggle (Grid / Masonry)
+    if (this.viewToggleEl) {
+      this.viewToggleEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button.view-toggle-btn");
+        if (!btn) return;
+        this.setView(btn.dataset.view);
+      });
+    }
+
+    // Re-distribute masonry columns only when crossing a column breakpoint.
+    if (typeof window !== "undefined") {
+      window.addEventListener("resize", () => {
+        if (this.state.view !== "masonry") return;
+        window.clearTimeout(this.resizeTimer);
+        this.resizeTimer = window.setTimeout(() => {
+          const cols = getMasonryColumnCount();
+          if (cols !== this.lastMasonryCols) {
+            this.lastMasonryCols = cols;
+            this.render();
+          }
+        }, 120);
       });
     }
 
@@ -332,11 +577,78 @@ export class CatalogApp {
     });
   }
 
-  render() {
+  getMasonryPreviewConfig(item, meta) {
+    const allLines = (meta && meta.lines) || this.excerptCache.get(item.slug) || [];
+    if (!allLines.length) {
+      return { lines: [], limit: EXCERPT_LINE_LIMIT, remark: "" };
+    }
+    const isMultiStanza = meta && meta.stanzaCount > 1;
+    const stanzaLines = isMultiStanza ? meta.firstStanza : [];
+    const limit = isMultiStanza
+      ? Math.max(2, Math.min(stanzaLines.length, MASONRY_MAX_STANZA_LINES))
+      : EXCERPT_LINE_LIMIT;
+    const showRemark =
+      !isMultiStanza &&
+      Boolean(item.readership && item.readership.rank) &&
+      Boolean(meta && meta.remarkSnippet);
+    return {
+      lines: allLines,
+      limit,
+      remark: showRemark ? meta.remarkSnippet : ""
+    };
+  }
+
+  estimateMasonryWeight(item) {
+    const meta = this.pieceMetaCache.get(item.slug);
+    let weight = 4.2; // base header, padding & footer
+    if ((item.title || "").length > 26) weight += 1.0;
+    if (getCardTags(item).length > 2) weight += 0.6;
+    if (meta) {
+      const cfg = this.getMasonryPreviewConfig(item, meta);
+      weight += Math.min(cfg.lines.length, cfg.limit) * 0.95;
+      if (cfg.remark) {
+        weight += Math.ceil(cfg.remark.length / 44) * 0.72 + 0.5;
+      }
+      if (this.expandedSlugs.has(item.slug)) {
+        weight += Math.max(0, cfg.lines.length - cfg.limit) * 0.75;
+      }
+    } else {
+      weight += EXCERPT_LINE_LIMIT * 0.95;
+    }
+    return weight;
+  }
+
+  renderMasonryHtml(sorted, colCount) {
+    const columns = Array.from({ length: colCount }, () => ({ weight: 0, html: [] }));
+
+    sorted.forEach((item, index) => {
+      let target = columns[0];
+      for (let c = 1; c < columns.length; c++) {
+        if (columns[c].weight < target.weight) {
+          target = columns[c];
+        }
+      }
+      target.html.push(cardHtml(item, index, { isMasonry: true }));
+      target.weight += this.estimateMasonryWeight(item);
+    });
+
+    return columns
+      .map(
+        (col) =>
+          `<li class="masonry-col" role="presentation"><ul class="masonry-col-list">${col.html.join("\n")}</ul></li>`
+      )
+      .join("\n");
+  }
+
+  render(opts = {}) {
     if (!this.gridEl) return;
 
+    const token = ++this.renderToken;
     const filtered = this.filter();
     const sorted = sortItems(filtered, this.state.sort);
+    const isMasonry = this.state.view === "masonry";
+    const colCount = getMasonryColumnCount();
+    this.lastMasonryCols = colCount;
 
     // Update count display
     if (this.countEl) {
@@ -353,48 +665,93 @@ export class CatalogApp {
       }
     }
 
+    const useMasonry = isMasonry && sorted.length > 0 && colCount > 1;
+    this.gridEl.classList.toggle("is-masonry", isMasonry && sorted.length > 0);
+    this.gridEl.classList.toggle("is-masonry-multi", useMasonry);
+
     if (sorted.length === 0) {
       this.gridEl.innerHTML = emptyStateHtml();
+    } else if (useMasonry) {
+      this.gridEl.innerHTML = this.renderMasonryHtml(sorted, colCount);
+      this.hydrateExcerpts(sorted, { rebalanceOnReady: !opts.skipRebalance, token });
     } else {
-      this.gridEl.innerHTML = sorted.map((p, i) => cardHtml(p, i)).join("\n");
-      this.hydrateExcerpts(sorted);
+      this.gridEl.innerHTML = sorted.map((p, i) => cardHtml(p, i, { isMasonry })).join("\n");
+      this.hydrateExcerpts(sorted, { rebalanceOnReady: false, token });
     }
+
+    this.updateSpotlightVisibility();
   }
 
   /* ------------------------------------------------------- verse excerpts */
-  hydrateExcerpts(items) {
+  hydrateExcerpts(items, opts = {}) {
     if (!this.gridEl) return;
+    const fetches = [];
 
     items.forEach((p) => {
       if (p.status !== "ready") return;
 
-      if (this.excerptCache.has(p.slug)) {
+      if (this.pieceMetaCache.has(p.slug)) {
         this.applyExcerpt(p.slug, this.excerptCache.get(p.slug));
         return;
       }
 
       const url = `${this.dataBase}${encodeURIComponent(p.slug)}.json`;
-      loadJson(url)
+      const req = loadJson(url)
         .then((piece) => {
-          const lines = poemLines(piece && piece.text);
-          this.excerptCache.set(p.slug, lines);
-          this.applyExcerpt(p.slug, lines);
+          const meta = parsePieceMeta(piece);
+          this.excerptCache.set(p.slug, meta.lines);
+          this.pieceMetaCache.set(p.slug, meta);
+          this.applyExcerpt(p.slug, meta.lines);
         })
         .catch(() => {
           // A missing piece file should not break the catalog; keep the card usable.
           this.excerptCache.set(p.slug, []);
+          this.pieceMetaCache.set(p.slug, {
+            lines: [],
+            stanzaCount: 0,
+            firstStanza: [],
+            remarkSnippet: ""
+          });
         });
+      fetches.push(req);
     });
+
+    // Once all piece metadata loads on the first masonry paint, rebalance columns once
+    // so variable stanza heights pack tightly without jumping later during interaction.
+    if (opts.rebalanceOnReady && fetches.length > 0 && this.state.view === "masonry") {
+      Promise.allSettled(fetches).then(() => {
+        if (
+          this.renderToken === opts.token &&
+          this.state.view === "masonry" &&
+          this.expandedSlugs.size === 0
+        ) {
+          this.render({ skipRebalance: true });
+        }
+      });
+    }
   }
 
   applyExcerpt(slug, lines) {
     if (!this.gridEl) return;
 
     const el = this.gridEl.querySelector(`.pc-excerpt[data-excerpt-slug="${slug}"]`);
+    const remarkEl = this.gridEl.querySelector(`.pc-remark[data-remark-slug="${slug}"]`);
     const btn = this.gridEl.querySelector(`.pc-expand[data-expand-slug="${slug}"]`);
     const allLines = lines || [];
     const expanded = this.expandedSlugs.has(slug);
-    const visible = expanded ? allLines : allLines.slice(0, EXCERPT_LINE_LIMIT);
+    const isMasonry = this.state.view === "masonry";
+    const item = this.manifest.find((p) => p.slug === slug) || { slug };
+    const meta = this.pieceMetaCache.get(slug);
+
+    let limit = EXCERPT_LINE_LIMIT;
+    let remarkText = "";
+    if (isMasonry) {
+      const cfg = this.getMasonryPreviewConfig(item, meta);
+      limit = cfg.limit;
+      remarkText = cfg.remark;
+    }
+
+    const visible = expanded ? allLines : allLines.slice(0, limit);
 
     if (el) {
       el.textContent = visible.join("\n");
@@ -402,8 +759,18 @@ export class CatalogApp {
       el.classList.toggle("is-expanded", expanded);
     }
 
+    if (remarkEl) {
+      if (isMasonry && remarkText) {
+        remarkEl.textContent = remarkText;
+        remarkEl.hidden = false;
+      } else {
+        remarkEl.textContent = "";
+        remarkEl.hidden = true;
+      }
+    }
+
     if (btn) {
-      btn.hidden = allLines.length <= EXCERPT_LINE_LIMIT;
+      btn.hidden = allLines.length <= limit;
       btn.textContent = expanded ? "Collapse poem" : "Expand poem";
       btn.setAttribute("aria-expanded", String(expanded));
     }
@@ -423,14 +790,16 @@ export function renderCatalog(manifestUrl = "data/manifest.json", containerEl, o
   const grid = containerEl || document.getElementById("catalog-grid");
   if (!grid) return Promise.resolve(null);
 
-  return fetchManifest(manifestUrl).then((manifest) => {
-    const controlsRoot = opts.controlsRoot || document.querySelector(".catalog-controls") || document;
-    const dataBase =
-      opts.dataBase ||
-      (manifestUrl.includes("/") ? manifestUrl.slice(0, manifestUrl.lastIndexOf("/") + 1) : "data/");
-    const app = new CatalogApp(manifest, grid, controlsRoot, { ...opts, dataBase });
-    return app;
-  });
+  return fetchManifest(manifestUrl)
+    .then((manifest) => fetchLiveReadership().then((live) => mergeLiveReadership(manifest, live)))
+    .then(({ pieces, liveApplied }) => {
+      const controlsRoot = opts.controlsRoot || document.querySelector(".catalog-controls") || document;
+      const dataBase =
+        opts.dataBase ||
+        (manifestUrl.includes("/") ? manifestUrl.slice(0, manifestUrl.lastIndexOf("/") + 1) : "data/");
+      const app = new CatalogApp(pieces, grid, controlsRoot, { ...opts, dataBase, liveReadership: liveApplied });
+      return app;
+    });
 }
 
 export function initCatalog(opts = {}) {
