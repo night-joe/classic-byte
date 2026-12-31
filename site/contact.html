@@ -17,6 +17,8 @@
     --dust: #d4c7b5;
     --serif: "Cormorant Garamond", "Playfair Display", "Lora", Georgia, serif;
     --sans: "Inter", system-ui, sans-serif;
+    --radius-card: 8px;
+    --radius-control: 6px;
   }
   * { box-sizing: border-box; }
   body {
@@ -40,7 +42,8 @@
     padding: 1.25rem 1.5rem;
     background: var(--paper);
     border: 1px solid var(--dust);
-    border-radius: 8px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
   }
   .contact-card p { margin: 0 0 0.5rem; }
   .contact-card p:last-child { margin-bottom: 0; }
@@ -60,7 +63,7 @@
     padding: 0.65rem 0.75rem;
     background: var(--bg);
     border: 1px solid var(--dust);
-    border-radius: 6px;
+    border-radius: var(--radius-control);
     color: var(--ink);
     font-family: var(--serif);
     font-size: 1.02rem;
@@ -78,7 +81,7 @@
     padding: 0.65rem 1.2rem;
     background: var(--terracotta);
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--radius-control);
     color: var(--bg);
     font-family: var(--sans);
     font-size: 0.85rem;

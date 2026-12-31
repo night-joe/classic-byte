@@ -30,8 +30,6 @@
   padding: 0.7rem 0;
   background: transparent;
   border: none;
-  border-top: 1px solid var(--dust);
-  border-bottom: 1px solid var(--dust);
   border-radius: 0;
   display: flex;
   flex-direction: column;
@@ -73,7 +71,7 @@
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--dust);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   outline: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -102,7 +100,7 @@
   line-height: 1;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -112,7 +110,6 @@
 }
 
 .catalog-search-clear:focus-visible,
-.view-toggle-btn:focus-visible,
 .filter-pill:focus-visible,
 .pc-link:focus-visible,
 .pc-expand:focus-visible,
@@ -120,6 +117,27 @@
 .catalog-empty .btn-reset-filters:focus-visible {
   outline: 2px solid var(--terracotta);
   outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+.view-toggle-btn:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: -2px;
+}
+
+.view-toggle-btn.active:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
+
+.view-toggle-btn:first-child:focus-visible {
+  border-top-left-radius: calc(var(--radius-control) - 1px);
+  border-bottom-left-radius: calc(var(--radius-control) - 1px);
+}
+
+.view-toggle-btn:last-child:focus-visible {
+  border-top-right-radius: calc(var(--radius-control) - 1px);
+  border-bottom-right-radius: calc(var(--radius-control) - 1px);
 }
 
 .catalog-search-clear:hover {
@@ -154,7 +172,7 @@
   background-repeat: no-repeat;
   background-position: right 0.6rem center;
   border: 1px solid var(--dust);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -181,7 +199,7 @@
   display: inline-flex;
   align-items: stretch;
   border: 1px solid var(--dust);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   background: var(--bg);
   flex-shrink: 0;
@@ -266,7 +284,7 @@
   color: var(--ink-light);
   background: transparent;
   border: 1px solid var(--dust);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   padding: 0.24em 0.68em;
   cursor: pointer;
   display: inline-flex;
@@ -330,9 +348,10 @@
   margin: 0 auto 1.35rem;
   padding: 1.15rem 1.4rem;
   background: var(--paper);
-  border: 1px solid var(--dust);
+  border: 1px solid var(--terracotta);
   border-top: 2px solid var(--terracotta);
-  border-radius: 2px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
 
 .catalog-spotlight[hidden] {
@@ -433,7 +452,7 @@
 .spotlight-cta:focus-visible {
   outline: 2px solid var(--terracotta);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
 }
 
 @media (max-width: 768px) {
@@ -506,6 +525,7 @@
 }
 
 .catalog-list.is-masonry .piece-card.is-featured {
+  border-color: var(--terracotta);
   border-top: 2px solid var(--terracotta);
 }
 
@@ -563,7 +583,7 @@
   text-transform: uppercase;
   letter-spacing: 0.07em;
   padding: 0.15rem 0.5rem;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   margin-bottom: 0.25rem;
 }
 
@@ -661,7 +681,8 @@
   padding: 3rem 1.5rem;
   background: var(--paper);
   border: 1px dashed var(--dust-gray);
-  border-radius: 2px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
   margin: 1rem 0;
   display: flex;
   flex-direction: column;
@@ -695,7 +716,7 @@
   color: #fff;
   background: var(--terracotta);
   border: 1px solid var(--terracotta);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   padding: 0.5rem 1.2rem;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;

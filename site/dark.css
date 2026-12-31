@@ -194,6 +194,7 @@ body {
 .theme-toggle {
   appearance: none;
   border: none;
+  border-radius: var(--radius-control);
   background: transparent;
   cursor: pointer;
   padding: 0.3rem;
@@ -218,8 +219,8 @@ body {
 
 /* ---- Batch 1–5 editorial parity: toolbar, spotlight, pills & auth ------- */
 :root[data-theme="dark"] .catalog-controls {
-  border-top-color: var(--dust);
-  border-bottom-color: var(--dust);
+  border-top: none;
+  border-bottom: none;
 }
 
 :root[data-theme="dark"] .catalog-search-input,
@@ -279,6 +280,7 @@ body {
 }
 
 :root[data-theme="dark"] .catalog-list.is-masonry .piece-card.is-featured {
+  border-color: var(--old-gold);
   border-top-color: var(--old-gold);
 }
 
@@ -289,7 +291,7 @@ body {
 
 :root[data-theme="dark"] .catalog-spotlight {
   background: var(--paper);
-  border-color: var(--dust);
+  border-color: var(--old-gold);
   border-top-color: var(--old-gold);
 }
 
@@ -346,8 +348,8 @@ body {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .catalog-controls {
-    border-top-color: var(--dust);
-    border-bottom-color: var(--dust);
+    border-top: none;
+    border-bottom: none;
   }
   :root:not([data-theme="light"]) .catalog-search-input,
   :root:not([data-theme="light"]) .catalog-sort-select {
@@ -395,6 +397,7 @@ body {
     color: var(--bg);
   }
   :root:not([data-theme="light"]) .catalog-list.is-masonry .piece-card.is-featured {
+    border-color: var(--old-gold);
     border-top-color: var(--old-gold);
   }
   :root:not([data-theme="light"]) .pc-remark {
@@ -403,7 +406,7 @@ body {
   }
   :root:not([data-theme="light"]) .catalog-spotlight {
     background: var(--paper);
-    border-color: var(--dust);
+    border-color: var(--old-gold);
     border-top-color: var(--old-gold);
   }
   :root:not([data-theme="light"]) .spotlight-eyebrow,

@@ -19,6 +19,8 @@
   /* Faustina webfont is loaded only in site/book/piece.html; elsewhere this falls back. */
   --editorial-serif: "Faustina", "Source Serif 4", "Lora", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
+  --radius-card: 8px;
+  --radius-control: 6px;
 }
 
 * { box-sizing: border-box; }
@@ -46,11 +48,12 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 0 0 6px 0;
+  border-radius: 0 0 var(--radius-control) 0;
 }
 .skip-link:focus {
   left: 0.5rem;
   top: 0.5rem;
+  border-radius: var(--radius-control);
   outline: 2px solid var(--old-gold);
   outline-offset: 2px;
 }
@@ -64,7 +67,7 @@ body {
   align-items: center;
   gap: 1rem;
   padding: 0.7rem 2rem;
-  border-bottom: 1px solid var(--dust);
+  border-bottom: none;
   background: color-mix(in srgb, var(--bg) 92%, black);
 }
 
@@ -119,7 +122,7 @@ body {
 }
 .tag {
   border: 1px solid var(--dust-gray);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   padding: 0.16em 0.55em;
   color: var(--ink-light);
 }
@@ -143,7 +146,8 @@ body {
   display: block;
   background: color-mix(in srgb, var(--paper) 85%, var(--terracotta) 15%);
   border: 1px solid var(--dust-gray);
-  border-radius: 2px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
 .wordcloud canvas { width: 100%; height: 100%; display: block; }
 
@@ -160,7 +164,7 @@ body {
   max-width: 100%;
   padding: 0.55em 1em;
   border: 1px solid var(--dust-gray);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   font-size: 0.95rem;
   background: var(--paper);
   color: var(--ink);
@@ -187,7 +191,8 @@ body {
 
 .quote-card {
   border: 1px solid var(--dust);
-  border-radius: 2px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
   padding: 1.2rem 1.4rem;
   background: var(--paper);
 }
@@ -243,7 +248,8 @@ body {
 }
 .piece-card {
   border: 1px solid var(--dust);
-  border-radius: 2px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
   padding: 1.25rem;
   background: var(--paper);
   text-decoration: none;
