@@ -30,32 +30,32 @@
 }
 
 .ticker-pulse-dot {
-  width: 7px;
-  height: 7px;
-  background-color: #0f8544;
+  width: 6px;
+  height: 6px;
+  background-color: #2f5d42;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 0 0 rgba(15, 133, 68, 0.7);
-  animation: ticker-pulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
+  box-shadow: 0 0 0 0 rgba(47, 93, 66, 0.45);
+  animation: ticker-pulse 2.4s infinite cubic-bezier(0.66, 0, 0, 1);
 }
 
 @keyframes ticker-pulse {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(15, 133, 68, 0.7);
+    box-shadow: 0 0 0 0 rgba(47, 93, 66, 0.45);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(15, 133, 68, 0);
+    box-shadow: 0 0 0 5px rgba(47, 93, 66, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(15, 133, 68, 0);
+    box-shadow: 0 0 0 0 rgba(47, 93, 66, 0);
   }
 }
 
 .ticker-label {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -68,11 +68,11 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7a4a00;
-  background: #f7e8c9;
-  border: 1px solid #e3c98f;
+  color: var(--ink-light);
+  background: transparent;
+  border: 1px solid var(--dust-gray);
   border-radius: 2px;
-  padding: 0.08rem 0.3rem;
+  padding: 0.08rem 0.32rem;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -82,37 +82,37 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #0b5d30;
-  background: #e1f4e8;
-  border: 1px solid #a8dbb9;
+  color: #2f5d42;
+  background: transparent;
+  border: 1px solid rgba(47, 93, 66, 0.45);
   border-radius: 2px;
-  padding: 0.08rem 0.3rem;
+  padding: 0.08rem 0.32rem;
   line-height: 1.2;
   white-space: nowrap;
 }
 
 :root[data-theme="dark"] .ticker-demo-badge {
-  color: #f0c97a;
-  background: rgba(212, 166, 74, 0.12);
-  border-color: rgba(212, 166, 74, 0.35);
+  color: var(--ink-light);
+  background: transparent;
+  border-color: var(--dust-gray);
 }
 
 :root[data-theme="dark"] .ticker-live-badge {
-  color: #6ee7b7;
-  background: rgba(52, 211, 153, 0.14);
-  border-color: rgba(52, 211, 153, 0.35);
+  color: #8cb89b;
+  background: transparent;
+  border-color: rgba(140, 184, 155, 0.45);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ticker-demo-badge {
-    color: #f0c97a;
-    background: rgba(212, 166, 74, 0.12);
-    border-color: rgba(212, 166, 74, 0.35);
+    color: var(--ink-light);
+    background: transparent;
+    border-color: var(--dust-gray);
   }
   :root:not([data-theme="light"]) .ticker-live-badge {
-    color: #6ee7b7;
-    background: rgba(52, 211, 153, 0.14);
-    border-color: rgba(52, 211, 153, 0.35);
+    color: #8cb89b;
+    background: transparent;
+    border-color: rgba(140, 184, 155, 0.45);
   }
 }
 
@@ -205,49 +205,51 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 0.25rem;
-  padding: 0.12rem 0.45rem;
-  border-radius: 4px;
+  gap: 0.28rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 2px;
   font-family: var(--sans);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   line-height: 1.2;
   cursor: help;
   position: relative;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .ticker-metric:hover,
 .ticker-metric:focus-visible {
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--dust) 28%, transparent);
 }
 
 .metric-up {
-  color: #0b733b;
-  background: rgba(11, 115, 59, 0.08);
-  border: 1px solid rgba(11, 115, 59, 0.25);
+  color: #2f5d42;
+  background: transparent;
+  border: 1px solid rgba(47, 93, 66, 0.38);
 }
 
 .metric-down {
-  color: #c93a2b;
-  background: rgba(201, 58, 43, 0.08);
-  border: 1px solid rgba(201, 58, 43, 0.25);
+  color: var(--terracotta);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--terracotta) 38%, transparent);
 }
 
 .metric-flat {
   color: var(--ink-light);
-  background: rgba(90, 66, 50, 0.08);
+  background: transparent;
   border: 1px solid var(--dust);
 }
 
 .ticker-arrow {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   line-height: 1;
 }
 
 .ticker-delta {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   opacity: 0.85;
 }
 
@@ -266,7 +268,7 @@
   max-width: calc(100vw - 24px);
   background: var(--paper);
   border: 1px solid var(--dust);
-  border-radius: 6px;
+  border-radius: 2px;
   padding: 0.75rem 0.9rem;
   font-size: 0.78rem;
   line-height: 1.45;
@@ -381,26 +383,26 @@
 
 /* Dark mode adjustments (Midnight Library protection) */
 :root[data-theme="dark"] .metric-up {
-  color: #34d399;
-  background: rgba(52, 211, 153, 0.12);
-  border-color: rgba(52, 211, 153, 0.3);
+  color: #8cb89b;
+  background: transparent;
+  border-color: rgba(140, 184, 155, 0.42);
 }
 
 :root[data-theme="dark"] .metric-down {
-  color: #f87171;
-  background: rgba(248, 113, 113, 0.12);
-  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--terracotta);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--terracotta) 45%, transparent);
 }
 
 :root[data-theme="dark"] .metric-flat {
   color: var(--ink-light);
-  background: rgba(184, 168, 144, 0.1);
+  background: transparent;
   border-color: var(--dust);
 }
 
 :root[data-theme="dark"] .ticker-pulse-dot {
-  background-color: #34d399;
-  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  background-color: #8cb89b;
+  box-shadow: 0 0 0 0 rgba(140, 184, 155, 0.45);
 }
 
 :root[data-theme="dark"] .ticker-tooltip {
@@ -412,4 +414,35 @@
 :root[data-theme="dark"] .ticker-tooltip::before {
   background: var(--paper);
   border-color: var(--dust);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .metric-up {
+    color: #8cb89b;
+    background: transparent;
+    border-color: rgba(140, 184, 155, 0.42);
+  }
+  :root:not([data-theme="light"]) .metric-down {
+    color: var(--terracotta);
+    background: transparent;
+    border-color: color-mix(in srgb, var(--terracotta) 45%, transparent);
+  }
+  :root:not([data-theme="light"]) .metric-flat {
+    color: var(--ink-light);
+    background: transparent;
+    border-color: var(--dust);
+  }
+  :root:not([data-theme="light"]) .ticker-pulse-dot {
+    background-color: #8cb89b;
+    box-shadow: 0 0 0 0 rgba(140, 184, 155, 0.45);
+  }
+  :root:not([data-theme="light"]) .ticker-tooltip {
+    background: var(--paper);
+    border-color: var(--dust);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  }
+  :root:not([data-theme="light"]) .ticker-tooltip::before {
+    background: var(--paper);
+    border-color: var(--dust);
+  }
 }

@@ -16,6 +16,8 @@
   --dust-gray: #c4b8a8;
   --dust: #d4c7b5;
   --serif: "Cormorant Garamond", "Playfair Display", "Lora", Georgia, serif;
+  /* Faustina webfont is loaded only in site/book/piece.html; elsewhere this falls back. */
+  --editorial-serif: "Faustina", "Source Serif 4", "Lora", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
 }
 
@@ -117,8 +119,8 @@ body {
 }
 .tag {
   border: 1px solid var(--dust-gray);
-  border-radius: 999px;
-  padding: 0.18em 0.6em;
+  border-radius: 2px;
+  padding: 0.16em 0.55em;
   color: var(--ink-light);
 }
 .tag.public-domain { border-color: var(--old-gold); color: var(--ink); }
@@ -141,7 +143,7 @@ body {
   display: block;
   background: color-mix(in srgb, var(--paper) 85%, var(--terracotta) 15%);
   border: 1px solid var(--dust-gray);
-  border-radius: 8px;
+  border-radius: 2px;
 }
 .wordcloud canvas { width: 100%; height: 100%; display: block; }
 
@@ -158,7 +160,7 @@ body {
   max-width: 100%;
   padding: 0.55em 1em;
   border: 1px solid var(--dust-gray);
-  border-radius: 999px;
+  border-radius: 2px;
   font-size: 0.95rem;
   background: var(--paper);
   color: var(--ink);
@@ -185,7 +187,7 @@ body {
 
 .quote-card {
   border: 1px solid var(--dust);
-  border-radius: 10px;
+  border-radius: 2px;
   padding: 1.2rem 1.4rem;
   background: var(--paper);
 }
@@ -213,9 +215,9 @@ body {
 
 /* --- Catalog -------------------------------------------------------------------- */
 .catalog {
-  max-width: 900px;
-  margin: 2.5rem auto 3rem;
-  padding: 0 1.5rem;
+  max-width: 1200px;
+  margin: 1.4rem auto 3rem;
+  padding: 0 2rem;
 }
 .catalog h1.title {
   font-family: var(--serif);
@@ -225,16 +227,24 @@ body {
 }
 .catalog-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
   list-style: none;
-  margin: 2rem 0;
+  margin: 1.25rem 0 2rem;
   padding: 0;
+}
+@media (max-width: 640px) {
+  .catalog {
+    padding: 0 1rem;
+  }
+  .catalog-list {
+    grid-template-columns: 1fr;
+  }
 }
 .piece-card {
   border: 1px solid var(--dust);
-  border-radius: 10px;
-  padding: 1.3rem;
+  border-radius: 2px;
+  padding: 1.25rem;
   background: var(--paper);
   text-decoration: none;
   display: flex;
