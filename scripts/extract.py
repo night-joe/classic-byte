@@ -255,7 +255,7 @@ def resolve_templates(text: str) -> str:
             value = args[-1].lower() if args else ""
         elif name in {"sp"}:
             value = "".join(args)
-        elif name in {"nop", "dhr", "rule", "block center/s", "block center/e"}:
+        elif name in {"nop", "dhr", "rule", "block center/s", "block center/e", "gap", "pline", "anchor"}:
             value = ""
         else:  # li, sc, c, center, block center, and harmless unknowns
             value = args[-1] if args else ""
@@ -288,7 +288,12 @@ def poem_from_ppoem(wikitext: str) -> str:
     return clean_text(html.unescape(body))
 
 
-def poem_from_wikitext(wikitext: str) -> str:
+def poem_from_wikitext(
+    wikitext: str,
+    *,
+    strip_stanza_labels: bool = False,
+    trim: bool = True,
+) -> str:
     match = re.search(r"<poem>(.*?)</poem>", wikitext, flags=re.S | re.I)
     if not match:
         match = re.search(
@@ -303,11 +308,18 @@ def poem_from_wikitext(wikitext: str) -> str:
     body = match.group(1)
     body = re.sub(r"<noinclude>.*?</noinclude>", "", body, flags=re.S | re.I)
     body = re.sub(r"<ref\b[^>]*>.*?</ref>", "", body, flags=re.S | re.I)
+    has_leading_label = False
+    if strip_stanza_labels:
+        has_leading_label = bool(re.match(r"^\s*\{\{c\|(?:[IVX]+|\d+)\.\}\}", body))
+        body = re.sub(r"\{\{c\|(?:[IVX]+|\d+)\.\}\}", "\n\n", body)
     body = resolve_templates(body)
     body = re.sub(r"<br\s*/?>[ \t]*\r?\n", "\n", body, flags=re.I)
     body = re.sub(r"<br\s*/?>", "\n", body, flags=re.I)
     body = re.sub(r"<[^>]+>", "", body)
-    return clean_text(html.unescape(body))
+    cleaned = clean_text(html.unescape(body))
+    if not trim and has_leading_label:
+        return "\n" + cleaned
+    return cleaned
 
 
 def apply_pairs(text: str, pairs: list[tuple[str, str]]) -> str:
@@ -892,6 +904,61 @@ PIECES: dict[str, dict] = {
             "Whatever dies, was not mix'd equally; / If our two loves be one, or thou and I / Love so alike that none can slacken, none can die.",
         ],
     },
+    "ode-to-a-nightingale": {
+        "title": "Ode to a Nightingale",
+        "author": "John Keats",
+        "year": 1819,
+        "type": "poem",
+        "tags": ["poem", "1819", "keats", "ode", "nature", "mortality", "immortality", "beauty", "art", "romanticism", "time"],
+        "manifest_tags": ["poem", "keats", "ode", "mortality", "beauty", "romanticism"],
+        "form": "Ode",
+        "meter": "Mixed",
+        "era": "Romanticism",
+        "themes": ["Art", "Beauty", "Immortality", "Mortality", "Nature", "Poetry", "Romanticism", "Time"],
+        "first_line": "My heart aches, and a drowsy numbness pains",
+        "remark": (
+            "A meditation on beauty, mortality, and the longing to escape human "
+            "suffering through art — the nightingale's song becomes a brief, aching "
+            "glimpse of something that doesn't have to die."
+        ),
+        "remark_source": "Notion — Poetry Database",
+        "jurisdiction": "Worldwide",
+        "pd_note": (
+            "First published in Annals of the Fine Arts (July 1819) and collected in "
+            "Lamia, Isabella, The Eve of St. Agnes, and Other Poems (1820). Text "
+            "transcribed from the Wikisource page scans of Keats, Poems Published in "
+            "1820 (ed. M. Robertson, 1909, pp. 107–112). Public domain worldwide "
+            "(Keats died 1821)."
+        ),
+        "source": {
+            "kind": "wikisource",
+            "pages": [
+                "Page:Keats, poems published in 1820 (Robertson, 1909).djvu/135",
+                "Page:Keats, poems published in 1820 (Robertson, 1909).djvu/136",
+                "Page:Keats, poems published in 1820 (Robertson, 1909).djvu/137",
+                "Page:Keats, poems published in 1820 (Robertson, 1909).djvu/138",
+                "Page:Keats, poems published in 1820 (Robertson, 1909).djvu/139",
+                "Page:Keats, poems published in 1820 (Robertson, 1909).djvu/140",
+            ],
+            "url": "https://en.wikisource.org/wiki/Keats;_poems_published_in_1820/Ode_to_a_Nightingale",
+            "join": "\n",
+            "strip_stanza_labels": True,
+        },
+        "quotes": [
+            "My heart aches, and a drowsy numbness pains / My sense, as though of hemlock I had drunk,",
+            "Singest of summer in full-throated ease.",
+            "O for a beaker full of the warm South, / Full of the true, the blushful Hippocrene,",
+            "The weariness, the fever, and the fret / Here, where men sit and hear each other groan;",
+            "Where Beauty cannot keep her lustrous eyes, / Or new Love pine at them beyond to-morrow.",
+            "Not charioted by Bacchus and his pards, / But on the viewless wings of Poesy,",
+            "I cannot see what flowers are at my feet, / Nor what soft incense hangs upon the boughs,",
+            "Darkling I listen; and, for many a time / I have been half in love with easeful Death,",
+            "Now more than ever seems it rich to die, / To cease upon the midnight with no pain,",
+            "Thou wast not born for death, immortal Bird! / No hungry generations tread thee down;",
+            "Charm'd magic casements, opening on the foam / Of perilous seas, in faery lands forlorn.",
+            "Was it a vision, or a waking dream? / Fled is that music:—Do I wake or sleep?",
+        ],
+    },
 }
 
 
@@ -972,8 +1039,17 @@ def build_piece(slug: str) -> dict:
         }
     elif source["kind"] == "wikisource":
         pages = source.get("pages") or [source["page"]]
-        parts = [poem_from_wikitext(fetch_wikisource_wikitext(p)) for p in pages]
-        poem = clean_text("\n\n".join(parts))
+        joiner = source.get("join", "\n\n")
+        strip_labels = bool(source.get("strip_stanza_labels"))
+        parts = [
+            poem_from_wikitext(
+                fetch_wikisource_wikitext(p),
+                strip_stanza_labels=strip_labels,
+                trim=(joiner != "\n"),
+            )
+            for p in pages
+        ]
+        poem = clean_text(joiner.join(parts))
         if source.get("replacements"):
             poem = clean_text(apply_pairs(poem, source["replacements"]))
         pd = {

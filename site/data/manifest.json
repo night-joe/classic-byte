@@ -217,5 +217,21 @@
       "romanticism"
     ],
     "status": "ready"
+  },
+  {
+    "slug": "ode-to-a-nightingale",
+    "title": "Ode to a Nightingale",
+    "author": "John Keats",
+    "year": 1819,
+    "type": "poem",
+    "tags": [
+      "poem",
+      "keats",
+      "ode",
+      "mortality",
+      "beauty",
+      "romanticism"
+    ],
+    "status": "ready"
   }
 ]

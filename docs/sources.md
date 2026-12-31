@@ -1,6 +1,6 @@
 # Content Sources, Editions & Public-Domain Status
 
-*Last verified: 26 December 2026*
+*Last verified: 31 December 2026*
 
 This file records where each Classic Byte text came from, which edition/scan was used, and why it is considered public domain. The same information is stored machine-readably in each `site/data/{slug}.json` under `pd`.
 
@@ -20,6 +20,7 @@ This file records where each Classic Byte text came from, which edition/scan was
 | **I Wandered Lonely as a Cloud** — Wordsworth | Wikisource | [Poems (Wordsworth, 1815) Vol. 1](https://en.wikisource.org/wiki/Poems_(Wordsworth,_1815)/Volume_1/I_wandered_lonely), pp. 328–329 (first pub. 1807) | 24 (4 stanzas) | 10 | Worldwide (Wordsworth d. 1850) |
 | **The Good Morrow** — Donne | Wikisource | [Poems of John Donne, Vol. 1](https://en.wikisource.org/wiki/Poems_of_John_Donne/Volume_1/The_Good-Morrow), first printed 1633 | 21 (3 stanzas) | 9 | Worldwide |
 | **The Solitary Reaper** — Wordsworth | Wikisource | [Poems, in Two Volumes (1807), Vol. 2](https://en.wikisource.org/wiki/Poems,_in_Two_Volumes_(Wordsworth,_1807)/Volume_2/The_solitary_Reaper), first-edition scan pp. 11–13 | 32 (4 stanzas) | 12 | Worldwide (Wordsworth d. 1850) |
+| **Ode to a Nightingale** — Keats | Wikisource | [Keats; poems published in 1820](https://en.wikisource.org/wiki/Keats;_poems_published_in_1820/Ode_to_a_Nightingale), 1909 Robertson reprint pp. 107–112 (first pub. 1819) | 80 (8 stanzas) | 12 | Worldwide (Keats d. 1821) |
 
 ### Fetch notes
 
@@ -30,6 +31,7 @@ This file records where each Classic Byte text came from, which edition/scan was
 - Wikisource's 1815 *Poems* scan for Wordsworth's *I Wandered Lonely as a Cloud* spans two `Page:` scans (`388`–`389`) inside `{{block center/s}}...{{block center/e}}` with `<br />` line breaks and an inline `<ref>` footnote; the extractor merges both pages cleanly and strips the editorial footnote while preserving authentic 1815 spelling (`shew`, capitalized nouns).
 - Donne's 1633 text for *Death Be Not Proud* uses forms such as `callèd`, `bee`, `doe goe`, `poore death`, and `soules deliverie`. Spelling is lightly modernized (`called`, `be`, `do go`, `poor Death`, `soul's delivery`); punctuation is minimally normalized. *The Good Morrow* only normalizes the opening drop cap (`I WONDER` → `I wonder`). Both replacement tables live in `scripts/extract.py`.
 - The 1807 first edition of *The Solitary Reaper* transcludes three validated `Page:` scans (PDF 23–25, printed pp. 11–13) whose poem bodies use `{{ppoem|...}}` with named layout parameters (`start=open|end=stanza`). The extractor strips those parameters, merges the three pages, and preserves first-edition spelling and punctuation (`chaunt`, `reposing bands`, `Maiden sung`, `listen'd`, `today`). This is Wordsworth's original 1807 text; the later 1815 revision (familiar lines such as "weary bands" and "I listened till I had my fill") is not used, and the 1807 spelling `sung` is kept in quote 11.
+- *Ode to a Nightingale* transcludes six proofread `Page:` scans (`135`–`140`, printed pp. 107–112) from *Keats, Poems Published in 1820* (ed. M. Robertson, 1909). Stanzas 3 and 6 straddle page breaks, so `extract.py` joins the pages with `"\n"` instead of `"\n\n"`, strips `{{c|I.}}` / `{{c|2.}}`–`{{c|8.}}` stanza labels via `strip_stanza_labels`, and drops `{{gap}}`, `{{pline}}`, and `{{anchor}}` layout templates while preserving 1820 spelling and punctuation (`deep-delved`, `Dryad of the trees,`, `happiness,—`, `music:—Do`).
 
 ## Quote policy
 
@@ -43,8 +45,8 @@ This file records where each Classic Byte text came from, which edition/scan was
 
 ### Worldwide
 
-- **Poe** died in 1849; **Shakespeare** in 1616; **Donne** in 1631; **Wordsworth** in 1850. Their works are long out of copyright in every major jurisdiction.
-- *Shakespeare's Sonnets* were first published in 1609; Donne's *Holy Sonnet 10* and *The Good Morrow* in 1633; Wordsworth's *I Wandered Lonely as a Cloud* in 1807 (revised 1815) and *The Solitary Reaper* in 1807 (first edition).
+- **Poe** died in 1849; **Shakespeare** in 1616; **Donne** in 1631; **Wordsworth** in 1850; **Keats** in 1821. Their works are long out of copyright in every major jurisdiction.
+- *Shakespeare's Sonnets* were first published in 1609; Donne's *Holy Sonnet 10* and *The Good Morrow* in 1633; Wordsworth's *I Wandered Lonely as a Cloud* in 1807 (revised 1815) and *The Solitary Reaper* in 1807 (first edition); Keats's *Ode to a Nightingale* in *Annals of the Fine Arts* (July 1819) and collected in 1820.
 
 ### United States + India only (Frost)
 
@@ -61,4 +63,4 @@ python scripts/extract.py --all       # rebuild all configured pieces + manifest
 python scripts/extract.py --check     # audit JSON shape, quote placement, manifest consistency
 ```
 
-`--check` now passes with **0 problems and 0 warnings** across all 12 pieces.
+`--check` now passes with **0 problems and 0 warnings** across all 13 pieces.
