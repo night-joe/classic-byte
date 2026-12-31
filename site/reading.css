@@ -148,6 +148,13 @@
   font-family: var(--editorial-serif);
 }
 
+/* Section headings inside the editorial sections join them in Faustina;
+   other .section-title headings (The poem, Word cloud, Quotes) keep --serif. */
+.about-section .section-title,
+.interpretation-section .section-title {
+  font-family: var(--editorial-serif);
+}
+
 .about-description {
   margin: 0 0 1.4rem;
   font-family: var(--editorial-serif);
